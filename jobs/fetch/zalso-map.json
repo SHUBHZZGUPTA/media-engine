@@ -1,0 +1,50 @@
+{
+ "id": "zalso-map",
+ "delay": 0.5,
+ "files": [
+  {
+   "name": "rb_00.jpg",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:4326&FORMAT=image/jpeg&STYLES=&LAYERS=BlueMarble_ShadedRelief_Bathymetry&BBOX=-37,14,-28.5,24.5&WIDTH=4000&HEIGHT=3238"
+  },
+  {
+   "name": "rb_01.jpg",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:4326&FORMAT=image/jpeg&STYLES=&LAYERS=BlueMarble_ShadedRelief_Bathymetry&BBOX=-28.5,14,-20,24.5&WIDTH=4000&HEIGHT=3238"
+  },
+  {
+   "name": "rb_10.jpg",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:4326&FORMAT=image/jpeg&STYLES=&LAYERS=BlueMarble_ShadedRelief_Bathymetry&BBOX=-37,24.5,-28.5,35&WIDTH=4000&HEIGHT=3238"
+  },
+  {
+   "name": "rb_11.jpg",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:4326&FORMAT=image/jpeg&STYLES=&LAYERS=BlueMarble_ShadedRelief_Bathymetry&BBOX=-28.5,24.5,-20,35&WIDTH=4000&HEIGHT=3238"
+  },
+  {
+   "name": "rb_mid.jpg",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:4326&FORMAT=image/jpeg&STYLES=&LAYERS=BlueMarble_ShadedRelief_Bathymetry&BBOX=-62,-16,8,66&WIDTH=6560&HEIGHT=5600"
+  },
+  {
+   "name": "gb_ZAF.geojson",
+   "url": "https://github.com/wmgeolab/geoBoundaries/raw/main/releaseData/gbOpen/ZAF/ADM0/geoBoundaries-ZAF-ADM0.geojson"
+  },
+  {
+   "name": "gb_LSO.geojson",
+   "url": "https://github.com/wmgeolab/geoBoundaries/raw/main/releaseData/gbOpen/LSO/ADM0/geoBoundaries-LSO-ADM0.geojson"
+  },
+  {
+   "name": "search_Katse_Dam.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch=Katse%20Dam&prop=imageinfo&iiprop=url|extmetadata|size&iiurlwidth=1280"
+  },
+  {
+   "name": "search_Maletsunyane_Falls.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch=Maletsunyane%20Falls&prop=imageinfo&iiprop=url|extmetadata|size&iiurlwidth=1280"
+  },
+  {
+   "name": "search_Lesotho_mountains_snow.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch=Lesotho%20mountains%20snow&prop=imageinfo&iiprop=url|extmetadata|size&iiurlwidth=1280"
+  },
+  {
+   "name": "search_Basotho_blanket_horseman.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch=Basotho%20blanket%20horseman&prop=imageinfo&iiprop=url|extmetadata|size&iiurlwidth=1280"
+  }
+ ]
+}
