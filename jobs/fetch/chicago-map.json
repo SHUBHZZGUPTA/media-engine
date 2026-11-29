@@ -1,0 +1,107 @@
+{
+ "id": "chicago-map",
+ "delay": 1.0,
+ "ua": "media-engine/1.0 (BHUGOL map fetch)",
+ "files": [
+  {
+   "name": "s2_00.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-88.55,41.25,-87.85,41.85&width=4096&height=4096"
+  },
+  {
+   "name": "s2_10.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-87.85,41.25,-87.15,41.85&width=4096&height=4096"
+  },
+  {
+   "name": "s2_01.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-88.55,41.85,-87.85,42.45&width=4096&height=4096"
+  },
+  {
+   "name": "s2_11.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-87.85,41.85,-87.15,42.45&width=4096&height=4096"
+  },
+  {
+   "name": "s2_close.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-87.76,41.81,-87.54,41.95&width=2800&height=2400"
+  },
+  {
+   "name": "s2_mid.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-90.5,39.5,-85.5,44.0&width=4096&height=4096"
+  },
+  {
+   "name": "s2_usa.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-97,28,-82,44&width=1500&height=1600"
+  },
+  {
+   "name": "aw_17031.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/AREAWATER/tl_2023_17031_areawater.zip"
+  },
+  {
+   "name": "aw_17043.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/AREAWATER/tl_2023_17043_areawater.zip"
+  },
+  {
+   "name": "aw_17197.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/AREAWATER/tl_2023_17197_areawater.zip"
+  },
+  {
+   "name": "aw_17097.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/AREAWATER/tl_2023_17097_areawater.zip"
+  },
+  {
+   "name": "aw_18089.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/AREAWATER/tl_2023_18089_areawater.zip"
+  },
+  {
+   "name": "aw_18127.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/AREAWATER/tl_2023_18127_areawater.zip"
+  },
+  {
+   "name": "aw_17089.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/AREAWATER/tl_2023_17089_areawater.zip"
+  },
+  {
+   "name": "aw_17093.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/AREAWATER/tl_2023_17093_areawater.zip"
+  },
+  {
+   "name": "aw_17063.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/AREAWATER/tl_2023_17063_areawater.zip"
+  },
+  {
+   "name": "lw_17031.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/LINEARWATER/tl_2023_17031_linearwater.zip"
+  },
+  {
+   "name": "lw_17197.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/LINEARWATER/tl_2023_17197_linearwater.zip"
+  },
+  {
+   "name": "lw_17043.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/LINEARWATER/tl_2023_17043_linearwater.zip"
+  },
+  {
+   "name": "cm_river.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=14&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize&iiurlwidth=1280&iiextmetadatafilter=LicenseShortName%7CArtist&format=json&gsrsearch=Chicago%20River%20downtown%20aerial"
+  },
+  {
+   "name": "cm_canal.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=14&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize&iiurlwidth=1280&iiextmetadatafilter=LicenseShortName%7CArtist&format=json&gsrsearch=Chicago%20Sanitary%20and%20Ship%20Canal%20construction%201890s"
+  },
+  {
+   "name": "cm_canal2.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=14&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize&iiurlwidth=1280&iiextmetadatafilter=LicenseShortName%7CArtist&format=json&gsrsearch=Chicago%20Drainage%20Canal%201900"
+  },
+  {
+   "name": "cm_lock.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=14&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize&iiurlwidth=1280&iiextmetadatafilter=LicenseShortName%7CArtist&format=json&gsrsearch=Chicago%20Harbor%20Lock"
+  },
+  {
+   "name": "cm_lockport.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=14&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize&iiurlwidth=1280&iiextmetadatafilter=LicenseShortName%7CArtist&format=json&gsrsearch=Lockport%20Illinois%20Sanitary%20Ship%20Canal"
+  },
+  {
+   "name": "cm_court.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=14&prop=imageinfo&iiprop=url%7Cextmetadata%7Csize&iiurlwidth=1280&iiextmetadatafilter=LicenseShortName%7CArtist&format=json&gsrsearch=United%20States%20Supreme%20Court%20building"
+  }
+ ]
+}
