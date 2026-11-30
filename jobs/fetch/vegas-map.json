@@ -1,0 +1,67 @@
+{
+ "id": "vegas-map",
+ "delay": 1.0,
+ "ua": "media-engine/1.0 (BHUGOL map fetch)",
+ "files": [
+  {
+   "name": "s2_s.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-115.42,35.95,-114.95,36.175&width=4096&height=2420"
+  },
+  {
+   "name": "s2_n.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-115.42,36.175,-114.95,36.40&width=4096&height=2420"
+  },
+  {
+   "name": "s2_close.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-115.215,36.065,-115.115,36.185&width=2000&height=2960"
+  },
+  {
+   "name": "s2_mid.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-116.0,35.5,-114.4,36.8&width=4096&height=4096"
+  },
+  {
+   "name": "place_nv.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/PLACE/tl_2023_32_place.zip"
+  },
+  {
+   "name": "cm_sign.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Category:Welcome_to_Fabulous_Las_Vegas_sign&gcmtype=file&gcmlimit=60&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal&iiurlwidth=1280&format=json"
+  },
+  {
+   "name": "cm_strip.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Category:Aerial_photographs_of_the_Las_Vegas_Strip&gcmtype=file&gcmlimit=60&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal&iiurlwidth=1280&format=json"
+  },
+  {
+   "name": "cm_fremont.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Category:Fremont_Street_Experience&gcmtype=file&gcmlimit=60&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal&iiurlwidth=1280&format=json"
+  },
+  {
+   "name": "cm_flamingo.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Category:Flamingo_Las_Vegas&gcmtype=file&gcmlimit=60&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal&iiurlwidth=1280&format=json"
+  },
+  {
+   "name": "cm_sphere.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Category:Sphere_%28venue%29&gcmtype=file&gcmlimit=60&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal&iiurlwidth=1280&format=json"
+  },
+  {
+   "name": "cm_allegiant.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Category:Allegiant_Stadium&gcmtype=file&gcmlimit=60&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal&iiurlwidth=1280&format=json"
+  },
+  {
+   "name": "cm_airport.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Category:Aerial_photographs_of_Harry_Reid_International_Airport&gcmtype=file&gcmlimit=60&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal&iiurlwidth=1280&format=json"
+  },
+  {
+   "name": "cm_strip2.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Category:Las_Vegas_Strip&gcmtype=file&gcmlimit=60&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal&iiurlwidth=1280&format=json"
+  },
+  {
+   "name": "cm_hist.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Category:History_of_the_Las_Vegas_Strip&gcmtype=file&gcmlimit=60&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal&iiurlwidth=1280&format=json"
+  },
+  {
+   "name": "cm_cch.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Category:Clark_County_Government_Center&gcmtype=file&gcmlimit=60&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal&iiurlwidth=1280&format=json"
+  }
+ ]
+}
