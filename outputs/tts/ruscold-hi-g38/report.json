@@ -1,0 +1,13 @@
+{
+ "job": "ruscold-hi-g38",
+ "items": [
+  {
+   "name": "narration_hi",
+   "ok": true,
+   "model": "gemini-3.8-flash-tts",
+   "mime": "audio/wav",
+   "seconds": 84.04,
+   "took": 24.3
+  }
+ ]
+}
