@@ -12,11 +12,17 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
+      # The repo is large: fetch only the folders this job needs, so the checkout takes seconds instead of timing out.
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
+          filter: blob:none
+          sparse-checkout: |
+            jobs/ytcheck
+            tools
+            outputs/ytcheck
       - name: Check tokens
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}

@@ -12,11 +12,17 @@ concurrency:
 jobs:
   comment:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
+      # The repo is large: fetch only the folders this job needs, so the checkout takes seconds instead of timing out.
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
+          filter: blob:none
+          sparse-checkout: |
+            jobs/ytcomment
+            tools
+            outputs/ytcomment
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
