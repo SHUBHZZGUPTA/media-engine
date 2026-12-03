@@ -1,0 +1,31 @@
+{
+ "id": "dc-photos",
+ "delay": 1.0,
+ "ua": "media-engine/1.0 (BHUGOL map fetch)",
+ "files": [
+  {
+   "name": "ph_chart.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Chart_showing_the_original_boundary_milestones_of_the_District_of_Columbia_LOC_87694134.jpg/1280px-Chart_showing_the_original_boundary_milestones_of_the_District_of_Columbia_LOC_87694134.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "name": "ph_pentagon.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/An_aerial_view_of_the_Pentagon%2C_Washington%2C_D.C.%2C_May_15%2C_2023.jpg/1280px-An_aerial_view_of_the_Pentagon%2C_Washington%2C_D.C.%2C_May_15%2C_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "name": "sr_stone.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=40&gsrsearch=boundary%20stone%20District%20of%20Columbia&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal&iiurlwidth=1280&format=json"
+  },
+  {
+   "name": "sr_anc.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=40&gsrsearch=Arlington%20National%20Cemetery%20headstones%20rows&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal&iiurlwidth=1280&format=json"
+  },
+  {
+   "name": "sr_capitol.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=40&gsrsearch=United%20States%20Capitol%20west%20front%20exterior&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal&iiurlwidth=1280&format=json"
+  },
+  {
+   "name": "sr_map1835.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=40&gsrsearch=1835%20map%20District%20of%20Columbia%20Alexandria%20Bradford&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal&iiurlwidth=1280&format=json"
+  }
+ ]
+}
