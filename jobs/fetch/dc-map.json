@@ -1,0 +1,59 @@
+{
+ "id": "dc-map",
+ "delay": 1.0,
+ "ua": "media-engine/1.0 (BHUGOL map fetch)",
+ "files": [
+  {
+   "name": "s2_main.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-77.26,38.73,-76.82,39.05&width=3830&height=3560"
+  },
+  {
+   "name": "s2_mid.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-77.9,38.2,-76.2,39.6&width=4096&height=4096"
+  },
+  {
+   "name": "place_dc.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/PLACE/tl_2023_11_place.zip"
+  },
+  {
+   "name": "cm_stones.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Category:Boundary_Markers_of_the_Original_District_of_Columbia&gcmtype=file&gcmlimit=80&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal&iiurlwidth=1280&format=json"
+  },
+  {
+   "name": "cm_pentagon.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Category:Aerial_photographs_of_the_Pentagon&gcmtype=file&gcmlimit=80&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal&iiurlwidth=1280&format=json"
+  },
+  {
+   "name": "cm_anc.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Category:Arlington_National_Cemetery&gcmtype=file&gcmlimit=80&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal&iiurlwidth=1280&format=json"
+  },
+  {
+   "name": "cm_capitol.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Category:United_States_Capitol_west_front&gcmtype=file&gcmlimit=80&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal&iiurlwidth=1280&format=json"
+  },
+  {
+   "name": "cm_oldmaps.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Category:Old_maps_of_Washington%2C_D.C.&gcmtype=file&gcmlimit=80&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal&iiurlwidth=1280&format=json"
+  },
+  {
+   "name": "cm_jones.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Category:Jones_Point_Light&gcmtype=file&gcmlimit=80&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal&iiurlwidth=1280&format=json"
+  },
+  {
+   "name": "cm_alex.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Category:Old_Town_Alexandria%2C_Virginia&gcmtype=file&gcmlimit=80&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal&iiurlwidth=1280&format=json"
+  },
+  {
+   "name": "cm_wh.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Category:White_House_north_facade&gcmtype=file&gcmlimit=80&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal&iiurlwidth=1280&format=json"
+  },
+  {
+   "name": "cm_maps1835.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Category:1835_maps_of_the_United_States&gcmtype=file&gcmlimit=80&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal&iiurlwidth=1280&format=json"
+  },
+  {
+   "name": "cm_dcmaps19.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Category:19th-century_maps_of_Washington%2C_D.C.&gcmtype=file&gcmlimit=80&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal&iiurlwidth=1280&format=json"
+  }
+ ]
+}
