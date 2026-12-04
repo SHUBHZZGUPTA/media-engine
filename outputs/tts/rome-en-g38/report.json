@@ -3,14 +3,11 @@
  "items": [
   {
    "name": "narration_en",
-   "ok": false,
-   "attempts": [
-    {
-     "model": "gemini-3.8-flash-tts",
-     "status": 429,
-     "error": "{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 1h26m40s or upgrade your tier at https://ai.dev/rate-limit.\",\"code\":\"too_many_requests\"}}"
-    }
-   ]
+   "ok": true,
+   "model": "gemini-3.8-flash-tts",
+   "mime": "audio/wav",
+   "seconds": 47.94,
+   "took": 5.4
   }
  ]
 }
