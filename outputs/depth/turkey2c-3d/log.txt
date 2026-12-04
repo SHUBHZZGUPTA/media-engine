@@ -1,0 +1,17 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/287 [00:00<?, ?it/s]Loading weights: 100%|██████████| 287/287 [00:00<00:00, 41072.92it/s]
+depth library/scenes/tk_plate_bridge.jpg
+depth library/scenes/tk_plate_ferry.jpg
+depth library/scenes/tk_xs_strait.jpg
+depth library/scenes/tk_tube_land.jpg
+depth library/scenes/tk_tube_float.jpg
+depth library/scenes/tk_tube_sunk.jpg
+depth library/scenes/tk_dig_wrecks.jpg
+upscale library/scenes/tk_plate_bridge.jpg
+upscale library/scenes/tk_plate_ferry.jpg
+upscale library/scenes/tk_xs_strait.jpg
+upscale library/scenes/tk_tube_land.jpg
+upscale library/scenes/tk_tube_float.jpg
+upscale library/scenes/tk_tube_sunk.jpg
+upscale library/scenes/tk_dig_wrecks.jpg
+{'depth': [{'src': 'library/scenes/tk_plate_bridge.jpg', 'secs': 2.2}, {'src': 'library/scenes/tk_plate_ferry.jpg', 'secs': 1.8}, {'src': 'library/scenes/tk_xs_strait.jpg', 'secs': 1.7}, {'src': 'library/scenes/tk_tube_land.jpg', 'secs': 1.7}, {'src': 'library/scenes/tk_tube_float.jpg', 'secs': 1.9}, {'src': 'library/scenes/tk_tube_sunk.jpg', 'secs': 1.9}, {'src': 'library/scenes/tk_dig_wrecks.jpg', 'secs': 1.7}], 'upscale': [{'src': 'library/scenes/tk_plate_bridge.jpg', 'secs': 92.1}, {'src': 'library/scenes/tk_plate_ferry.jpg', 'secs': 92.0}, {'src': 'library/scenes/tk_xs_strait.jpg', 'secs': 94.2}, {'src': 'library/scenes/tk_tube_land.jpg', 'secs': 93.0}, {'src': 'library/scenes/tk_tube_float.jpg', 'secs': 91.4}, {'src': 'library/scenes/tk_tube_sunk.jpg', 'secs': 92.1}, {'src': 'library/scenes/tk_dig_wrecks.jpg', 'secs': 92.8}]}
