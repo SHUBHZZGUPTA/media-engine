@@ -1,0 +1,83 @@
+{
+ "id": "kc-map",
+ "delay": 1.0,
+ "ua": "media-engine/1.0 (BHUGOL map fetch)",
+ "files": [
+  {
+   "name": "s2_00.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-94.860,38.900,-94.620,39.100&width=2080&height=2230"
+  },
+  {
+   "name": "s2_01.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-94.860,39.100,-94.620,39.300&width=2080&height=2230"
+  },
+  {
+   "name": "s2_10.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-94.620,38.900,-94.380,39.100&width=2080&height=2230"
+  },
+  {
+   "name": "s2_11.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-94.620,39.100,-94.380,39.300&width=2080&height=2230"
+  },
+  {
+   "name": "s2_mid.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-95.7,38.45,-93.5,39.85&width=4096&height=3360"
+  },
+  {
+   "name": "place_mo.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/PLACE/tl_2023_29_place.zip"
+  },
+  {
+   "name": "place_ks.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/PLACE/tl_2023_20_place.zip"
+  },
+  {
+   "name": "states.zip",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2023/shp/cb_2023_us_state_500k.zip"
+  },
+  {
+   "name": "aw_20209.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/AREAWATER/tl_2023_20209_areawater.zip"
+  },
+  {
+   "name": "aw_29095.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/AREAWATER/tl_2023_29095_areawater.zip"
+  },
+  {
+   "name": "aw_29047.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/AREAWATER/tl_2023_29047_areawater.zip"
+  },
+  {
+   "name": "aw_29165.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/AREAWATER/tl_2023_29165_areawater.zip"
+  },
+  {
+   "name": "aw_20091.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/AREAWATER/tl_2023_20091_areawater.zip"
+  },
+  {
+   "name": "sr_arrow.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal&iiurlwidth=1280&format=json&gsrsearch=Arrowhead%20Stadium%20aerial"
+  },
+  {
+   "name": "sr_sky.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal&iiurlwidth=1280&format=json&gsrsearch=Kansas%20City%20Missouri%20skyline"
+  },
+  {
+   "name": "sr_kaw.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal&iiurlwidth=1280&format=json&gsrsearch=Kaw%20Point%20confluence%20Kansas%20River%20Missouri%20River"
+  },
+  {
+   "name": "sr_plat.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal&iiurlwidth=1280&format=json&gsrsearch=Town%20of%20Kansas%201839%20plat%20map"
+  },
+  {
+   "name": "sr_kck.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal&iiurlwidth=1280&format=json&gsrsearch=Kansas%20City%20Kansas%20skyline"
+  },
+  {
+   "name": "sr_jazz.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal&iiurlwidth=1280&format=json&gsrsearch=18th%20and%20Vine%20Jazz%20District%20Kansas%20City"
+  }
+ ]
+}
