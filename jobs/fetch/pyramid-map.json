@@ -1,0 +1,335 @@
+{
+ "id": "pyramid-map",
+ "delay": 0.3,
+ "bbox": [
+  23.5,
+  37.5,
+  21.0,
+  32.5
+ ],
+ "close": [
+  30.85,
+  31.45,
+  29.75,
+  30.2
+ ],
+ "close_grid": [
+  1,
+  1
+ ],
+ "zoom": 7,
+ "files": [
+  {
+   "name": "globe_bmng.jpg",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:4326&FORMAT=image/jpeg&STYLES=&LAYERS=BlueMarble_NextGeneration&BBOX=-90,-180,90,180&WIDTH=8192&HEIGHT=4096"
+  },
+  {
+   "name": "ne_bmng.jpg",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:4326&FORMAT=image/jpeg&STYLES=&LAYERS=BlueMarble_NextGeneration&BBOX=21.0,23.5,32.5,37.5&WIDTH=4096&HEIGHT=3364"
+  },
+  {
+   "name": "pa_t_00.jpg",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:4326&FORMAT=image/jpeg&STYLES=&LAYERS=Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual&BBOX=29.75,30.85,30.2,31.45&WIDTH=2048&HEIGHT=1760"
+  },
+  {
+   "name": "dem_7_72_51.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/72/51.png"
+  },
+  {
+   "name": "dem_7_72_52.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/72/52.png"
+  },
+  {
+   "name": "dem_7_72_53.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/72/53.png"
+  },
+  {
+   "name": "dem_7_72_54.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/72/54.png"
+  },
+  {
+   "name": "dem_7_72_55.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/72/55.png"
+  },
+  {
+   "name": "dem_7_72_56.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/72/56.png"
+  },
+  {
+   "name": "dem_7_73_51.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/73/51.png"
+  },
+  {
+   "name": "dem_7_73_52.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/73/52.png"
+  },
+  {
+   "name": "dem_7_73_53.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/73/53.png"
+  },
+  {
+   "name": "dem_7_73_54.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/73/54.png"
+  },
+  {
+   "name": "dem_7_73_55.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/73/55.png"
+  },
+  {
+   "name": "dem_7_73_56.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/73/56.png"
+  },
+  {
+   "name": "dem_7_74_51.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/74/51.png"
+  },
+  {
+   "name": "dem_7_74_52.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/74/52.png"
+  },
+  {
+   "name": "dem_7_74_53.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/74/53.png"
+  },
+  {
+   "name": "dem_7_74_54.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/74/54.png"
+  },
+  {
+   "name": "dem_7_74_55.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/74/55.png"
+  },
+  {
+   "name": "dem_7_74_56.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/74/56.png"
+  },
+  {
+   "name": "dem_7_75_51.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/75/51.png"
+  },
+  {
+   "name": "dem_7_75_52.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/75/52.png"
+  },
+  {
+   "name": "dem_7_75_53.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/75/53.png"
+  },
+  {
+   "name": "dem_7_75_54.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/75/54.png"
+  },
+  {
+   "name": "dem_7_75_55.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/75/55.png"
+  },
+  {
+   "name": "dem_7_75_56.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/75/56.png"
+  },
+  {
+   "name": "dem_7_76_51.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/76/51.png"
+  },
+  {
+   "name": "dem_7_76_52.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/76/52.png"
+  },
+  {
+   "name": "dem_7_76_53.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/76/53.png"
+  },
+  {
+   "name": "dem_7_76_54.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/76/54.png"
+  },
+  {
+   "name": "dem_7_76_55.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/76/55.png"
+  },
+  {
+   "name": "dem_7_76_56.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/76/56.png"
+  },
+  {
+   "name": "dem_7_77_51.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/77/51.png"
+  },
+  {
+   "name": "dem_7_77_52.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/77/52.png"
+  },
+  {
+   "name": "dem_7_77_53.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/77/53.png"
+  },
+  {
+   "name": "dem_7_77_54.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/77/54.png"
+  },
+  {
+   "name": "dem_7_77_55.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/77/55.png"
+  },
+  {
+   "name": "dem_7_77_56.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/7/77/56.png"
+  },
+  {
+   "name": "eox_16_38432_27040.jpg",
+   "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/16/27040/38432.jpg"
+  },
+  {
+   "name": "eox_16_38432_27041.jpg",
+   "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/16/27041/38432.jpg"
+  },
+  {
+   "name": "eox_16_38432_27042.jpg",
+   "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/16/27042/38432.jpg"
+  },
+  {
+   "name": "eox_16_38432_27043.jpg",
+   "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/16/27043/38432.jpg"
+  },
+  {
+   "name": "eox_16_38432_27044.jpg",
+   "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/16/27044/38432.jpg"
+  },
+  {
+   "name": "eox_16_38432_27045.jpg",
+   "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/16/27045/38432.jpg"
+  },
+  {
+   "name": "eox_16_38433_27040.jpg",
+   "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/16/27040/38433.jpg"
+  },
+  {
+   "name": "eox_16_38433_27041.jpg",
+   "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/16/27041/38433.jpg"
+  },
+  {
+   "name": "eox_16_38433_27042.jpg",
+   "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/16/27042/38433.jpg"
+  },
+  {
+   "name": "eox_16_38433_27043.jpg",
+   "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/16/27043/38433.jpg"
+  },
+  {
+   "name": "eox_16_38433_27044.jpg",
+   "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/16/27044/38433.jpg"
+  },
+  {
+   "name": "eox_16_38433_27045.jpg",
+   "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/16/27045/38433.jpg"
+  },
+  {
+   "name": "eox_16_38434_27040.jpg",
+   "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/16/27040/38434.jpg"
+  },
+  {
+   "name": "eox_16_38434_27041.jpg",
+   "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/16/27041/38434.jpg"
+  },
+  {
+   "name": "eox_16_38434_27042.jpg",
+   "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/16/27042/38434.jpg"
+  },
+  {
+   "name": "eox_16_38434_27043.jpg",
+   "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/16/27043/38434.jpg"
+  },
+  {
+   "name": "eox_16_38434_27044.jpg",
+   "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/16/27044/38434.jpg"
+  },
+  {
+   "name": "eox_16_38434_27045.jpg",
+   "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/16/27045/38434.jpg"
+  },
+  {
+   "name": "eox_16_38435_27040.jpg",
+   "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/16/27040/38435.jpg"
+  },
+  {
+   "name": "eox_16_38435_27041.jpg",
+   "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/16/27041/38435.jpg"
+  },
+  {
+   "name": "eox_16_38435_27042.jpg",
+   "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/16/27042/38435.jpg"
+  },
+  {
+   "name": "eox_16_38435_27043.jpg",
+   "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/16/27043/38435.jpg"
+  },
+  {
+   "name": "eox_16_38435_27044.jpg",
+   "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/16/27044/38435.jpg"
+  },
+  {
+   "name": "eox_16_38435_27045.jpg",
+   "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/16/27045/38435.jpg"
+  },
+  {
+   "name": "eox_16_38436_27040.jpg",
+   "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/16/27040/38436.jpg"
+  },
+  {
+   "name": "eox_16_38436_27041.jpg",
+   "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/16/27041/38436.jpg"
+  },
+  {
+   "name": "eox_16_38436_27042.jpg",
+   "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/16/27042/38436.jpg"
+  },
+  {
+   "name": "eox_16_38436_27043.jpg",
+   "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/16/27043/38436.jpg"
+  },
+  {
+   "name": "eox_16_38436_27044.jpg",
+   "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/16/27044/38436.jpg"
+  },
+  {
+   "name": "eox_16_38436_27045.jpg",
+   "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/16/27045/38436.jpg"
+  },
+  {
+   "name": "eox_16_38437_27040.jpg",
+   "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/16/27040/38437.jpg"
+  },
+  {
+   "name": "eox_16_38437_27041.jpg",
+   "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/16/27041/38437.jpg"
+  },
+  {
+   "name": "eox_16_38437_27042.jpg",
+   "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/16/27042/38437.jpg"
+  },
+  {
+   "name": "eox_16_38437_27043.jpg",
+   "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/16/27043/38437.jpg"
+  },
+  {
+   "name": "eox_16_38437_27044.jpg",
+   "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/16/27044/38437.jpg"
+  },
+  {
+   "name": "eox_16_38437_27045.jpg",
+   "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/16/27045/38437.jpg"
+  }
+ ],
+ "eox": {
+  "z": 16,
+  "x": [
+   38432,
+   38437
+  ],
+  "y": [
+   27040,
+   27045
+  ],
+  "credit": "Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016), CC BY 4.0"
+ }
+}
