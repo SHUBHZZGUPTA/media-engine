@@ -4,7 +4,7 @@ Usage: python3 tools/drive_backup.py jobs/drivebackup/<id>.json
 Job:
   {"id": "...",
    "items": [
-     {"folder": ["Media Backup", "BhuGol EN", "2026-12-03 Austria-Hungary"],
+     {"folder": ["Youtube", "Bhugol EN", "Shorts", "2026-12-03 Austria-Hungary"],
       "share": true,                      # optional: "anyone with the link" can view the files
       "files": [
         {"name": "video.mp4", "url": "https://..."},      # downloaded by the runner, then uploaded
@@ -84,6 +84,23 @@ class Drive:
             _, _, f = http("PUT", loc, fh.read(), {"Content-Type": mime, "Content-Length": str(size)})
         return f
 
+    def resolve(self, path):
+        parent = "root"
+        f = {"id": "root"}
+        for name in path:
+            f = self.find(name, parent)
+            if not f:
+                return None
+            parent = f["id"]
+        return f
+
+    def patch(self, fid, body=None, **params):
+        url = f"{API}/files/{fid}?" + urllib.parse.urlencode({**params, "fields": "id,name,parents"})
+        return http("PATCH", url, json.dumps(body or {}).encode(), {**self.h, "Content-Type": "application/json"})[2]
+
+    def parents(self, fid):
+        return http("GET", f"{API}/files/{fid}?fields=parents", headers=self.h)[2].get("parents", [])
+
     def share(self, fid):
         http("POST", f"{API}/files/{fid}/permissions", json.dumps({"role": "reader", "type": "anyone"}).encode(),
              {**self.h, "Content-Type": "application/json"})
@@ -99,9 +116,32 @@ def mime_for(name):
 def main():
     job = json.load(open(sys.argv[1]))
     os.makedirs("outputs/drivebackup", exist_ok=True)
-    rep = {"id": job["id"], "items": []}
+    rep = {"id": job["id"], "items": [], "ops": []}
     d = Drive(token())
-    for it in job["items"]:
+    # Optional reorganising ops, run first:
+    #   {"op": "rename", "path": [...], "to": "New name"}
+    #   {"op": "move",   "path": [...], "to": [...parent folder path, created if missing...]}
+    #   {"op": "trash",  "path": [...]}
+    for op in job.get("ops", []):
+        r = {"op": op["op"], "path": "/".join(op["path"])}
+        try:
+            f = d.resolve(op["path"])
+            if not f:
+                r["skipped"] = "not found"
+            elif op["op"] == "rename":
+                d.patch(f["id"], {"name": op["to"]})
+            elif op["op"] == "move":
+                tgt = d.folder(op["to"])
+                old = ",".join(d.parents(f["id"]))
+                if tgt["id"] not in old:
+                    d.patch(f["id"], addParents=tgt["id"], removeParents=old)
+            elif op["op"] == "trash":
+                d.patch(f["id"], {"trashed": True})
+            r["ok"] = True
+        except Exception as e:  # noqa: BLE001
+            r.update(ok=False, error=str(e)[:300])
+        rep["ops"].append(r)
+    for it in job.get("items", []):
         r = {"folder": "/".join(it["folder"]), "files": []}
         try:
             fol = d.folder(it["folder"])
@@ -151,7 +191,7 @@ def main():
         r["ok"] = "error" not in r and all(f.get("ok") for f in r["files"])
         rep["items"].append(r)
         print(json.dumps({"folder": r["folder"], "ok": r["ok"]}))
-    rep["ok"] = all(i["ok"] for i in rep["items"])
+    rep["ok"] = all(i["ok"] for i in rep["items"]) and all(o.get("ok") for o in rep["ops"])
     json.dump(rep, open(f"outputs/drivebackup/{job['id']}.json", "w"), indent=1)
     sys.exit(0 if rep["ok"] else 1)
 

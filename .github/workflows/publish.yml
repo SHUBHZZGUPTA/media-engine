@@ -44,7 +44,7 @@ jobs:
           mkdir -p main/outputs/publish
           python3 main/tools/yt_publish.py q main/outputs/publish/$ID.json
       - name: Back up to Google Drive
-        # Saves the original upload (video, caption, info) to Drive › Media Backup. Can never fail the publish.
+        # Saves the original upload (video, caption, info) to Drive › Youtube › <channel> › Shorts|Long. Can never fail the publish.
         if: success()
         continue-on-error: true
         timeout-minutes: 20

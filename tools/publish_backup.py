@@ -2,8 +2,8 @@
 
 Usage (from the main checkout): python3 tools/publish_backup.py <queue dir> <publish result json>
 Builds jobs-style input for tools/drive_backup.py and runs it:
-  Media Backup / <channel folder> / <YYYY-MM-DD title>/ video.mp4, caption.txt, info.txt (+ thumbnail if queued)
-BhuGol EN uploads are shared as "anyone with the link" so vidIQ can import them for Instagram.
+  Youtube / <channel folder> / Shorts|Long / <YYYY-MM-DD title>/ video.mp4, caption.txt, info.txt (+ thumbnail if queued)
+Bhugol EN Shorts are shared as "anyone with the link" so vidIQ can import them for Instagram.
 Writes outputs/drivebackup/pub-<id>.json. Never fails the publish workflow (the step is continue-on-error).
 """
 import datetime, json, os, re, subprocess, sys
@@ -11,8 +11,8 @@ import datetime, json, os, re, subprocess, sys
 qdir, result = sys.argv[1], sys.argv[2]
 P = json.load(open(os.path.join(qdir, "publish.json")))
 R = json.load(open(result)) if os.path.exists(result) else {}
-CH = {"YT_RT_BHUGOL_EN": "BhuGol EN", "YT_RT_BHUGOL_HI": "BhuGol HI", "YT_RT_MM_EN": "Money Mirage EN",
-      "YT_RT_MM_HI": "Money Mirage HI", "YT_RT_FSI_EN": "Five Star Intel"}
+CH = {"YT_RT_BHUGOL_EN": "Bhugol EN", "YT_RT_BHUGOL_HI": "Bhugol Hindi", "YT_RT_MM_EN": "Money Mirage EN",
+      "YT_RT_MM_HI": "Money Mirage Hindi", "YT_RT_FSI_EN": "Five Star Intel"}
 channel = CH.get(P.get("token_secret"), P.get("token_secret", "Other"))
 when = P.get("publishAt")
 t = datetime.datetime.fromisoformat(when.replace("Z", "+00:00")) if when else datetime.datetime.now(datetime.timezone.utc)
@@ -28,8 +28,22 @@ files = [{"name": "video.mp4", "path": os.path.abspath(os.path.join(qdir, P.get(
          {"name": "caption.txt", "text": caption}, {"name": "info.txt", "text": info}]
 if P.get("thumbnail") and os.path.exists(os.path.join(qdir, P["thumbnail"])):
     files.append({"name": P["thumbnail"], "path": os.path.abspath(os.path.join(qdir, P["thumbnail"]))})
-job = {"id": "pub-" + P["id"], "items": [{"folder": ["Media Backup", channel, f"{ist:%Y-%m-%d} {title}"],
-                                          "share": channel == "BhuGol EN", "files": files}]}
+
+def kind(video):
+    """Shorts = vertical and at most 3 minutes; everything else is Long."""
+    try:
+        out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                              "stream=width,height:format=duration", "-of", "json", video],
+                             capture_output=True, text=True, timeout=60).stdout
+        j = json.loads(out); st = j["streams"][0]
+        return "Shorts" if st["height"] > st["width"] and float(j["format"]["duration"]) <= 180 else "Long"
+    except Exception:  # noqa: BLE001
+        return "Long" if P.get("thumbnail") else "Shorts"
+
+
+k = kind(files[0]["path"])
+job = {"id": "pub-" + P["id"], "items": [{"folder": ["Youtube", channel, k, f"{ist:%Y-%m-%d} {title}"],
+                                          "share": channel == "Bhugol EN" and k == "Shorts", "files": files}]}
 os.makedirs("jobs/drivebackup", exist_ok=True)
 path = f"/tmp/pub-{P['id']}.json"
 json.dump(job, open(path, "w"), ensure_ascii=False)
