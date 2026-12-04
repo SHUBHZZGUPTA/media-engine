@@ -1,0 +1,106 @@
+{
+ "params": {
+  "name": "turkey2c-en-v1",
+  "src_dir": "turkey2c",
+  "page_dir": "hf_en",
+  "src_parts": [
+   "turkey2c.tgz.part00",
+   "turkey2c.tgz.part01"
+  ],
+  "src_sha256": "78b76388cc0fbe75f580000ad45c1722008c5e920ad2f636adad274e71a51cb3",
+  "dur": 86.748,
+  "fps": 30,
+  "workers": 3,
+  "jpeg_q": 95,
+  "stills": [
+   0,
+   60,
+   288,
+   383,
+   465,
+   618,
+   660,
+   720,
+   855,
+   990,
+   1080,
+   1208,
+   1230,
+   1305,
+   1365,
+   1458,
+   1530,
+   1590,
+   1725,
+   1830,
+   1905,
+   1956,
+   2040,
+   2160,
+   2235,
+   2250,
+   2340,
+   2430,
+   2520,
+   2550,
+   2602
+  ],
+  "still_every_s": 5,
+  "render_timeout_s": 16000
+ },
+ "steps": {
+  "hardware": "Tesla T4, 15360 MiB, 580.178.04\nTesla T4, 15360 MiB, 580.178.04",
+  "node": "v22.23.4",
+  "apt": 0,
+  "nvidia_debs": [
+   "libnvidia-egl-wayland1_1%3a1.1.24-1ubuntu1_amd64.deb",
+   "libnvidia-gl-580_580.178.04-1ubuntu1_amd64.deb",
+   "libnvidia-gpucomp-580_580.178.04-1ubuntu1_amd64.deb"
+  ],
+  "x265": true,
+  "source": {
+   "sha256": "78b76388cc0fbe75f580000ad45c1722008c5e920ad2f636adad274e71a51cb3",
+   "ok": true,
+   "bytes": 57340047
+  },
+  "npm": {
+   "exit": 0,
+   "tail": "npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n\nchrome-headless-shell@158.0.8127.107 /tmp/chs/chrome-headless-shell/linux-158.0.8127.107/chrome-headless-shell-linux64/chrome-headless-shell\n"
+  },
+  "render": {
+   "codes": [
+    0,
+    0,
+    0
+   ],
+   "secs": 483.1,
+   "frames": 2602,
+   "workers": 3
+  },
+  "concat": {
+   "exit": 0,
+   "secs": 0.6,
+   "tail": ""
+  }
+ },
+ "renderer": [
+  "ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)",
+  "ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)",
+  "ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)"
+ ],
+ "final": {
+  "bytes": 245959392,
+  "sha256": "5542bc532ace50ccc7467436ce934654606c2346232403d2223d80d0c7c36f96",
+  "probe": "1080,1920,2602\n86.733333"
+ },
+ "parts": [
+  "turkey2c-en-v1.mp4.part00",
+  "turkey2c-en-v1.mp4.part01",
+  "turkey2c-en-v1.mp4.part02",
+  "turkey2c-en-v1.mp4.part03",
+  "turkey2c-en-v1.mp4.part04",
+  "turkey2c-en-v1.mp4.part05",
+  "turkey2c-en-v1.mp4.part06"
+ ],
+ "verdict": "GPU RENDER COMPLETE"
+}
