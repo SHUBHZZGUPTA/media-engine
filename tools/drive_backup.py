@@ -119,6 +119,16 @@ def main():
                                 open(src, "w", encoding="utf-8").write(x["text"])
                             elif "path" in x:
                                 src = x["path"]
+                            elif "youtube" in x:          # public YouTube video id, fetched with yt-dlp
+                                import subprocess
+                                src = os.path.join(tmp, "yt.mp4")
+                                p = subprocess.run([sys.executable, "-m", "yt_dlp", "-q", "--no-warnings",
+                                                    "-f", "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b",
+                                                    "--merge-output-format", "mp4", "-o", src,
+                                                    "https://www.youtube.com/watch?v=" + x["youtube"]],
+                                                   capture_output=True, text=True, timeout=1800)
+                                if p.returncode or not os.path.exists(src):
+                                    raise RuntimeError("yt-dlp: " + (p.stderr or p.stdout)[-300:])
                             else:
                                 req = urllib.request.Request(x["url"], headers={"User-Agent": "media-engine/1.0"})
                                 with urllib.request.urlopen(req, timeout=600) as resp, open(src, "wb") as out:
