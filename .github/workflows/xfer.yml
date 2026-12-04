@@ -1,0 +1,67 @@
+name: xfer
+# Video hand-off for backups. Push jobs/xfer/<id>.json to main:
+#   {"id": "...", "files": [{"name": "video.mp4", "url": "https://..."}]}
+# The runner downloads each file and pushes them to a temporary orphan branch
+# xfer/<id> (never to main, so videos don't bloat the repo's history).
+# The chat copies the files to Google Drive and then deletes the branch.
+# A small report lands on main at outputs/xfer/<id>.json.
+on:
+  push:
+    branches: [main]
+    paths: ['jobs/xfer/*.json']
+permissions:
+  contents: write
+concurrency:
+  group: xfer
+  cancel-in-progress: false
+jobs:
+  xfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Download and push to xfer branches
+        run: |
+          git config --global user.name "media-engine-bot"
+          git config --global user.email "media-engine-bot@users.noreply.github.com"
+          mkdir -p outputs/xfer
+          CHANGED=$(git diff --name-only HEAD~1 HEAD -- 'jobs/xfer/*.json' || true)
+          for f in $CHANGED; do
+            [ -f "$f" ] || continue
+            id=$(basename "$f" .json)
+            work=$(mktemp -d)
+            python3 - "$f" "$work" "outputs/xfer/$id.json" <<'PY'
+          import json, os, sys, urllib.request
+          job = json.load(open(sys.argv[1])); work = sys.argv[2]; rep = []
+          for x in job["files"]:
+              try:
+                  req = urllib.request.Request(x["url"], headers={"User-Agent": "media-engine/1.0"})
+                  with urllib.request.urlopen(req, timeout=300) as r:
+                      data = r.read()
+                  if len(data) > 95 * 1024 * 1024:
+                      raise RuntimeError(f"too large for one git file: {len(data)} bytes")
+                  open(os.path.join(work, x["name"]), "wb").write(data)
+                  rep.append({"name": x["name"], "ok": True, "bytes": len(data)})
+              except Exception as e:  # noqa: BLE001
+                  rep.append({"name": x["name"], "ok": False, "error": repr(e)[:300]})
+          json.dump({"id": job["id"], "branch": "xfer/" + job["id"], "files": rep},
+                    open(sys.argv[3], "w"), indent=1)
+          print(json.dumps(rep))
+          PY
+            if ls "$work"/* >/dev/null 2>&1; then
+              ( cd "$work" && git init -q -b x && git add -A && git commit -qm "xfer $id [skip ci]" \
+                && git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "x:refs/heads/xfer/$id" )
+            fi
+            rm -rf "$work"
+          done
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Record report on main
+        if: always()
+        run: |
+          git add outputs/xfer || true
+          git diff --cached --quiet && exit 0
+          git commit -qm "xfer outputs [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
