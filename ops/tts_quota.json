@@ -6,101 +6,11 @@
  },
  "reservations": [
   {
-   "key": "longform",
-   "date": "2026-11-09",
-   "n": 10,
-   "project": "india-remake",
-   "note": "India remake English voice day 1 (takes v1-v10)"
-  },
-  {
-   "key": "longform",
-   "date": "2026-11-10",
-   "n": 6,
-   "project": "bhugol-desert",
-   "note": "Thar desert long-form EN (3 parts) + HI (3 parts) on 3.8 Flash TTS",
-   "model": "gemini-3.8-flash-tts"
-  },
-  {
-   "key": "longform",
-   "date": "2026-11-11",
-   "n": 10,
-   "project": "india-remake",
-   "note": "India remake 3.8 re-voice takes p05-p14",
-   "model": "gemini-3.8-flash-tts"
-  },
-  {
-   "key": "longform",
-   "date": "2026-11-12",
-   "n": 4,
-   "project": "india-remake",
-   "note": "India remake p14 + retakes p05 p06 p12",
-   "model": "gemini-3.8-flash-tts"
-  },
-  {
-   "key": "longform",
-   "date": "2026-11-13",
-   "n": 4,
-   "project": "india-remake",
-   "note": "India remake retake p09 + rerolls of any retake that misses",
-   "model": "gemini-3.8-flash-tts"
-  },
-  {
-   "key": "longform",
-   "date": "2026-11-13",
-   "n": 3,
-   "project": "india-remake",
-   "note": "India remake register test p05 p12 p14",
-   "model": "gemini-3.8-flash-tts"
-  },
-  {
-   "key": "longform",
-   "date": "2026-11-14",
-   "n": 6,
-   "project": "bhugol-desert",
-   "note": "Thar desert v3 full re-voice (7 time-jump lines): EN 3 parts + HI 3 parts on 3.8",
-   "model": "gemini-3.8-flash-tts"
-  },
-  {
    "key": "default",
-   "date": "2026-11-16",
-   "n": 3,
-   "project": "bhugol-what-if",
-   "note": "Singapore HI + Czechia/Slovakia EN+HI after the 13:30 IST reset"
-  },
-  {
-   "key": "default",
-   "date": "2026-11-16",
+   "date": "2026-12-05",
    "n": 2,
-   "project": "tiny-countries",
-   "note": "BHUGOL Short tiny countries EN+HI on gemini-3.8 (waiting for reset)"
-  },
-  {
-   "key": "longform",
-   "date": "2026-11-16",
-   "n": 3,
-   "project": "gta6-vs-miami",
-   "note": "GTA6 vs Miami EN narration parts B-D (Fenrir)"
-  },
-  {
-   "key": "default",
-   "date": "2026-11-17",
-   "n": 1,
-   "project": "bhugol-what-if",
-   "note": "Benelux HI (first run's HI audio was lost in a push conflict)"
-  },
-  {
-   "key": "default",
-   "date": "2026-11-17",
-   "n": 2,
-   "project": "drive-across",
-   "note": "BHUGOL Short 'drive across in an hour' EN+HI on gemini-3.8 after the 13:30 IST reset"
-  },
-  {
-   "key": "longform",
-   "date": "2026-11-17",
-   "n": 3,
-   "project": "romania-facts-lf",
-   "note": "Romania facts long-form EN: full-script single take x3 (Fenrir, 3.8), after 13:30 IST reset"
+   "project": "bhugol-turkey2c",
+   "note": "Turkey two-continents Short EN + HI on gemini-3.8-flash-tts (push after 13:30 IST)"
   }
  ]
 }
