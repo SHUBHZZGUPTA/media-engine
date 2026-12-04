@@ -3,13 +3,14 @@
   "platformAccountId": "30156033577327167",
   "rules": {
     "slots_ist": [
-      "12:30 backlog",
-      "17:00 new Short (else backlog)",
-      "20:30 new Short (else backlog)"
+      "12:30 backlog (only slot for backlog)",
+      "17:00 new Short only",
+      "20:30 new Short only"
     ],
     "caption": "max 5 hashtags, no AI label, captions as below",
     "order": "backlog = YouTube views, highest first",
-    "approval": "Shubham approved posting these without per-post review (2026-12-04)"
+    "approval": "Shubham approved posting these without per-post review (2026-12-04)",
+    "changed": "2026-12-04: Shubham moved backlog to 12:30 only; evening slots reserved for new Shorts"
   },
   "posted": [
     {
@@ -56,9 +57,8 @@
       "views": 21701,
       "uploadId": "40d5c589-b7b2-47c2-b65b-984360011421",
       "caption": "The Las Vegas Strip Isn't in Las Vegas? 🤯\n\nIs it Vegas, or is it Paradise? Tell us in the comments 👇\n\nFollow @bhugol.yt for more geography fun facts 🌍\n\n#geography #maps #geographyfacts #worldfacts #didyouknow",
-      "status": "scheduled",
-      "at": "2026-12-05T17:00:00+05:30",
-      "vidiq_postId": "9472f087-2921-4b58-bf3c-920c06c04fbb"
+      "status": "queued",
+      "vidiq_draftId": "9472f087-2921-4b58-bf3c-920c06c04fbb"
     },
     {
       "video_id": "3jI_voskKSg",
@@ -176,9 +176,8 @@
       "views": 3598,
       "uploadId": "9fb75bfa-c45c-488a-ac82-646427cef714",
       "caption": "Why Is Australia So Empty? 🤯\n\nBeach life or outback life? Tell us in the comments 👇\n\nFollow @bhugol.yt for more geography fun facts 🌍\n\n#geography #maps #geographyfacts #worldfacts #didyouknow",
-      "status": "scheduled",
-      "at": "2026-12-05T20:30:00+05:30",
-      "vidiq_postId": "9c4e7776-931d-4ce8-8d05-087868c62604"
+      "status": "queued",
+      "vidiq_draftId": "9c4e7776-931d-4ce8-8d05-087868c62604"
     },
     {
       "video_id": "BpuSJkhqT0g",
@@ -186,9 +185,8 @@
       "views": 2947,
       "uploadId": "de30ec35-f323-45be-91f1-67e8f8f3ee40",
       "caption": "THERE IS A COUNTRY INSIDE A COUNTRY!? 🤯\n\nWhat do you think? Tell us in the comments 👇\n\nFollow @bhugol.yt for more geography fun facts 🌍\n\n#geography #maps #geographyfacts #worldfacts #didyouknow",
-      "status": "scheduled",
-      "at": "2026-12-06T17:00:00+05:30",
-      "vidiq_postId": "5db78e09-43ed-489e-b613-650eba8facca"
+      "status": "queued",
+      "vidiq_draftId": "5db78e09-43ed-489e-b613-650eba8facca"
     },
     {
       "video_id": "Xqsbsn4HKJ8",
@@ -196,9 +194,8 @@
       "views": 2771,
       "uploadId": "8d1b5632-6a7d-4515-b10a-ff9773a970be",
       "caption": "Earth’s Loneliest Spot is !\n\nWhat do you think? Tell us in the comments 👇\n\nFollow @bhugol.yt for more geography fun facts 🌍\n\n#geography #maps #geographyfacts #worldfacts #didyouknow",
-      "status": "scheduled",
-      "at": "2026-12-06T20:30:00+05:30",
-      "vidiq_postId": "b60bea52-3ff1-49cc-847e-dd33a9c8ef41"
+      "status": "queued",
+      "vidiq_draftId": "b60bea52-3ff1-49cc-847e-dd33a9c8ef41"
     },
     {
       "video_id": "RqoLZkoFA64",
@@ -206,9 +203,8 @@
       "views": 2751,
       "uploadId": "67643faf-3bec-4995-8924-02b8d36221ab",
       "caption": "Why SPACEX launches Rockets From Here? 🚀\n\nWhat do you think? Tell us in the comments 👇\n\nFollow @bhugol.yt for more geography fun facts 🌍\n\n#geography #maps #geographyfacts #worldfacts #didyouknow",
-      "status": "scheduled",
-      "at": "2026-12-07T17:00:00+05:30",
-      "vidiq_postId": "a49d74a3-0885-4e71-bf75-7ee8bf466bf5"
+      "status": "queued",
+      "vidiq_draftId": "a49d74a3-0885-4e71-bf75-7ee8bf466bf5"
     },
     {
       "video_id": "BX4MzPqN-V4",
@@ -216,9 +212,8 @@
       "views": 2320,
       "uploadId": "685719a0-de22-43eb-a7cd-d8406a0e14d4",
       "caption": "Why Is the USA So Much Colder Than Europe? 🥶\n\nAmerican winter or European winter? Tell us in the comments 👇\n\nFollow @bhugol.yt for more geography fun facts 🌍\n\n#geography #maps #geographyfacts #worldfacts #didyouknow",
-      "status": "scheduled",
-      "at": "2026-12-07T20:30:00+05:30",
-      "vidiq_postId": "e31cb9e9-0b06-49b2-9e83-74f61d99f6b5"
+      "status": "queued",
+      "vidiq_draftId": "e31cb9e9-0b06-49b2-9e83-74f61d99f6b5"
     },
     {
       "video_id": "3bNkMrDTJ9o",
@@ -226,9 +221,8 @@
       "views": 2221,
       "uploadId": "b432bd79-67c2-4484-a16c-e38c1d21c141",
       "caption": "What If These 5 Countries Merged? 🌍\n\nSo, one flag or five? Tell us in the comments 👇\n\nFollow @bhugol.yt for more geography fun facts 🌍\n\n#geography #maps #geographyfacts #worldfacts #didyouknow",
-      "status": "scheduled",
-      "at": "2026-12-08T17:00:00+05:30",
-      "vidiq_postId": "54ae3aec-be03-47b7-b5c3-7d0adae39d00"
+      "status": "queued",
+      "vidiq_draftId": "54ae3aec-be03-47b7-b5c3-7d0adae39d00"
     },
     {
       "video_id": "dTtEy11z9K0",
@@ -236,9 +230,8 @@
       "views": 2186,
       "uploadId": "c931d5d4-f808-4e58-8b2f-e8272bfa2d27",
       "caption": "What If South Africa and Lesotho Merged? 🤯\n\nOne country, or two? Tell us in the comments 👇\n\nFollow @bhugol.yt for more geography fun facts 🌍\n\n#geography #maps #geographyfacts #worldfacts #didyouknow",
-      "status": "scheduled",
-      "at": "2026-12-08T20:30:00+05:30",
-      "vidiq_postId": "361e3e95-8a37-416f-a5d5-df776cf0c2c8"
+      "status": "queued",
+      "vidiq_draftId": "361e3e95-8a37-416f-a5d5-df776cf0c2c8"
     },
     {
       "video_id": "PIvCYeXXNrY",
@@ -246,9 +239,8 @@
       "views": 2117,
       "uploadId": "3cebc3e6-9df8-484b-92be-e083be7d3411",
       "caption": "5 Tiniest Countries on Earth 🤏\n\nWhat do you think? Tell us in the comments 👇\n\nFollow @bhugol.yt for more geography fun facts 🌍\n\n#geography #maps #geographyfacts #worldfacts #didyouknow",
-      "status": "scheduled",
-      "at": "2026-12-09T17:00:00+05:30",
-      "vidiq_postId": "9e17f89c-9acb-48c5-8cab-a1ede82eb8d5"
+      "status": "queued",
+      "vidiq_draftId": "9e17f89c-9acb-48c5-8cab-a1ede82eb8d5"
     },
     {
       "video_id": "a1yv1Ul3tdM",
@@ -256,9 +248,8 @@
       "views": 2107,
       "uploadId": "4feb1f53-baf1-4a07-9bff-a3c7329cfd44",
       "caption": "What If Vice City Was a Country? 🤯\n\nVice city, or Florida? Tell us in the comments 👇\n\nFollow @bhugol.yt for more geography fun facts 🌍\n\n#geography #maps #geographyfacts #worldfacts #didyouknow",
-      "status": "scheduled",
-      "at": "2026-12-09T20:30:00+05:30",
-      "vidiq_postId": "8a9f4d40-9c3a-4ded-9055-10d6a730a57b"
+      "status": "queued",
+      "vidiq_draftId": "8a9f4d40-9c3a-4ded-9055-10d6a730a57b"
     },
     {
       "video_id": "tPaQ5uSt848",
@@ -266,9 +257,8 @@
       "views": 2063,
       "uploadId": "12f48c32-df37-4c65-af16-81bcd8bec5a4",
       "caption": "What If Senegal and Gambia Merged? 🤯\n\nOne country, or two? Tell us in the comments 👇\n\nFollow @bhugol.yt for more geography fun facts 🌍\n\n#geography #maps #geographyfacts #worldfacts #didyouknow",
-      "status": "scheduled",
-      "at": "2026-12-10T17:00:00+05:30",
-      "vidiq_postId": "58c82365-c186-4422-b04d-344ac77bd6fe"
+      "status": "queued",
+      "vidiq_draftId": "58c82365-c186-4422-b04d-344ac77bd6fe"
     },
     {
       "video_id": "9zhgldxbSU0",
@@ -276,9 +266,8 @@
       "views": 2045,
       "uploadId": "dd4564bb-7630-428f-b3d5-0c73767500bb",
       "caption": "Why Time Zones Looks So Strange 🌍\n\nWhat do you think? Tell us in the comments 👇\n\nFollow @bhugol.yt for more geography fun facts 🌍\n\n#geography #maps #geographyfacts #worldfacts #didyouknow",
-      "status": "scheduled",
-      "at": "2026-12-10T20:30:00+05:30",
-      "vidiq_postId": "c7c5ac1e-b289-4171-8ab7-2286b50772ee"
+      "status": "queued",
+      "vidiq_draftId": "c7c5ac1e-b289-4171-8ab7-2286b50772ee"
     },
     {
       "video_id": "0RWsdoGAQf0",
@@ -286,9 +275,8 @@
       "views": 1981,
       "uploadId": "c1e2c3fc-9570-4ec5-bf60-8feb3cf560d5",
       "caption": "Russia And America Are Secretly Neighbours?!\n\nWhat do you think? Tell us in the comments 👇\n\nFollow @bhugol.yt for more geography fun facts 🌍\n\n#geography #maps #geographyfacts #worldfacts #didyouknow",
-      "status": "scheduled",
-      "at": "2026-12-11T17:00:00+05:30",
-      "vidiq_postId": "1c95c27e-a117-43da-b788-b19e551e7448"
+      "status": "queued",
+      "vidiq_draftId": "1c95c27e-a117-43da-b788-b19e551e7448"
     },
     {
       "video_id": "VUIJlnNZ5Bc",
@@ -296,9 +284,8 @@
       "views": 1901,
       "uploadId": "fa466b55-25f5-4e4b-8e16-cc1c46a73614",
       "caption": "Your Map Is Lying About Brazil 🇧🇷\n\nWhat do you think? Tell us in the comments 👇\n\nFollow @bhugol.yt for more geography fun facts 🌍\n\n#geography #maps #geographyfacts #worldfacts #didyouknow",
-      "status": "scheduled",
-      "at": "2026-12-11T20:30:00+05:30",
-      "vidiq_postId": "559d8bc3-5dfd-445a-9787-158b477f0833"
+      "status": "queued",
+      "vidiq_draftId": "559d8bc3-5dfd-445a-9787-158b477f0833"
     },
     {
       "video_id": "tmveUV6M_qM",
@@ -306,9 +293,8 @@
       "views": 1883,
       "uploadId": "d1fc7627-253d-4904-841f-e1df7a156939",
       "caption": "What If the Netherlands and Belgium Merged? 🤯\n\nOne country, or two? Tell us in the comments 👇\n\nFollow @bhugol.yt for more geography fun facts 🌍\n\n#geography #maps #geographyfacts #worldfacts #didyouknow",
-      "status": "scheduled",
-      "at": "2026-12-12T17:00:00+05:30",
-      "vidiq_postId": "89f7f156-0da6-4d39-b9da-42346e864bb8"
+      "status": "queued",
+      "vidiq_draftId": "89f7f156-0da6-4d39-b9da-42346e864bb8"
     },
     {
       "video_id": "1FZgLEu7iuo",
@@ -316,9 +302,8 @@
       "views": 1878,
       "uploadId": "af91ae97-6bea-4126-9d00-45fc4d09ee8a",
       "caption": "It Hasn't Rained Here in 2 Million Years?!\n\nWhat do you think? Tell us in the comments 👇\n\nFollow @bhugol.yt for more geography fun facts 🌍\n\n#geography #maps #geographyfacts #worldfacts #didyouknow",
-      "status": "scheduled",
-      "at": "2026-12-12T20:30:00+05:30",
-      "vidiq_postId": "9d7d7063-0e3f-4a62-84fc-304fc02907dc"
+      "status": "queued",
+      "vidiq_draftId": "9d7d7063-0e3f-4a62-84fc-304fc02907dc"
     },
     {
       "video_id": "8P1Zc6upUr4",
@@ -326,9 +311,8 @@
       "views": 1865,
       "uploadId": "7f93cd26-e643-41f3-b5ac-0a2315cfcda0",
       "caption": "Top 5 Biggest Countries (One Is a Trick)\n\nWhat do you think? Tell us in the comments 👇\n\nFollow @bhugol.yt for more geography fun facts 🌍\n\n#geography #maps #geographyfacts #worldfacts #didyouknow",
-      "status": "scheduled",
-      "at": "2026-12-13T17:00:00+05:30",
-      "vidiq_postId": "30c73837-ab2b-4ae2-ac36-47288c89a470"
+      "status": "queued",
+      "vidiq_draftId": "30c73837-ab2b-4ae2-ac36-47288c89a470"
     },
     {
       "video_id": "u_7W7Dpvfhk",
@@ -336,9 +320,8 @@
       "views": 1843,
       "uploadId": "f4a28fce-a0bb-4469-9c25-407911352d01",
       "caption": "What If Colombia and Panama Reunited? 🤯\n\nOne country, or two? Tell us in the comments 👇\n\nFollow @bhugol.yt for more geography fun facts 🌍\n\n#geography #maps #geographyfacts #worldfacts #didyouknow",
-      "status": "scheduled",
-      "at": "2026-12-13T20:30:00+05:30",
-      "vidiq_postId": "e8be8372-8384-4024-ad0c-fd1d36600928"
+      "status": "queued",
+      "vidiq_draftId": "e8be8372-8384-4024-ad0c-fd1d36600928"
     },
     {
       "video_id": "uKFTVF-yY4U",
@@ -346,9 +329,8 @@
       "views": 1836,
       "uploadId": "845559e2-c5c3-4181-a92d-bead06b085fe",
       "caption": "America’s Giant Wall… is Built Out of Trees?!\n\nWhat do you think? Tell us in the comments 👇\n\nFollow @bhugol.yt for more geography fun facts 🌍\n\n#geography #maps #geographyfacts #worldfacts #didyouknow",
-      "status": "scheduled",
-      "at": "2026-12-14T17:00:00+05:30",
-      "vidiq_postId": "9f094f58-fcd8-48d2-9a86-9bce540ef1ee"
+      "status": "queued",
+      "vidiq_draftId": "9f094f58-fcd8-48d2-9a86-9bce540ef1ee"
     },
     {
       "video_id": "-PJYpUVDU_k",
@@ -356,9 +338,8 @@
       "views": 1751,
       "uploadId": "8b03b67d-412e-4d2d-8727-3b3f15fc1c8f",
       "caption": "Countries With a Hidden Twin? 🌍\n\n[cheeky, quick, trailing off] Want to go double or nothing? Tell us in the comments 👇\n\nFollow @bhugol.yt for more geography fun facts 🌍\n\n#geography #maps #geographyfacts #worldfacts #didyouknow",
-      "status": "scheduled",
-      "at": "2026-12-14T20:30:00+05:30",
-      "vidiq_postId": "3face5ef-7637-435c-a6e3-99d5d7dc8892"
+      "status": "queued",
+      "vidiq_draftId": "3face5ef-7637-435c-a6e3-99d5d7dc8892"
     },
     {
       "video_id": "kT9vxAvTlR4",
@@ -366,9 +347,8 @@
       "views": 1719,
       "uploadId": "f694dca1-8800-489b-88d5-9ee355e845e7",
       "caption": "What If Switzerland and Liechtenstein Merged? 🤯\n\nOne country, or two? Tell us in the comments 👇\n\nFollow @bhugol.yt for more geography fun facts 🌍\n\n#geography #maps #geographyfacts #worldfacts #didyouknow",
-      "status": "scheduled",
-      "at": "2026-12-15T17:00:00+05:30",
-      "vidiq_postId": "a3a66f57-a7b4-4f40-be33-474da8592e3f"
+      "status": "queued",
+      "vidiq_draftId": "a3a66f57-a7b4-4f40-be33-474da8592e3f"
     },
     {
       "video_id": "tguh2PRw9oY",
@@ -376,9 +356,8 @@
       "views": 1654,
       "uploadId": "674f32fb-607d-465b-b1fa-2cda794e1b8c",
       "caption": "Real Reason behind Delhi's Smog Escape? 🇮🇳\n\nWhat do you think? Tell us in the comments 👇\n\nFollow @bhugol.yt for more geography fun facts 🌍\n\n#geography #maps #geographyfacts #worldfacts #didyouknow",
-      "status": "scheduled",
-      "at": "2026-12-15T20:30:00+05:30",
-      "vidiq_postId": "0c4f3174-0b7d-4aa6-b10a-d44ac37b8b8c"
+      "status": "queued",
+      "vidiq_draftId": "0c4f3174-0b7d-4aa6-b10a-d44ac37b8b8c"
     },
     {
       "video_id": "LtfAKde0Q3U",
@@ -386,9 +365,8 @@
       "views": 1648,
       "uploadId": "cb867f1b-dd7f-48d5-8a5c-800bd321c46c",
       "caption": "India’s Biggest Superpower Isn’t the Himalayas 🤯\n\nWhat do you think? Tell us in the comments 👇\n\nFollow @bhugol.yt for more geography fun facts 🌍\n\n#geography #maps #geographyfacts #worldfacts #didyouknow",
-      "status": "scheduled",
-      "at": "2026-12-16T17:00:00+05:30",
-      "vidiq_postId": "90942fc6-b338-447e-99bf-35bfb7057011"
+      "status": "queued",
+      "vidiq_draftId": "90942fc6-b338-447e-99bf-35bfb7057011"
     },
     {
       "video_id": "hg3RpyWGwKQ",
@@ -396,9 +374,8 @@
       "views": 1597,
       "uploadId": "081771ec-ab75-44a6-946a-093f7352654b",
       "caption": "5 Countries You Can Drive Across in an Hour 🚗\n\nSo, fastest to cross? Tell us in the comments 👇\n\nFollow @bhugol.yt for more geography fun facts 🌍\n\n#geography #maps #geographyfacts #worldfacts #didyouknow",
-      "status": "scheduled",
-      "at": "2026-12-16T20:30:00+05:30",
-      "vidiq_postId": "c3e24d51-4c18-4d4d-a1be-005b6f106ef1"
+      "status": "queued",
+      "vidiq_draftId": "c3e24d51-4c18-4d4d-a1be-005b6f106ef1"
     },
     {
       "video_id": "GPyIc2Sl_nY",
