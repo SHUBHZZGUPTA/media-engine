@@ -1,0 +1,34 @@
+{
+ "id": "pyramid-en-v2",
+ "script": "gpu/hf3d_render.py",
+ "accelerator": "NvidiaTeslaT4",
+ "internet": true,
+ "timeout_minutes": 60,
+ "wait_minutes": 150,
+ "params": {
+  "name": "pyramid-en-v2",
+  "src_dir": "pyramid2",
+  "page_dir": "hf_en",
+  "src_parts": [
+   "pyramid2.tgz.part00",
+   "pyramid2.tgz.part01"
+  ],
+  "src_sha256": "a813f34e07ea555d792cf983fef6b8db256429f503154368094d3a31dd9f6dd2",
+  "dur": 73.058,
+  "fps": 30,
+  "workers": 3,
+  "jpeg_q": 95,
+  "stills": [
+   0,
+   3,
+   600,
+   1200,
+   1600,
+   1800,
+   2100,
+   2185
+  ],
+  "still_every_s": 5,
+  "render_timeout_s": 16000
+ }
+}
