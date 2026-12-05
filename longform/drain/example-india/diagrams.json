@@ -1,0 +1,92 @@
+[
+ {
+  "key": "dg_diver_0",
+  "d": "diver",
+  "dur": 7.7,
+  "p": {}
+ },
+ {
+  "key": "dg_iceglobe_0",
+  "d": "iceglobe",
+  "dur": 11.82,
+  "p": {
+   "lon0": 100,
+   "lon1": -10
+  }
+ },
+ {
+  "key": "dg_lemuria_0",
+  "d": "lemuria",
+  "dur": 10.68,
+  "p": {}
+ },
+ {
+  "key": "dg_qutub_0",
+  "d": "qutub",
+  "dur": 9.1,
+  "p": {}
+ },
+ {
+  "key": "dg_drift_0",
+  "d": "drift",
+  "dur": 23.98,
+  "p": {
+   "from": 80,
+   "to": 33
+  }
+ },
+ {
+  "key": "dg_drift_1",
+  "d": "drift",
+  "dur": 7.48,
+  "p": {
+   "from": 33,
+   "to": 0
+  }
+ },
+ {
+  "key": "dg_mud_0",
+  "d": "mud",
+  "dur": 11.22,
+  "p": {}
+ },
+ {
+  "key": "dg_geoglobe_0",
+  "d": "geoglobe",
+  "dur": 17.96,
+  "p": {
+   "lon0": -40,
+   "lon1": -82
+  }
+ },
+ {
+  "key": "dg_geoid_0",
+  "d": "geoid",
+  "dur": 18.78,
+  "p": {
+   "flat0": 0.62,
+   "flat1": 0.8
+  }
+ },
+ {
+  "key": "dg_wedge_0",
+  "d": "wedge",
+  "dur": 33.36,
+  "p": {
+   "fr": {
+    "india": [
+     0.3,
+     0.7
+    ],
+    "slab": [
+     0.55,
+     0.75
+    ],
+    "rise": [
+     0.78,
+     0.97
+    ]
+   }
+  }
+ }
+]
