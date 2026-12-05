@@ -1,0 +1,27 @@
+{
+ "id": "dr-thumb",
+ "delay": 0.5,
+ "ua": "Mozilla/5.0 media-engine",
+ "files": [
+  {
+   "name": "thumb_dem.tif",
+   "url": "https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_global_mosaic/ImageServer/exportImage?bbox=62.0,2.0,96.0,34.0&bboxSR=4326&imageSR=4326&size=4096,3855&format=tiff&compression=LZ77&pixelType=F32&interpolation=RSP_BilinearInterpolation&f=image"
+  },
+  {
+   "name": "thumb_s2_tl.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless-2020&styles=&srs=EPSG:4326&bbox=62.0,18.0,79.0,34.0&width=4096&height=3855&format=image/jpeg"
+  },
+  {
+   "name": "thumb_s2_tr.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless-2020&styles=&srs=EPSG:4326&bbox=79.0,18.0,96.0,34.0&width=4096&height=3855&format=image/jpeg"
+  },
+  {
+   "name": "thumb_s2_bl.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless-2020&styles=&srs=EPSG:4326&bbox=62.0,2.0,79.0,18.0&width=4096&height=3855&format=image/jpeg"
+  },
+  {
+   "name": "thumb_s2_br.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless-2020&styles=&srs=EPSG:4326&bbox=79.0,2.0,96.0,18.0&width=4096&height=3855&format=image/jpeg"
+  }
+ ]
+}
