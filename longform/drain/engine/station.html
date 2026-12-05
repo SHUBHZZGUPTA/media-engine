@@ -84,7 +84,7 @@ window.testEncode = async function (id, n) { const D = CL[id]; wrap.innerHTML = 
 let PV = null;
 window.previewAt = async function (id, t) { if (!PV || PV.id !== id) { if (PV) PV.clip.dispose(); wrap.innerHTML = ''; const cv = document.createElement('canvas'); cv.width = 1920; cv.height = 1080; wrap.appendChild(cv);
     PV = { id, clip: await makeClip(T3, gsap, cv, CL[id], 'assets/'), cv }; }
-  PV.clip.draw(t); return PV.cv.toDataURL('image/jpeg', .85); };
+  PV.clip.draw(t); return PV.cv.toDataURL('image/jpeg', CL[id].q || .85); };
 // auto-run: render every clip not yet done on this computer (progress kept in localStorage), in clips.json order
 const LS = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
 const LSset = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };

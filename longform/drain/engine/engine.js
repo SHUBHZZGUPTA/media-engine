@@ -4,9 +4,9 @@
 export async function makeClip(T3, gsap, canvas, D, base) {
   const M = D.meta;
   const R = new T3.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
-  R.setPixelRatio(1); R.setSize(1920, 1080, false); R.outputColorSpace = T3.SRGBColorSpace;
+  R.setPixelRatio(D.pr || 1); R.setSize(1920, 1080, false); R.outputColorSpace = T3.SRGBColorSpace;
   const scene = new T3.Scene();
-  const cam = new T3.PerspectiveCamera(D.fov || 34, 1920 / 1080, 0.05, 4000);
+  const cam = new T3.PerspectiveCamera(D.fov || 34, 1920 / 1080, D.near || 0.05, 4000);
   const [L0, L1, B0, B1] = M.bbox, latm = (B0 + B1) / 2;
   const Wt = 100, Ht = Wt * (B1 - B0) / ((L1 - L0) * Math.cos(latm * Math.PI / 180));
   const UPM = Wt / ((L1 - L0) * 111320 * Math.cos(latm * Math.PI / 180));
@@ -16,7 +16,7 @@ export async function makeClip(T3, gsap, canvas, D, base) {
   const [elevT, satT] = await Promise.all([load(base + M.elev, false), load(base + M.sat, true)]);
   const U = { elev: { value: elevT }, sat: { value: satT }, gw: { value: new T3.Vector2(M.size[0], M.size[1]) },
     K: { value: UPM * (D.exag || 30) }, C: { value: D.comp || 0 }, wl: { value: 0 }, satMix: { value: 0 },
-    camP: { value: new T3.Vector3() }, fogC: { value: new T3.Color(D.fog || '#cfe3ef') }, fogN: { value: 60 }, fogF: { value: 400 },
+    camP: { value: new T3.Vector3() }, fogC: { value: new T3.Color(D.fog || '#cfe3ef') }, fogN: { value: D.fogN || 60 }, fogF: { value: D.fogF || 400 },
     sun: { value: new T3.Vector3(-0.55, 0.62, 0.56).normalize() }, foam: { value: D.foam || 0.6 }, emph: { value: 1 },
     LK: { value: D.land_k ?? 0.35 }, satB: { value: D.sat_gain || 1.35 } };
   const COMMON = `
@@ -32,7 +32,9 @@ float zOf(float e){ float a = abs(e); float m = C > 0.0 ? C * log(1.0 + a / C) :
     vertexShader: COMMON + `out vec2 vUv; out float vEl; out vec3 vW;
       void main(){ vUv = uv; vEl = elAt(uv); vec3 p = position; p.z = zOf(vEl); vec4 w = modelMatrix * vec4(p, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
     fragmentShader: COMMON + `uniform sampler2D sat; uniform vec3 camP, fogC, sun; uniform float fogN, fogF, satMix, emph, satB; in vec2 vUv; in float vEl; in vec3 vW; out vec4 o;
-      vec3 floorCol(float e){ float d = -e;
+      vec3 floorCol(float e){ float d = -e;${D.floor ? `
+        return mix(vec3(${D.floor[0].join(',')}), vec3(${D.floor[1].join(',')}), smoothstep(0.0, 4000.0, d)); }
+      vec3 floorColX(float e){ float d = -e;` : ''}
         vec3 c = mix(vec3(.90,.84,.69), vec3(.83,.78,.66), smoothstep(0.0, 120.0, d));
         c = mix(c, vec3(.66,.64,.62), smoothstep(150.0, 1500.0, d));
         return mix(c, vec3(.56,.55,.56), smoothstep(1500.0, 5000.0, d)); }
@@ -69,7 +71,7 @@ float zOf(float e){ float a = abs(e); float m = C > 0.0 ? C * log(1.0 + a / C) :
         float fr = pow(1.0 - max(v.z, 0.0), 4.0) * .35; c = c + spec + fr * vec3(.75,.85,.92) * (1.0 - satMix * .6);
         float f = smoothstep(fogN, fogF, length(vW - camP)); o = vec4(mix(c, fogC, f), mix(a, 1.0, f)); }` }));
   wat.renderOrder = 2; scene.add(wat);
-  scene.background = new T3.Color(D.fog || '#cfe3ef');
+  scene.background = new T3.Color(D.bg || D.fog || '#cfe3ef');
   let disc = null;
   if (D.disc) { const [dx, dy] = geo(D.disc.lon, D.disc.lat); const r = D.disc.r_km * 1000 * UPM;
     disc = new T3.Mesh(new T3.CircleGeometry(r, 128), new T3.MeshBasicMaterial({ color: 0x8cc4ee, transparent: true, opacity: 0, depthWrite: false, side: T3.DoubleSide }));

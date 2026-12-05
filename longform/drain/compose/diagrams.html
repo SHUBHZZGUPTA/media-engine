@@ -122,7 +122,7 @@ D.drift = t => {
 // ---------- 4. Bengal Fan mud vs Everest (true scale) ----------
 D.mud = t => {
   navy();
-  const base = 900, kmpx = 46;                           // true scale: 1 km = 46 px both ways
+  const base = 790, kmpx = 41;                           // true scale: 1 km = 41 px both ways (labels kept clear of captions)
   const ev = 8.85 * kmpx, mud = 16.5 * kmpx * ramp(t, DUR * .2, DUR * .7);
   // Everest
   g.fillStyle = '#dfe7ef'; g.beginPath(); g.moveTo(260, base); g.lineTo(520, base - ev); g.lineTo(780, base); g.fill();
@@ -132,7 +132,7 @@ D.mud = t => {
   const x0 = 980, x1 = 1640; const top = base - mud;
   for (let k = 0; k * 40 < mud; k++) { g.fillStyle = k % 2 ? '#8a6542' : '#a07a52'; g.fillRect(x0, base - Math.min(mud, (k + 1) * 40), x1 - x0, Math.min(40, mud - k * 40)); }
   g.fillStyle = '#2f78b4'; g.fillRect(x0, top - 18, x1 - x0, 18); txt('SEA', x0 + 16, top - 36, { size: 26, f: 'INT', w: 800 });
-  g.fillStyle = '#3a2b20'; g.fillRect(x0, base, x1 - x0, H - base); txt('ROCK', (x0 + x1) / 2, base + 70, { size: 34 });
+  g.fillStyle = '#3a2b20'; g.fillRect(x0, base, x1 - x0, H - base); txt('ROCK', (x0 + x1) / 2, base + 52, { size: 30 });
   txt('MUD', (x0 + x1) / 2, base - mud / 2, { size: 64, a: cl(mud / 200, 0, 1) });
   // bracket
   g.strokeStyle = '#fff'; g.lineWidth = 3; g.beginPath(); g.moveTo(x1 + 30, top); g.lineTo(x1 + 44, top); g.lineTo(x1 + 44, base); g.lineTo(x1 + 30, base); g.stroke();
