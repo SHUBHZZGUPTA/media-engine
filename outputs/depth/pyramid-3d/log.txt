@@ -1,0 +1,19 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/287 [00:00<?, ?it/s]Loading weights: 100%|██████████| 287/287 [00:00<00:00, 5216.21it/s]
+depth library/scenes/pyramid/pyr_ext.png
+depth library/scenes/pyramid/pyr_ext_xray.png
+depth library/scenes/pyramid/pyr_entr.png
+depth library/scenes/pyramid/pyr_gallery.png
+depth library/scenes/pyramid/pyr_queen.png
+depth library/scenes/pyramid/pyr_king.png
+depth library/scenes/pyramid/pyr_sec.png
+depth library/scenes/pyramid/pyr_sec_void.png
+upscale library/scenes/pyramid/pyr_ext.png
+upscale library/scenes/pyramid/pyr_ext_xray.png
+upscale library/scenes/pyramid/pyr_entr.png
+upscale library/scenes/pyramid/pyr_gallery.png
+upscale library/scenes/pyramid/pyr_queen.png
+upscale library/scenes/pyramid/pyr_king.png
+upscale library/scenes/pyramid/pyr_sec.png
+upscale library/scenes/pyramid/pyr_sec_void.png
+{'depth': [{'src': 'library/scenes/pyramid/pyr_ext.png', 'secs': 2.0}, {'src': 'library/scenes/pyramid/pyr_ext_xray.png', 'secs': 1.9}, {'src': 'library/scenes/pyramid/pyr_entr.png', 'secs': 2.1}, {'src': 'library/scenes/pyramid/pyr_gallery.png', 'secs': 2.0}, {'src': 'library/scenes/pyramid/pyr_queen.png', 'secs': 2.0}, {'src': 'library/scenes/pyramid/pyr_king.png', 'secs': 1.9}, {'src': 'library/scenes/pyramid/pyr_sec.png', 'secs': 1.9}, {'src': 'library/scenes/pyramid/pyr_sec_void.png', 'secs': 1.9}], 'upscale': [{'src': 'library/scenes/pyramid/pyr_ext.png', 'secs': 107.2}, {'src': 'library/scenes/pyramid/pyr_ext_xray.png', 'secs': 106.3}, {'src': 'library/scenes/pyramid/pyr_entr.png', 'secs': 106.2}, {'src': 'library/scenes/pyramid/pyr_gallery.png', 'secs': 106.2}, {'src': 'library/scenes/pyramid/pyr_queen.png', 'secs': 105.3}, {'src': 'library/scenes/pyramid/pyr_king.png', 'secs': 106.3}, {'src': 'library/scenes/pyramid/pyr_sec.png', 'secs': 106.3}, {'src': 'library/scenes/pyramid/pyr_sec_void.png', 'secs': 106.2}]}
