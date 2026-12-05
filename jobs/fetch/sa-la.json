@@ -1,0 +1,131 @@
+{
+ "id": "sa-la",
+ "delay": 0.3,
+ "bbox": [
+  -119.6,
+  -116.6,
+  33.0,
+  34.8
+ ],
+ "close": [
+  -118.75,
+  -117.95,
+  33.6,
+  34.25
+ ],
+ "close_grid": [
+  1,
+  1
+ ],
+ "zoom": 9,
+ "files": [
+  {
+   "name": "globe_bmng.jpg",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:4326&FORMAT=image/jpeg&STYLES=&LAYERS=BlueMarble_NextGeneration&BBOX=-90,-180,90,180&WIDTH=8192&HEIGHT=4096"
+  },
+  {
+   "name": "ne_bmng.jpg",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:4326&FORMAT=image/jpeg&STYLES=&LAYERS=BlueMarble_NextGeneration&BBOX=33.0,-119.6,34.8,-116.6&WIDTH=4096&HEIGHT=2457"
+  },
+  {
+   "name": "pa_t_00.jpg",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:4326&FORMAT=image/jpeg&STYLES=&LAYERS=Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual&BBOX=33.6,-118.75,34.25,-117.95&WIDTH=2111&HEIGHT=2052"
+  },
+  {
+   "name": "dem_9_85_203.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/85/203.png"
+  },
+  {
+   "name": "dem_9_85_204.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/85/204.png"
+  },
+  {
+   "name": "dem_9_85_205.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/85/205.png"
+  },
+  {
+   "name": "dem_9_85_206.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/85/206.png"
+  },
+  {
+   "name": "dem_9_86_203.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/86/203.png"
+  },
+  {
+   "name": "dem_9_86_204.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/86/204.png"
+  },
+  {
+   "name": "dem_9_86_205.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/86/205.png"
+  },
+  {
+   "name": "dem_9_86_206.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/86/206.png"
+  },
+  {
+   "name": "dem_9_87_203.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/87/203.png"
+  },
+  {
+   "name": "dem_9_87_204.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/87/204.png"
+  },
+  {
+   "name": "dem_9_87_205.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/87/205.png"
+  },
+  {
+   "name": "dem_9_87_206.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/87/206.png"
+  },
+  {
+   "name": "dem_9_88_203.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/88/203.png"
+  },
+  {
+   "name": "dem_9_88_204.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/88/204.png"
+  },
+  {
+   "name": "dem_9_88_205.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/88/205.png"
+  },
+  {
+   "name": "dem_9_88_206.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/88/206.png"
+  },
+  {
+   "name": "dem_9_89_203.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/89/203.png"
+  },
+  {
+   "name": "dem_9_89_204.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/89/204.png"
+  },
+  {
+   "name": "dem_9_89_205.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/89/205.png"
+  },
+  {
+   "name": "dem_9_89_206.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/89/206.png"
+  },
+  {
+   "name": "dem_9_90_203.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/90/203.png"
+  },
+  {
+   "name": "dem_9_90_204.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/90/204.png"
+  },
+  {
+   "name": "dem_9_90_205.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/90/205.png"
+  },
+  {
+   "name": "dem_9_90_206.png",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/90/206.png"
+  }
+ ]
+}
