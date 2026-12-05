@@ -1,0 +1,55 @@
+{
+ "id": "ca-map",
+ "delay": 1.0,
+ "ua": "media-engine/1.0 (BHUGOL map fetch)",
+ "files": [
+  {
+   "name": "s2_ctx.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-127.5,31.0,-111.0,43.5&width=4096&height=3880"
+  },
+  {
+   "name": "s2_00.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-123.400,33.000,-119.400,35.800&width=3000&height=2650"
+  },
+  {
+   "name": "s2_01.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-123.400,35.800,-119.400,38.600&width=3000&height=2650"
+  },
+  {
+   "name": "s2_10.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-119.400,33.000,-115.400,35.800&width=3000&height=2650"
+  },
+  {
+   "name": "s2_11.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-119.400,35.800,-115.400,38.600&width=3000&height=2650"
+  },
+  {
+   "name": "states.zip",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2023/shp/cb_2023_us_state_500k.zip"
+  },
+  {
+   "name": "pb2002.json",
+   "url": "https://raw.githubusercontent.com/fraxen/tectonicplates/master/GeoJSON/PB2002_boundaries.json"
+  },
+  {
+   "name": "sr_pinn.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal&iiurlwidth=1280&format=json&gsrsearch=Pinnacles%20National%20Park%20High%20Peaks"
+  },
+  {
+   "name": "sr_carrizo.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal&iiurlwidth=1280&format=json&gsrsearch=San%20Andreas%20Fault%20Carrizo%20Plain%20aerial"
+  },
+  {
+   "name": "sr_fence.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal&iiurlwidth=1280&format=json&gsrsearch=1906%20earthquake%20fence%20offset%20Marin"
+  },
+  {
+   "name": "sr_la.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal&iiurlwidth=1280&format=json&gsrsearch=Los%20Angeles%20downtown%20skyline"
+  },
+  {
+   "name": "sr_sf.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal&iiurlwidth=1280&format=json&gsrsearch=San%20Francisco%20skyline%20Golden%20Gate"
+  }
+ ]
+}
