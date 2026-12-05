@@ -9,7 +9,7 @@ const srv = http.createServer((q, r) => { const f = path.join(wk, decodeURICompo
 const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
 p.on('pageerror', e => console.log('PAGEERR', e.message)); p.on('console', m => console.log('CONSOLE', m.text().slice(0, 200)));
-await p.goto(`http://127.0.0.1:8791/${cid}/index.html?preview`);
+await p.goto(`http://127.0.0.1:8791/${cid}/index.html${process.env.PREVIEW===undefined?'?preview':''}`);
 await p.waitForFunction(() => !!(window.__timelines && window.__timelines.main), null, { timeout: 240000, polling: 1000 });
 for (const t of ts) { await p.evaluate(t => { window.__timelines.main.seek(t, false); }, Number(t));
   await p.screenshot({ path: `${pre}_${t}.jpg`, type: 'jpeg', quality: 90 }); console.log('snap', t, Date.now()); }
