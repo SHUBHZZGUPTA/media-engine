@@ -1,0 +1,142 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- BHUGOL "drain the sea" 3D clip (Dec 2026). One seekable clip: real depth grid (ETOPO 2022) as terrain, a flat water
+     level that is lowered on keyframes, satellite imagery on land above today's sea level, sand/grey on the exposed sea floor.
+     Contract for gpu/drain_render.py: window.__timelines.main (paused GSAP timeline), 1920x1080. -->
+<style>
+@font-face{font-family:BSD;src:url(assets/bsd800.woff2) format('woff2');font-weight:800}
+@font-face{font-family:BSD;src:url(assets/bsd900.woff2) format('woff2');font-weight:900}
+@font-face{font-family:INT;src:url(assets/in800.woff2) format('woff2');font-weight:800}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#cfe3ef}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden}
+canvas{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.hud{position:absolute;left:112px;top:300px;color:#fff;text-shadow:0 2px 10px rgba(0,30,60,.45),0 1px 2px rgba(0,0,0,.35)}
+.hud .lab{font:800 30px INT;letter-spacing:.24em}
+.hud .num{font:900 116px/1 BSD;letter-spacing:.01em;margin-top:14px;white-space:nowrap}
+.hud .num small{font:800 52px BSD;margin-left:12px}
+.hud .gauge{position:relative;width:4px;height:280px;margin:30px 0 0 2px;background:linear-gradient(#fff,rgba(255,255,255,.35));border-radius:2px}
+.hud .tick{position:absolute;left:-12px;width:28px;height:4px;background:#FFB627;border-radius:2px}
+.hud .exa{font:800 22px INT;letter-spacing:.16em;margin-top:30px}
+.chap{position:absolute;left:112px;top:118px;font:800 40px INT;letter-spacing:.2em;color:#fff;text-shadow:0 2px 10px rgba(0,30,60,.5);white-space:nowrap}
+.chap b{color:#FFB627;margin-right:24px}
+.pl{position:absolute;left:0;top:0;transform-origin:50% 50%;white-space:nowrap;color:#fff;font:800 34px INT;letter-spacing:.32em;
+    text-shadow:0 2px 8px rgba(0,20,40,.55),0 0 2px rgba(0,0,0,.4)}
+</style></head>
+<body><div id="root">
+<canvas id="c" width="1920" height="1080"></canvas>
+<div class="chap" id="chap" style="opacity:0"></div>
+<div class="hud" id="hud"><div class="lab">SEA LEVEL</div><div class="num"><span id="num">0</span><small>m</small></div>
+<div class="gauge"><div class="tick" id="tick"></div></div><div class="exa">HEIGHTS EXAGGERATED</div></div>
+</div>
+<script src="gsap.min.js"></script>
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+<script type="module">
+import * as T3 from 'three';
+const D = __DATA__;          // clip spec (see clips.py)
+const DUR = __DUR__;
+const M = D.meta;            // grid meta: bbox [L0,L1,B0,B1], size [w,h]
+const R = new T3.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
+R.setPixelRatio(1); R.setSize(1920, 1080, false); R.outputColorSpace = T3.SRGBColorSpace;
+const scene = new T3.Scene();
+const cam = new T3.PerspectiveCamera(D.fov || 34, 1920 / 1080, 0.05, 4000);
+// plane: x = east, y = north, z = up. Width 100 units across the bbox; height keeps true proportions.
+const [L0, L1, B0, B1] = M.bbox, latm = (B0 + B1) / 2;
+const Wt = 100, Ht = Wt * (B1 - B0) / ((L1 - L0) * Math.cos(latm * Math.PI / 180));
+const UPM = Wt / ((L1 - L0) * 111320 * Math.cos(latm * Math.PI / 180));   // scene units per real metre (horizontal)
+const geo = (lon, lat) => [((lon - L0) / (L1 - L0) - .5) * Wt, ((lat - B0) / (B1 - B0) - .5) * Ht];
+const load = (u, srgb) => new Promise(r => new T3.TextureLoader().load(u, t => { t.flipY = false; if (srgb) t.colorSpace = T3.SRGBColorSpace;
+  t.anisotropy = 8; t.generateMipmaps = !!srgb; t.minFilter = srgb ? T3.LinearMipmapLinearFilter : T3.NearestFilter; t.magFilter = srgb ? T3.LinearFilter : T3.NearestFilter; r(t); }));
+const [elevT, satT] = await Promise.all([load('assets/' + M.elev, false), load('assets/' + M.sat, true)]);
+const U = { elev: { value: elevT }, sat: { value: satT }, gw: { value: new T3.Vector2(M.size[0], M.size[1]) },
+  K: { value: UPM * (D.exag || 30) }, C: { value: D.comp || 0 }, wl: { value: 0 }, satMix: { value: 1 },
+  camP: { value: new T3.Vector3() }, fogC: { value: new T3.Color(D.fog || '#cfe3ef') }, fogN: { value: 60 }, fogF: { value: 400 },
+  sun: { value: new T3.Vector3(-0.55, 0.62, 0.56).normalize() }, foam: { value: D.foam || 0.6 }, emph: { value: 1 }, LK: { value: D.land_k ?? 0.35 }, satB: { value: D.sat_gain || 1.35 } };
+const COMMON = `
+uniform highp sampler2D elev; uniform vec2 gw; uniform float K, C, wl;
+float dec(ivec2 p){ p = clamp(p, ivec2(0), ivec2(gw) - 1); vec3 c = texelFetch(elev, p, 0).rgb * 255.0;
+  return (c.r * 65536.0 + c.g * 256.0 + c.b) / 16777215.0 * 22000.0 - 11000.0; }
+float elAt(vec2 uv){ vec2 f = vec2(uv.x, 1.0 - uv.y) * (gw - 1.0); ivec2 i = ivec2(floor(f)); vec2 t = fract(f);
+  return mix(mix(dec(i), dec(i + ivec2(1, 0)), t.x), mix(dec(i + ivec2(0, 1)), dec(i + ivec2(1, 1)), t.x), t.y); }
+uniform float LK; float zOf(float e){ float a = abs(e); float m = C > 0.0 ? C * log(1.0 + a / C) : a; return sign(e) * m * K * (e > 0.0 ? LK : 1.0); }
+`;
+// ---- terrain ----
+const seg = /preview/.test(location.search) ? 500 : (D.seg || 1400);
+const terr = new T3.Mesh(new T3.PlaneGeometry(Wt, Ht, seg, Math.round(seg * Ht / Wt)), new T3.ShaderMaterial({ uniforms: U, glslVersion: T3.GLSL3,
+  vertexShader: COMMON + `out vec2 vUv; out float vEl; out vec3 vW;
+    void main(){ vUv = uv; vEl = elAt(uv); vec3 p = position; p.z = zOf(vEl); vec4 w = modelMatrix * vec4(p, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+  fragmentShader: COMMON + `uniform sampler2D sat; uniform vec3 camP, fogC, sun; uniform float fogN, fogF, satMix, emph, satB; in vec2 vUv; in float vEl; in vec3 vW; out vec4 o;
+    vec3 floorCol(float e){ float d = -e;
+      vec3 c = mix(vec3(.90,.84,.69), vec3(.83,.78,.66), smoothstep(0.0, 120.0, d));
+      c = mix(c, vec3(.66,.64,.62), smoothstep(150.0, 1500.0, d));
+      return mix(c, vec3(.56,.55,.56), smoothstep(1500.0, 5000.0, d)); }
+    void main(){
+      vec2 px = 1.0 / gw; float dx = (elAt(vUv + vec2(px.x, 0.0)) - elAt(vUv - vec2(px.x, 0.0)));
+      float dy = (elAt(vUv + vec2(0.0, px.y)) - elAt(vUv - vec2(0.0, px.y)));
+      float sx = 2.0 * px.x * ${Wt.toFixed(3)}, sy = 2.0 * px.y * ${Ht.toFixed(3)};
+      vec3 n = normalize(vec3(-(zOf(vEl + dx * .5) - zOf(vEl - dx * .5)) / sx, -(zOf(vEl + dy * .5) - zOf(vEl - dy * .5)) / sy, 1.0));
+      float lam = clamp(dot(n, sun), 0.0, 1.0); float sh = .52 + .62 * lam;
+      vec3 s = texture(sat, vec2(vUv.x, 1.0 - vUv.y)).rgb; s = pow(s, vec3(.72)) * satB; float g = dot(s, vec3(.3,.59,.11)); s = clamp(mix(vec3(g), s, 1.18), 0.0, 1.0);
+      vec3 col;
+      vec3 raw = texture(sat, vec2(vUv.x, 1.0 - vUv.y)).rgb; float wet = smoothstep(.0, .06, raw.b - raw.r) * (1.0 - smoothstep(.22, .38, dot(raw, vec3(.3,.59,.11))));
+      if (vEl > 0.0) col = mix(s * mix(1.0, sh * 1.05, .45) * emph, floorCol(-0.5) * sh, wet);
+      else col = floorCol(vEl) * sh;
+      float f = smoothstep(fogN, fogF, length(vW - camP)); o = vec4(mix(col, fogC, f), 1.0); }` }));
+scene.add(terr);
+// ---- water: one flat sheet at the current level; colour from the depth of water under each point ----
+const wat = new T3.Mesh(new T3.PlaneGeometry(Wt, Ht, 4, 4), new T3.ShaderMaterial({ uniforms: U, glslVersion: T3.GLSL3, transparent: true, depthWrite: false,
+  vertexShader: `uniform float K, C, wl, LK; out vec2 vUv; out vec3 vW;
+    float zOf(float e){ float a = abs(e); float m = C > 0.0 ? C * log(1.0 + a / C) : a; return sign(e) * m * K * (e > 0.0 ? LK : 1.0); }
+    void main(){ vUv = uv; vec3 p = position; p.z = zOf(wl); vec4 w = modelMatrix * vec4(p, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+  fragmentShader: COMMON + `uniform sampler2D sat; uniform vec3 camP, fogC, sun; uniform float fogN, fogF, satMix, foam, satB; in vec2 vUv; in vec3 vW; out vec4 o;
+    void main(){ float e = elAt(vUv); float d = wl - e; if (d <= 0.0) discard;
+      vec3 c = mix(vec3(.62,.88,.82), vec3(.30,.75,.78), smoothstep(0.0, 4.0, d));
+      c = mix(c, vec3(.14,.57,.72), smoothstep(4.0, 50.0, d));
+      c = mix(c, vec3(.08,.39,.64), smoothstep(50.0, 700.0, d));
+      c = mix(c, vec3(.05,.25,.50), smoothstep(700.0, 4500.0, d));
+      float a = mix(.55, .97, smoothstep(0.0, 8.0, d));
+      vec3 s = pow(texture(sat, vec2(vUv.x, 1.0 - vUv.y)).rgb, vec3(.85)) * satB;
+      c = mix(c, s, satMix);
+      float edge = 1.0 - smoothstep(0.0, foam, d); c = mix(c, vec3(.92,.98,.97), edge * .5);
+      vec3 v = normalize(camP - vW); vec3 h = normalize(v + sun); float spec = pow(max(h.z, 0.0), 220.0) * .35;
+      float fr = pow(1.0 - max(v.z, 0.0), 4.0) * .35; c = c + spec + fr * vec3(.75,.85,.92) * (1.0 - satMix * .6);
+      float f = smoothstep(fogN, fogF, length(vW - camP)); o = vec4(mix(c, fogC, f), mix(a, 1.0, f)); }` }));
+wat.renderOrder = 2; scene.add(wat);
+// sky backdrop
+scene.background = new T3.Color(D.fog || '#cfe3ef');
+// ---- state driven by the timeline ----
+const S = { lon: 0, lat: 0, dist: 60, az: 0, tilt: 0, wl: 0, satMix: 1, chap: 0 };
+const c0 = D.cam[0]; Object.assign(S, { lon: c0[1], lat: c0[2], dist: c0[3], az: c0[4], tilt: c0[5] });
+const W0 = D.water[0]; S.wl = W0[1]; S.satMix = W0[2] ?? 1;
+const num = document.getElementById('num'), tick = document.getElementById('tick'), GMAX = D.gauge_max || 10;
+const fmt = w => { const a = Math.abs(w); const whole = Math.abs(a - Math.round(a)) < 0.05;
+  const s = a < 9.95 && !whole ? a.toFixed(1) : Math.round(a).toLocaleString('en-US');
+  return (w < -0.04 ? '−' : '') + s; };
+const labels = (D.labels || []).map(l => { const e = document.createElement('div'); e.className = 'pl'; e.textContent = l.text;
+  if (l.size) e.style.fontSize = l.size + 'px'; document.getElementById('root').appendChild(e); return { ...l, e }; });
+function draw(t){
+  const [x, y] = geo(S.lon, S.lat); const az = S.az * Math.PI / 180, tl = S.tilt * Math.PI / 180;
+  const tz = 0; // look at sea level under the target point
+  cam.position.set(x - Math.sin(az) * Math.sin(tl) * S.dist, y - Math.cos(az) * Math.sin(tl) * S.dist, tz + Math.cos(tl) * S.dist);
+  cam.up.set(Math.sin(az), Math.cos(az), 0); cam.lookAt(x, y, tz); cam.updateMatrixWorld();
+  U.camP.value.copy(cam.position); U.wl.value = S.wl; U.satMix.value = S.satMix;
+  U.fogN.value = S.dist * (D.fogN || 1.6); U.fogF.value = S.dist * (D.fogF || 5.5);
+  num.textContent = fmt(S.wl); tick.style.top = (Math.min(1, Math.abs(S.wl) / GMAX) * 276) + 'px';
+  for (const l of labels) { const [lx, ly] = geo(l.lon, l.lat); const v = new T3.Vector3(lx, ly, 0).project(cam);
+    const a = l.on ? (t < l.on[0] ? 0 : t < l.on[0] + .6 ? (t - l.on[0]) / .6 : t < l.on[1] - .6 ? 1 : t < l.on[1] ? (l.on[1] - t) / .6 : 0) : 1;
+    l.e.style.opacity = v.z < 1 ? a : 0;
+    l.e.style.transform = `translate(${(v.x * .5 + .5) * 1920}px,${(-v.y * .5 + .5) * 1080}px) translate(-50%,-50%) perspective(900px) rotateX(${S.tilt * .55}deg) rotate(${l.rot || 0}deg)`; }
+  R.render(scene, cam);
+}
+const tl = gsap.timeline({ paused: true, onUpdate: () => draw(tl.time()) });
+const ease = 'sine.inOut';
+for (let i = 1; i < D.cam.length; i++) { const [t, lon, lat, dist, az, tilt, e] = D.cam[i], tp = D.cam[i - 1][0];
+  tl.to(S, { lon, lat, dist, az, tilt, duration: t - tp, ease: e || ease }, tp); }
+for (let i = 1; i < D.water.length; i++) { const [t, wl, sm, e] = D.water[i], tp = D.water[i - 1][0];
+  tl.to(S, { wl, satMix: sm ?? 0, duration: t - tp, ease: e || 'power1.inOut' }, tp); }
+if (D.chapter) { const ch = document.getElementById('chap'); ch.innerHTML = `<b>${D.chapter.n}</b>${D.chapter.name}`;
+  tl.fromTo(ch, { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: .6, ease: 'power2.out' }, D.chapter.at)
+    .to(ch, { opacity: 0, duration: .5 }, D.chapter.at + (D.chapter.hold || 4)); }
+if (D.hud === false) document.getElementById('hud').style.display = 'none';
+tl.set({}, {}, DUR);
+window.__timelines = { main: { seek(t, s) { tl.seek(t, false); draw(t); }, duration: () => DUR } }; draw(0);
+</script></body></html>

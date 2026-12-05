@@ -1,0 +1,23 @@
+{
+ "id": "drain-test1",
+ "script": "gpu/drain_render.py",
+ "accelerator": "NvidiaTeslaT4",
+ "internet": true,
+ "timeout_minutes": 60,
+ "wait_minutes": 90,
+ "params": {
+  "name": "drain-test1",
+  "src_dir": "drain",
+  "src_parts": [
+   "drain_test1.tgz"
+  ],
+  "src_sha256": "cd6628b029f28195b78d9b733217fb38f53eb66aa8307608cc7aa85095518907",
+  "jpeg_q": 95,
+  "clips": [
+   {
+    "id": "T_ramsetu",
+    "dur": 22
+   }
+  ]
+ }
+}
