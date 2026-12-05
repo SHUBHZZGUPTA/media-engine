@@ -37,7 +37,7 @@ if (-not (Test-Path "$W\web\hf_hi\index.html")) { Log 'downloading the video bui
 Invoke-WebRequest -UseBasicParsing "$RAW/render_win.mjs" -OutFile "$W\render_win.mjs"
 if (-not (Test-Path "$W\node_modules\puppeteer-core")) { Log 'npm install puppeteer-core'
   '{"name":"pr","private":true,"type":"module"}' | Set-Content "$W\package.json"
-  & (Join-Path (Split-Path $node) 'npm.cmd') install --no-audit --no-fund puppeteer-core@23.11.1 2>&1 | Out-Null }
+  $ErrorActionPreference = 'Continue'; & (Join-Path (Split-Path $node) 'npm.cmd') install --no-audit --no-fund puppeteer-core@23.11.1 2>&1 | Out-Null; $ErrorActionPreference = 'Stop' }
 # --- render ---
 foreach ($L in @(@('en', 73.058), @('hi', 70.525))) {
   $lang = $L[0]; $out = "$W\out\pyramid_$lang.mp4"
