@@ -1,0 +1,79 @@
+{
+ "id": "dr-grids",
+ "delay": 0.5,
+ "ua": "Mozilla/5.0 media-engine",
+ "files": [
+  {
+   "name": "south_dem.tif",
+   "url": "https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_global_mosaic/ImageServer/exportImage?bbox=76.0,5.5,82.6,13.5&bboxSR=4326&imageSR=4326&size=1600,1966&format=tiff&compression=LZ77&pixelType=F32&interpolation=RSP_BilinearInterpolation&f=image"
+  },
+  {
+   "name": "south_s2.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless-2020&styles=&srs=EPSG:4326&bbox=76.0,5.5,82.6,13.5&width=3333&height=4096&format=image/jpeg"
+  },
+  {
+   "name": "south_bm.jpg",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=BlueMarble_NextGeneration&STYLES=&CRS=EPSG:4326&BBOX=5.5,76.0,13.5,82.6&WIDTH=4096&HEIGHT=5034&FORMAT=image/jpeg"
+  },
+  {
+   "name": "west_dem.tif",
+   "url": "https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_global_mosaic/ImageServer/exportImage?bbox=64.5,14.5,75.5,25.0&bboxSR=4326&imageSR=4326&size=1800,1826&format=tiff&compression=LZ77&pixelType=F32&interpolation=RSP_BilinearInterpolation&f=image"
+  },
+  {
+   "name": "west_s2.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless-2020&styles=&srs=EPSG:4326&bbox=64.5,14.5,75.5,25.0&width=4039&height=4096&format=image/jpeg"
+  },
+  {
+   "name": "west_bm.jpg",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=BlueMarble_NextGeneration&STYLES=&CRS=EPSG:4326&BBOX=14.5,64.5,25.0,75.5&WIDTH=4096&HEIGHT=4154&FORMAT=image/jpeg"
+  },
+  {
+   "name": "bengal_dem.tif",
+   "url": "https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_global_mosaic/ImageServer/exportImage?bbox=79.5,12.5,93.5,23.5&bboxSR=4326&imageSR=4326&size=2000,1652&format=tiff&compression=LZ77&pixelType=F32&interpolation=RSP_BilinearInterpolation&f=image"
+  },
+  {
+   "name": "bengal_s2.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless-2020&styles=&srs=EPSG:4326&bbox=79.5,12.5,93.5,23.5&width=4096&height=3384&format=image/jpeg"
+  },
+  {
+   "name": "bengal_bm.jpg",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=BlueMarble_NextGeneration&STYLES=&CRS=EPSG:4326&BBOX=12.5,79.5,23.5,93.5&WIDTH=4096&HEIGHT=3384&FORMAT=image/jpeg"
+  },
+  {
+   "name": "andaman_dem.tif",
+   "url": "https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_global_mosaic/ImageServer/exportImage?bbox=91.0,9.5,95.5,14.5&bboxSR=4326&imageSR=4326&size=1400,1590&format=tiff&compression=LZ77&pixelType=F32&interpolation=RSP_BilinearInterpolation&f=image"
+  },
+  {
+   "name": "andaman_s2.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless-2020&styles=&srs=EPSG:4326&bbox=91.0,9.5,95.5,14.5&width=3606&height=4096&format=image/jpeg"
+  },
+  {
+   "name": "andaman_bm.jpg",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=BlueMarble_NextGeneration&STYLES=&CRS=EPSG:4326&BBOX=9.5,91.0,14.5,95.5&WIDTH=4096&HEIGHT=4653&FORMAT=image/jpeg"
+  },
+  {
+   "name": "india_dem.tif",
+   "url": "https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_global_mosaic/ImageServer/exportImage?bbox=60.0,-2.0,98.0,30.0&bboxSR=4326&imageSR=4326&size=2600,2189&format=tiff&compression=LZ77&pixelType=F32&interpolation=RSP_BilinearInterpolation&f=image"
+  },
+  {
+   "name": "india_s2.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless-2020&styles=&srs=EPSG:4326&bbox=60.0,-2.0,98.0,30.0&width=4096&height=3449&format=image/jpeg"
+  },
+  {
+   "name": "india_bm.jpg",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=BlueMarble_NextGeneration&STYLES=&CRS=EPSG:4326&BBOX=-2.0,60.0,30.0,98.0&WIDTH=8192&HEIGHT=6899&FORMAT=image/jpeg"
+  },
+  {
+   "name": "ocean_dem.tif",
+   "url": "https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_global_mosaic/ImageServer/exportImage?bbox=38.0,-42.0,112.0,32.0&bboxSR=4326&imageSR=4326&size=2600,2600&format=tiff&compression=LZ77&pixelType=F32&interpolation=RSP_BilinearInterpolation&f=image"
+  },
+  {
+   "name": "ocean_s2.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless-2020&styles=&srs=EPSG:4326&bbox=38.0,-42.0,112.0,32.0&width=4096&height=4096&format=image/jpeg"
+  },
+  {
+   "name": "ocean_bm.jpg",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=BlueMarble_NextGeneration&STYLES=&CRS=EPSG:4326&BBOX=-42.0,38.0,32.0,112.0&WIDTH=8192&HEIGHT=8192&FORMAT=image/jpeg"
+  }
+ ]
+}
