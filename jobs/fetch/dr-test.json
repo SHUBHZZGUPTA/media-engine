@@ -1,0 +1,27 @@
+{
+ "id": "dr-test",
+ "delay": 0.5,
+ "ua": "Mozilla/5.0 media-engine",
+ "files": [
+  {
+   "name": "etopo_native.tif",
+   "url": "https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_global_mosaic/ImageServer/exportImage?bbox=78.6,8.4,80.6,9.8&bboxSR=4326&imageSR=4326&size=480,336&format=tiff&pixelType=F32&interpolation=RSP_NearestNeighbor&f=image"
+  },
+  {
+   "name": "etopo_bilin.tif",
+   "url": "https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_global_mosaic/ImageServer/exportImage?bbox=78.6,8.4,80.6,9.8&bboxSR=4326&imageSR=4326&size=1440,1008&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&f=image"
+  },
+  {
+   "name": "s2_ramsetu.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless-2020&styles=&srs=EPSG:4326&bbox=78.6,8.4,80.6,9.8&width=4096&height=2867&format=image/jpeg"
+  },
+  {
+   "name": "s2_ramsetu_2k.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless-2020&styles=&srs=EPSG:4326&bbox=78.6,8.4,80.6,9.8&width=2048&height=1434&format=image/jpeg"
+  },
+  {
+   "name": "noaa_info.json",
+   "url": "https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_global_mosaic/ImageServer?f=json"
+  }
+ ]
+}
