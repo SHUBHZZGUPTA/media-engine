@@ -1,0 +1,67 @@
+[
+ {
+  "name": "s2_00.jpg",
+  "ok": true,
+  "bytes": 1089022
+ },
+ {
+  "name": "s2_01.jpg",
+  "ok": true,
+  "bytes": 1337346
+ },
+ {
+  "name": "s2_10.jpg",
+  "ok": true,
+  "bytes": 1183248
+ },
+ {
+  "name": "s2_11.jpg",
+  "ok": true,
+  "bytes": 1179371
+ },
+ {
+  "name": "s2_mid.jpg",
+  "ok": true,
+  "bytes": 2218303
+ },
+ {
+  "name": "lago1519_a.json",
+  "ok": false,
+  "error": "URLError(ConnectionResetError(104, 'Connection reset by peer'))"
+ },
+ {
+  "name": "lago1519_b.json",
+  "ok": false,
+  "error": "URLError(gaierror(-2, 'Name or service not known'))"
+ },
+ {
+  "name": "basin_svg.svg",
+  "ok": false,
+  "error": "<HTTPError 404: 'Not Found'>"
+ },
+ {
+  "name": "sr_angel.json",
+  "ok": true,
+  "bytes": 58289
+ },
+ {
+  "name": "sr_steps.json",
+  "ok": true,
+  "bytes": 11109
+ },
+ {
+  "name": "sr_tenoch.json",
+  "ok": true,
+  "bytes": 20
+ },
+ {
+  "name": "sr_cdmx.json",
+  "ok": true,
+  "bytes": 57618
+ },
+ {
+  "name": "sr_cath.json",
+  "ok": true,
+  "bytes": 5429
+ }
+]
