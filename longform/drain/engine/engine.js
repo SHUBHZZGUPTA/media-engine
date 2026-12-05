@@ -43,8 +43,9 @@ float zOf(float e){ float a = abs(e); float m = C > 0.0 ? C * log(1.0 + a / C) :
         vec3 n = normalize(vec3(-(zOf(vEl + dx * .5) - zOf(vEl - dx * .5)) / sx, -(zOf(vEl + dy * .5) - zOf(vEl - dy * .5)) / sy, 1.0));
         float lam = clamp(dot(n, sun), 0.0, 1.0); float sh = .52 + .62 * lam;
         vec3 raw = texture(sat, vec2(vUv.x, 1.0 - vUv.y)).rgb;
-        vec3 s = pow(raw, vec3(.72)) * satB; float g = dot(s, vec3(.3,.59,.11)); s = clamp(mix(vec3(g), s, 1.18), 0.0, 1.0);
-        float wet = smoothstep(.0, .06, raw.b - raw.r) * (1.0 - smoothstep(.22, .38, dot(raw, vec3(.3,.59,.11))));
+        vec3 s = pow(raw, vec3(.72)) * satB; float g = dot(s, vec3(.3,.59,.11)); s = clamp(mix(vec3(g), s, 1.18), 0.0, 1.0); s = mix(vec3(.13,.16,.10), s, smoothstep(.02, .09, dot(s, vec3(.3,.59,.11))));
+        float rl = dot(raw, vec3(.3,.59,.11));
+        float wet = max(smoothstep(.0, .06, raw.b - raw.r) * (1.0 - smoothstep(.22, .38, rl)), (1.0 - smoothstep(.02, .035, rl)) * (1.0 - smoothstep(4.0, 8.0, vEl)));
         vec3 col;
         if (vEl > 0.0) col = mix(s * mix(1.0, sh * 1.05, .45) * emph, floorCol(-0.5) * sh, wet);
         else col = floorCol(vEl) * sh;

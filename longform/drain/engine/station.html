@@ -73,15 +73,7 @@ window.renderClip = async function (id, opt = {}) {
       const up = await assets.upload(new File([blob], `${id}_${String(k).padStart(2, '0')}.mp4`, { type: 'video/mp4' }));
       out.segs.push({ k, f0: s, f1: e, asset: up.id, bytes: up.sizeBytes });
     }
-    // per-frame track for the 2D overlay pass: water level + projected label anchors
-    const tr = { wl: [], labels: {}, lines: {} }; const L = D.labels || [], LN = D.lines || [];
-    for (const l of L) tr.labels[l.text] = [];
-    for (const l of LN) tr.lines[l.name] = [];
-    for (let f = 0; f < N; f++) { clip.draw(f / 30); tr.wl.push(+clip.state.wl.toFixed(3));
-      for (const l of L) { const [x, y, v] = clip.project(l.lon, l.lat); tr.labels[l.text].push(v ? [Math.round(x), Math.round(y)] : null); }
-      for (const l of LN) tr.lines[l.name].push(l.pts.map(([lo, la]) => { const [x, y, v] = clip.project(lo, la); return v ? [Math.round(x), Math.round(y)] : null; })); }
-    const tj = await assets.upload(new File([JSON.stringify(tr)], `${id}_track.json`, { type: 'application/json' }));
-    out.track = tj.id; out.secs = Math.round((Date.now() - t0) / 1000);
+    const mf = await assets.upload(new File([JSON.stringify(out)], `${id}_manifest.json`, { type: 'application/json' })); out.manifest = mf.id; out.secs = Math.round((Date.now() - t0) / 1000);
     clip.dispose(); J.done.push(out); J.state = 'idle'; say(`${id} done in ${out.secs}s on ${J.gl}`); pb.style.width = '100%';
     return out;
   } catch (e) { J.error = String(e && e.stack || e); J.state = 'error'; say('Error: ' + J.error); return { error: J.error }; }
@@ -93,6 +85,19 @@ let PV = null;
 window.previewAt = async function (id, t) { if (!PV || PV.id !== id) { if (PV) PV.clip.dispose(); wrap.innerHTML = ''; const cv = document.createElement('canvas'); cv.width = 1920; cv.height = 1080; wrap.appendChild(cv);
     PV = { id, clip: await makeClip(T3, gsap, cv, CL[id], 'assets/'), cv }; }
   PV.clip.draw(t); return PV.cv.toDataURL('image/jpeg', .85); };
+// auto-run: render every clip not yet done on this computer (progress kept in localStorage), in clips.json order
+const LS = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+const LSset = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+async function auto() {
+  for (let i = 0; i < 100 && !assets; i++) await new Promise(r => setTimeout(r, 300));
+  if (!assets) { say('Upload store unavailable: open this page signed in as its owner.'); return; }
+  const KEY = 'drain_done_' + (CL.__rev || 'v1'); const done = LS(KEY) || {};
+  const ids = Object.keys(CL).filter(k => !k.startsWith('__') && !done[k]);
+  if (!ids.length) { say('All clips rendered and handed back. You can close this page.'); pb.style.width = '100%'; return; }
+  for (const id of ids) { const r = await window.renderClip(id); if (r && r.error) return; done[id] = r.manifest; LSset(KEY, done); }
+  say('All clips rendered and handed back. You can close this page.');
+}
+setTimeout(auto, 500);
 window.startClips = function (ids, opt) { (async () => { for (const id of ids) { const r = await window.renderClip(id, opt); if (r && r.error) break; } })(); return 'started'; };
 }
 </script></body></html>

@@ -11,6 +11,7 @@ shutil.copy(os.path.join(NM, "three/build/three.module.min.js"), O); shutil.copy
 shutil.copy(os.path.join(NM, "mp4-muxer/build/mp4-muxer.js"), O)
 out = {}
 for cid, d in CL.items():
+    if cid.startswith("__"): out[cid] = d; continue
     meta = json.load(open(os.path.join(A, d["grid"] + ".json"))); meta["bbox"] = d["bbox"]; out[cid] = dict(d, meta=meta)
     for f in (meta["elev"], meta["sat"]): shutil.copy(os.path.join(A, f), os.path.join(O, "assets", f))
 json.dump(out, open(os.path.join(O, "clips.json"), "w"))
