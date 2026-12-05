@@ -1,83 +1,88 @@
 {
-  "created": "2026-12-04",
-  "source": "vidIQ keyword_research mode=rising niche='geography' period=month language=en (5 credits)",
-  "test": "Learning Loop H13: tag each Short with technique 'vidiq-rising' and hypothesis H13 at publish",
-  "picks": [
-    {
-      "n": 1,
-      "keyword": "what is turkey",
-      "growth": "+493%",
-      "competition": 37,
-      "monthly": 188047,
-      "markets": "EG, IN, PK",
-      "angle": "Turkey sits on two continents: the Bosphorus cuts Istanbul in half, and only ~3% of the country is in Europe",
-      "working_title": "Turkey Is in Two Continents?! 🇹🇷",
-      "status": "todo"
-    },
-    {
-      "n": 2,
-      "keyword": "los angeles earthquake / california earthquake / earthquake today",
-      "growth": "+958% / +273% / +254%",
-      "competition": 51,
-      "monthly": 223149,
-      "markets": "US, IN, PK",
-      "angle": "Why California never stops shaking: the San Andreas fault, where the Pacific plate slides past North America",
-      "working_title": "Why California Never Stops Shaking 🌍",
-      "status": "todo"
-    },
-    {
-      "n": 3,
-      "keyword": "king tides",
-      "growth": "+258%",
-      "competition": 63,
-      "monthly": 232731,
-      "markets": "VN, US, PK",
-      "angle": "King tides: when the Moon and Sun line up, the sea floods streets on a sunny day (Miami, Pacific islands)",
-      "working_title": "The Day the Ocean Floods Dry Streets 🌊",
-      "status": "todo"
-    },
-    {
-      "n": 4,
-      "keyword": "life inside the world's",
-      "growth": "+315%",
-      "competition": 62,
-      "monthly": 221911,
-      "markets": "VN, PK, ES",
-      "angle": "Life inside the world's most remote inhabited island: Tristan da Cunha, 2,400 km from the nearest city, no airport",
-      "working_title": "Life Inside the World's Most Remote Town 🏝️",
-      "status": "todo"
-    },
-    {
-      "n": 5,
-      "keyword": "new york winter",
-      "growth": "+168%",
-      "competition": 40,
-      "monthly": 269939,
-      "markets": "VN, US, ID",
-      "angle": "New York is further south than Rome, yet much colder in winter (continental winds vs the Gulf Stream). Fresh angle on our 'USA colder than Europe' Short, not a repeat",
-      "working_title": "New York Is South of Rome. So Why Is It Freezing? 🥶",
-      "status": "todo"
-    },
-    {
-      "n": 6,
-      "keyword": "census",
-      "growth": "+167%",
-      "competition": 70,
-      "monthly": 558368,
-      "markets": "IN 70%",
-      "angle": "Where India's 1.4 billion people actually live: half of India lives in a strip you can draw with one line (density map). Strong for Hindi too",
-      "working_title": "Half of India Lives on This Line 🇮🇳",
-      "status": "todo"
-    }
-  ],
-  "skipped": [
-    "southern california",
-    "lifeder (not a topic)",
-    "jupiter (space, off-niche)",
-    "delimitation telugu (political, IN-regional)",
-    "pariz",
-    "christmas in new york (off-niche)",
-    "southwest florida",
-    "halifax"
-  ]
+ "created": "2026-12-04",
+ "source": "vidIQ keyword_research mode=rising niche='geography' period=month language=en (5 credits)",
+ "test": "Learning Loop H13: tag each Short with technique 'vidiq-rising' and hypothesis H13 at publish",
+ "picks": [
+  {
+   "n": 1,
+   "keyword": "what is turkey",
+   "growth": "+493%",
+   "competition": 37,
+   "monthly": 188047,
+   "markets": "EG, IN, PK",
+   "angle": "Turkey sits on two continents: the Bosphorus cuts Istanbul in half, and only ~3% of the country is in Europe",
+   "working_title": "Turkey Is in Two Continents?! 🇹🇷",
+   "status": "done",
+   "videos": {
+    "en": "QBiccEhLQP8",
+    "hi": "P_JZ_XFdEik",
+    "publish_ist": "2026-12-10 18:30"
+   }
+  },
+  {
+   "n": 2,
+   "keyword": "los angeles earthquake / california earthquake / earthquake today",
+   "growth": "+958% / +273% / +254%",
+   "competition": 51,
+   "monthly": 223149,
+   "markets": "US, IN, PK",
+   "angle": "Why California never stops shaking: the San Andreas fault, where the Pacific plate slides past North America",
+   "working_title": "Why California Never Stops Shaking 🌍",
+   "status": "todo"
+  },
+  {
+   "n": 3,
+   "keyword": "king tides",
+   "growth": "+258%",
+   "competition": 63,
+   "monthly": 232731,
+   "markets": "VN, US, PK",
+   "angle": "King tides: when the Moon and Sun line up, the sea floods streets on a sunny day (Miami, Pacific islands)",
+   "working_title": "The Day the Ocean Floods Dry Streets 🌊",
+   "status": "todo"
+  },
+  {
+   "n": 4,
+   "keyword": "life inside the world's",
+   "growth": "+315%",
+   "competition": 62,
+   "monthly": 221911,
+   "markets": "VN, PK, ES",
+   "angle": "Life inside the world's most remote inhabited island: Tristan da Cunha, 2,400 km from the nearest city, no airport",
+   "working_title": "Life Inside the World's Most Remote Town 🏝️",
+   "status": "todo"
+  },
+  {
+   "n": 5,
+   "keyword": "new york winter",
+   "growth": "+168%",
+   "competition": 40,
+   "monthly": 269939,
+   "markets": "VN, US, ID",
+   "angle": "New York is further south than Rome, yet much colder in winter (continental winds vs the Gulf Stream). Fresh angle on our 'USA colder than Europe' Short, not a repeat",
+   "working_title": "New York Is South of Rome. So Why Is It Freezing? 🥶",
+   "status": "todo"
+  },
+  {
+   "n": 6,
+   "keyword": "census",
+   "growth": "+167%",
+   "competition": 70,
+   "monthly": 558368,
+   "markets": "IN 70%",
+   "angle": "Where India's 1.4 billion people actually live: half of India lives in a strip you can draw with one line (density map). Strong for Hindi too",
+   "working_title": "Half of India Lives on This Line 🇮🇳",
+   "status": "todo"
+  }
+ ],
+ "skipped": [
+  "southern california",
+  "lifeder (not a topic)",
+  "jupiter (space, off-niche)",
+  "delimitation telugu (political, IN-regional)",
+  "pariz",
+  "christmas in new york (off-niche)",
+  "southwest florida",
+  "halifax"
+ ]
 }
