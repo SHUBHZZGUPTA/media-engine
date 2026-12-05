@@ -1,0 +1,67 @@
+[
+ {
+  "name": "ii_maps.json",
+  "ok": true,
+  "bytes": 4171
+ },
+ {
+  "name": "ne_lakes_hist.zip",
+  "ok": true,
+  "bytes": 27774
+ },
+ {
+  "name": "lago1519_c.json",
+  "ok": false,
+  "error": "URLError(TimeoutError('timed out'))"
+ },
+ {
+  "name": "lago1519_d.json",
+  "ok": false,
+  "error": "URLError(ConnectionResetError(104, 'Connection reset by peer'))"
+ },
+ {
+  "name": "dem_229_454.tif",
+  "ok": true,
+  "bytes": 200846
+ },
+ {
+  "name": "dem_229_455.tif",
+  "ok": true,
+  "bytes": 212942
+ },
+ {
+  "name": "dem_229_456.tif",
+  "ok": true,
+  "bytes": 216226
+ },
+ {
+  "name": "dem_230_454.tif",
+  "ok": true,
+  "bytes": 132862
+ },
+ {
+  "name": "dem_230_455.tif",
+  "ok": true,
+  "bytes": 157766
+ },
+ {
+  "name": "dem_230_456.tif",
+  "ok": true,
+  "bytes": 192099
+ },
+ {
+  "name": "sr_tenoch2.json",
+  "ok": true,
+  "bytes": 62759
+ },
+ {
+  "name": "sr_reforma.json",
+  "ok": true,
+  "bytes": 39949
+ },
+ {
+  "name": "sr_angelbase.json",
+  "ok": true,
+  "bytes": 19360
+ }
+]
