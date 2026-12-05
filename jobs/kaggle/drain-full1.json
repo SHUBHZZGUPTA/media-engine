@@ -1,0 +1,136 @@
+{
+ "id": "drain-full1",
+ "script": "gpu/drain_render.py",
+ "accelerator": "NvidiaTeslaP100",
+ "internet": true,
+ "timeout_minutes": 180,
+ "wait_minutes": 200,
+ "params": {
+  "name": "drain-full1",
+  "branch": "drain-src",
+  "src_dir": "drain_full",
+  "src_parts": [
+   "drain_full.tgz.part00",
+   "drain_full.tgz.part01",
+   "drain_full.tgz.part02"
+  ],
+  "src_sha256": "4c8f5f392f918b012672dd7281f2c7db7aab65cd44e02357d1f9994192e32fd8",
+  "jpeg_q": 95,
+  "crf": 19,
+  "render_timeout_s": 9000,
+  "clips": [
+   {
+    "id": "h1",
+    "dur": 8.04
+   },
+   {
+    "id": "h2",
+    "dur": 8.02
+   },
+   {
+    "id": "h3a",
+    "dur": 5.8
+   },
+   {
+    "id": "h3b",
+    "dur": 6.92
+   },
+   {
+    "id": "h4",
+    "dur": 11.78
+   },
+   {
+    "id": "h5",
+    "dur": 10.44
+   },
+   {
+    "id": "h6",
+    "dur": 6.34
+   },
+   {
+    "id": "rs",
+    "dur": 34.84
+   },
+   {
+    "id": "mah",
+    "dur": 8.22
+   },
+   {
+    "id": "pins",
+    "dur": 13.46
+   },
+   {
+    "id": "palk",
+    "dur": 21.28
+   },
+   {
+    "id": "ice",
+    "dur": 13.32
+   },
+   {
+    "id": "mumbai",
+    "dur": 3.62
+   },
+   {
+    "id": "kanya",
+    "dur": 4.84
+   },
+   {
+    "id": "kk",
+    "dur": 24.96
+   },
+   {
+    "id": "edge",
+    "dur": 6.64
+   },
+   {
+    "id": "swatch",
+    "dur": 14.32
+   },
+   {
+    "id": "mud",
+    "dur": 11.12
+   },
+   {
+    "id": "kg",
+    "dur": 11.16
+   },
+   {
+    "id": "kg2",
+    "dur": 10.36
+   },
+   {
+    "id": "barren",
+    "dur": 14.98
+   },
+   {
+    "id": "ocean1",
+    "dur": 11.2
+   },
+   {
+    "id": "ner",
+    "dur": 16.26
+   },
+   {
+    "id": "fan",
+    "dur": 8.82
+   },
+   {
+    "id": "fan2",
+    "dur": 9.12
+   },
+   {
+    "id": "trench",
+    "dur": 16.58
+   },
+   {
+    "id": "gone",
+    "dur": 16.86
+   },
+   {
+    "id": "end",
+    "dur": 22.1
+   }
+  ]
+ }
+}

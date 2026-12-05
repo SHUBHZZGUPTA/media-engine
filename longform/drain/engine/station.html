@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drain Render Station</title>
+<style>
+/* VOICE: plain render-farm readout. IDEA: a status board beside the live frame. PICTURE: the frame being rendered.
+   COLOUR: near-black, white, amber progress. TYPE: system sans. LAYOUT: status strip over a 16:9 preview. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f3f1,#0f1012);--ink:light-dark(#141414,#ececec);--acc:#e8a317}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{padding:14px 18px 6px}.top h1{font-size:20px;margin:0 0 4px}
+#st{padding:0 18px 10px;white-space:pre-wrap;font-size:14px}
+.bar{height:6px;margin:0 18px 12px;background:light-dark(#ddd,#2a2a2a);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--acc)}
+#wrap{margin:0 18px 18px;aspect-ratio:16/9;background:#000;position:relative}#wrap canvas{position:absolute;inset:0;width:100%;height:100%}
+</style>
+<div class="top"><h1>Drain Render Station</h1><div>Renders the 3D drain clips on this computer's GPU and hands them back to Claude. Leave this open; Claude drives it.</div></div>
+<div id="st">Loading…</div><div class="bar"><i id="pb"></i></div>
+<div id="wrap"></div>
+<script src="gsap.min.js"></script>
+<script src="mp4-muxer.js"></script>
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+<script type="module">
+import * as T3 from 'three';
+import { makeClip } from './engine.js';
+{
+const st = document.getElementById('st'), pb = document.getElementById('pb'), wrap = document.getElementById('wrap');
+const say = s => { st.textContent = s; };
+const J = window.__job = { state: 'idle', log: [], done: [], error: null, gl: null };
+const CL = await fetch('clips.json').then(r => r.json());
+let assets = null; (window.claude ? claude.use('assets') : Promise.resolve(null)).then(a => { assets = a; say(a ? 'Ready. ' + Object.keys(CL).length + ' clips loaded.' : 'Upload store unavailable.'); });
+const CANDS = [['avc1.640028', 'avc', 'prefer-hardware'], ['avc1.640028', 'avc', 'no-preference'], ['avc1.4d0028', 'avc', 'no-preference'], ['vp09.00.40.08', 'vp9', 'no-preference']];
+let PICK = null;
+async function pickCodec(bitrate) {
+  if (PICK) return PICK;
+  for (const [codec, mux, hw] of CANDS) {
+    const cfg = { codec, width: 1920, height: 1080, bitrate, framerate: 30, hardwareAcceleration: hw, latencyMode: 'quality' };
+    if (mux === 'avc') cfg.avc = { format: 'avc' };
+    try { const r = await VideoEncoder.isConfigSupported(cfg); if (r.supported) { PICK = { cfg, mux }; J.codec = codec + ' ' + hw; return PICK; } } catch (e) {}
+  }
+  throw new Error('no supported video encoder');
+}
+async function encodeRange(clip, f0, f1, bitrate) {
+  let err = null; const { cfg, mux } = await pickCodec(bitrate);
+  const muxer = new Mp4Muxer.Muxer({ target: new Mp4Muxer.ArrayBufferTarget(), video: { codec: mux, width: 1920, height: 1080, frameRate: 30 }, fastStart: 'in-memory', firstTimestampBehavior: 'offset' });
+  const enc = new VideoEncoder({ output: (c, m) => muxer.addVideoChunk(c, m), error: e => { err = e; } });
+  enc.configure(cfg);
+  for (let f = f0; f < f1; f++) {
+    if (err) throw err;
+    clip.draw(f / 30);
+    const vf = new VideoFrame(clip.canvas, { timestamp: Math.round((f - f0) * 1e6 / 30), duration: Math.round(1e6 / 30) });
+    enc.encode(vf, { keyFrame: (f - f0) % 60 === 0 }); vf.close();
+    while (enc.encodeQueueSize > 6) await new Promise(r => setTimeout(r, 2));
+    if ((f - f0) % 15 === 0) { pb.style.width = ((f - f0) / (f1 - f0) * 100).toFixed(1) + '%'; await new Promise(r => setTimeout(r, 0)); }
+  }
+  await enc.flush(); if (err) throw err; enc.close(); muxer.finalize();
+  return new Blob([muxer.target.buffer], { type: 'video/mp4' });
+}
+// render one clip: segments of <= segS seconds, each uploaded as its own MP4; label track uploaded as JSON
+window.renderClip = async function (id, opt = {}) {
+  if (J.state === 'busy') return 'busy';
+  J.state = 'busy'; J.error = null; const t0 = Date.now();
+  try {
+    const D = CL[id]; const segS = opt.seg || 10, bitrate = opt.bitrate || 11e6;
+    wrap.innerHTML = ''; const cv = document.createElement('canvas'); cv.width = 1920; cv.height = 1080; wrap.appendChild(cv);
+    const clip = await makeClip(T3, gsap, cv, D, 'assets/'); clip.canvas = cv; J.gl = clip.glName();
+    const N = Math.round(D.dur * 30), out = { id, gl: J.gl, segs: [], frames: N };
+    await pickCodec(bitrate); out.codec = J.codec;
+    for (let s = 0, k = 0; s < N; s += segS * 30, k++) {
+      const e = Math.min(N, s + segS * 30); say(`${id}: segment ${k + 1}/${Math.ceil(N / (segS * 30))}, frames ${s}-${e - 1}  (GPU: ${J.gl})`);
+      const blob = await encodeRange(clip, s, e, bitrate);
+      const up = await assets.upload(new File([blob], `${id}_${String(k).padStart(2, '0')}.mp4`, { type: 'video/mp4' }));
+      out.segs.push({ k, f0: s, f1: e, asset: up.id, bytes: up.sizeBytes });
+    }
+    // per-frame track for the 2D overlay pass: water level + projected label anchors
+    const tr = { wl: [], labels: {}, lines: {} }; const L = D.labels || [], LN = D.lines || [];
+    for (const l of L) tr.labels[l.text] = [];
+    for (const l of LN) tr.lines[l.name] = [];
+    for (let f = 0; f < N; f++) { clip.draw(f / 30); tr.wl.push(+clip.state.wl.toFixed(3));
+      for (const l of L) { const [x, y, v] = clip.project(l.lon, l.lat); tr.labels[l.text].push(v ? [Math.round(x), Math.round(y)] : null); }
+      for (const l of LN) tr.lines[l.name].push(l.pts.map(([lo, la]) => { const [x, y, v] = clip.project(lo, la); return v ? [Math.round(x), Math.round(y)] : null; })); }
+    const tj = await assets.upload(new File([JSON.stringify(tr)], `${id}_track.json`, { type: 'application/json' }));
+    out.track = tj.id; out.secs = Math.round((Date.now() - t0) / 1000);
+    clip.dispose(); J.done.push(out); J.state = 'idle'; say(`${id} done in ${out.secs}s on ${J.gl}`); pb.style.width = '100%';
+    return out;
+  } catch (e) { J.error = String(e && e.stack || e); J.state = 'error'; say('Error: ' + J.error); return { error: J.error }; }
+};
+window.testEncode = async function (id, n) { const D = CL[id]; wrap.innerHTML = ''; const cv = document.createElement('canvas'); cv.width = 1920; cv.height = 1080; wrap.appendChild(cv);
+  const clip = await makeClip(T3, gsap, cv, D, 'assets/'); clip.canvas = cv; const t = Date.now(); const b = await encodeRange(clip, 0, n, 11e6); clip.dispose();
+  return { codec: J.codec, bytes: b.size, ms: Date.now() - t }; };
+let PV = null;
+window.previewAt = async function (id, t) { if (!PV || PV.id !== id) { if (PV) PV.clip.dispose(); wrap.innerHTML = ''; const cv = document.createElement('canvas'); cv.width = 1920; cv.height = 1080; wrap.appendChild(cv);
+    PV = { id, clip: await makeClip(T3, gsap, cv, CL[id], 'assets/'), cv }; }
+  PV.clip.draw(t); return PV.cv.toDataURL('image/jpeg', .85); };
+window.startClips = function (ids, opt) { (async () => { for (const id of ids) { const r = await window.renderClip(id, opt); if (r && r.error) break; } })(); return 'started'; };
+}
+</script></body></html>

@@ -1,0 +1,263 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- BHUGOL drain-the-sea 2D diagrams (canvas, 1920x1080). ?d=<name>&dur=<s>. window.__seek(t) draws frame t. -->
+<style>
+@font-face{font-family:BSD;src:url(assets/bsd900.woff2) format('woff2');font-weight:900}
+@font-face{font-family:BSD;src:url(assets/bsd800.woff2) format('woff2');font-weight:800}
+@font-face{font-family:INT;src:url(assets/in800.woff2) format('woff2');font-weight:800}
+html,body{margin:0;background:#000;width:1920px;height:1080px;overflow:hidden}
+canvas{display:block}
+</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="d3-array.min.js"></script><script src="d3-geo.min.js"></script><script src="topojson-client.min.js"></script>
+<script>
+{
+const Q = new URLSearchParams(location.search); const NAME = Q.get('d'); const DUR = +(Q.get('dur') || 10);
+const P = JSON.parse(decodeURIComponent(Q.get('p') || '%7B%7D'));
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const W = 1920, H = 1080;
+const cl = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, k) => a + (b - a) * k;
+const ez = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;          // cubic in-out
+const ramp = (t, a, b) => ez(cl((t - a) / (b - a), 0, 1));
+const txt = (s, x, y, o = {}) => { g.save(); g.font = `${o.w || 900} ${o.size || 40}px ${o.f || 'BSD'}`; g.textAlign = o.align || 'left'; g.textBaseline = o.base || 'middle';
+  if (o.ls) g.letterSpacing = o.ls + 'px'; g.globalAlpha = o.a ?? 1;
+  if (o.stroke !== false) { g.lineWidth = o.sw || 8; g.strokeStyle = o.sc || 'rgba(7,18,29,.85)'; g.lineJoin = 'round'; g.strokeText(s, x, y); }
+  g.fillStyle = o.col || '#fff'; g.fillText(s, x, y); g.restore(); };
+const note = (s, a = 1) => txt(s, W - 70, H - 60, { size: 24, f: 'INT', w: 800, align: 'right', ls: 3, a, sw: 5 });
+const sky = (c1 = '#bcdcf0', c2 = '#e9f4fb') => { const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, c1); gr.addColorStop(1, c2); g.fillStyle = gr; g.fillRect(0, 0, W, H); };
+const navy = () => { const gr = g.createRadialGradient(W / 2, H / 2, 100, W / 2, H / 2, 1200); gr.addColorStop(0, '#1b3458'); gr.addColorStop(1, '#0b1730'); g.fillStyle = gr; g.fillRect(0, 0, W, H); };
+const D = {};
+
+// ---------- 1. diver over sunken stones (Mahabalipuram) ----------
+D.diver = t => {
+  sky();
+  const z = lerp(1, 2.3, ramp(t, DUR * .25, DUR * .7)); g.save(); g.translate(W * .62, H * .62); g.scale(z, z); g.translate(-W * .62, -H * .62);
+  const surf = 600;
+  // sea
+  let gr = g.createLinearGradient(0, surf, 0, H); gr.addColorStop(0, '#2f78b4'); gr.addColorStop(1, '#14406d'); g.fillStyle = gr; g.fillRect(0, surf, W, H - surf);
+  // sand slope (shore at left, falling under the sea)
+  g.fillStyle = '#e6cf9f'; g.beginPath(); g.moveTo(0, 470); g.lineTo(420, 540); g.bezierCurveTo(760, 600, 1150, 760, 1920, 930); g.lineTo(1920, 1080); g.lineTo(0, 1080); g.fill();
+  g.fillStyle = 'rgba(0,0,0,.06)'; g.beginPath(); g.moveTo(0, 520); g.lineTo(1920, 980); g.lineTo(1920, 1080); g.lineTo(0, 1080); g.fill();
+  // shore temple silhouette
+  const tx = 230, ty = 500; g.fillStyle = '#a0764a';
+  [[0, 0, 170, 40], [18, -40, 134, 40], [34, -80, 102, 38], [48, -118, 74, 34], [60, -152, 50, 30], [72, -182, 26, 26]].forEach(([x, y, w, h]) => g.fillRect(tx + x - 85, ty + y - 40, w, h));
+  g.beginPath(); g.arc(tx, ty - 200, 16, 0, Math.PI * 2); g.fill();
+  txt('SHORE TEMPLE', tx, ty - 260, { size: 34, a: 1 - ramp(t, DUR * .25, DUR * .45) });
+  // stone blocks on the slope, 5-8 m down
+  g.fillStyle = '#8b7b68'; g.strokeStyle = '#5b4c3c'; g.lineWidth = 3;
+  [[1040, 712, 120, 34], [1060, 744, 140, 34], [1150, 712, 110, 34], [1170, 778, 120, 34], [1270, 744, 120, 34], [1290, 790, 110, 32]].forEach(([x, y, w, h]) => { g.fillRect(x, y, w, h); g.strokeRect(x, y, w, h); });
+  // sea surface line
+  g.strokeStyle = '#d7eef8'; g.lineWidth = 4; g.beginPath(); g.moveTo(420 + 120, surf); g.lineTo(W, surf); g.stroke();
+  // depth ticks
+  const dt = (lab, y) => { g.strokeStyle = '#fff'; g.lineWidth = 3; g.beginPath(); g.moveTo(1420, y); g.lineTo(1470, y); g.stroke(); txt(lab, 1400, y, { size: 30, align: 'right' }); };
+  dt('5 M', 700); dt('8 M', 770);
+  // diver swimming in from the right
+  const dx = lerp(1700, 1290, ramp(t, 0, DUR * .65)), dy = 690 + Math.sin(t * 2) * 4;
+  g.save(); g.translate(dx, dy); g.rotate(-.12);
+  g.fillStyle = '#111'; g.beginPath(); g.ellipse(0, 0, 70, 15, 0, 0, Math.PI * 2); g.fill();
+  g.beginPath(); g.arc(-78, -4, 15, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#f2c230'; g.fillRect(-30, -30, 56, 16);
+  g.fillStyle = '#111'; g.beginPath(); g.moveTo(66, -4); g.lineTo(120, -22); g.lineTo(116, 6); g.closePath(); g.fill();
+  g.restore();
+  // bubbles
+  g.fillStyle = 'rgba(255,255,255,.85)';
+  for (let i = 0; i < 6; i++) { const ph = ((t * .7 + i / 6) % 1); g.beginPath(); g.arc(dx - 80 + Math.sin(i + t * 3) * 6, dy - 30 - ph * (dy - surf - 10), 4 + i % 3, 0, Math.PI * 2); g.fill(); }
+  g.restore();
+  note('DRAWN 25 TIMES TALLER THAN WIDE');
+};
+
+// ---------- 2. fourteen Qutub Minars against the canyon wall ----------
+const minar = (x, y, h, wf = 1) => { const w0 = h * .19 * wf, w1 = h * .07 * wf; g.fillStyle = '#b5582f'; g.beginPath(); g.moveTo(x - w0 / 2, y); g.lineTo(x - w1 / 2, y - h); g.lineTo(x + w1 / 2, y - h); g.lineTo(x + w0 / 2, y); g.fill();
+  g.fillStyle = '#e8c79a'; for (const k of [.2, .4, .6, .8]) { const ww = lerp(w0, w1, k); g.fillRect(x - ww / 2 - 2, y - h * k - 3, ww + 4, 6); } g.fillStyle = '#7a3a1e'; g.fillRect(x - w1 * .3, y - h - h * .05, w1 * .6, h * .05); };
+D.qutub = t => {
+  sky('#b9d8ec', '#e4f1f9');
+  const S = 1015 / 14, scale = .72;                      // px per metre in this drawing (heights exaggerated 8x)
+  const floor = 1010, rimL = floor - 1330 * scale * .82, rimR = floor - 1330 * scale * .82;
+  g.fillStyle = '#7b5233'; g.beginPath(); g.moveTo(0, rimL); g.lineTo(520, rimL + 6); g.bezierCurveTo(760, rimL + 40, 820, floor - 6, 960, floor); g.bezierCurveTo(1100, floor - 6, 1160, rimR + 40, 1400, rimR + 4); g.lineTo(W, rimR); g.lineTo(W, H); g.lineTo(0, H); g.fill();
+  g.fillStyle = 'rgba(0,0,0,.12)'; g.fillRect(0, floor, W, H - floor);
+  const n = Math.min(14, Math.floor(ramp(t, DUR * .12, DUR * .72) * 14 + (t > DUR * .12 ? 1 : 0)));
+  const mh = S * scale * .82;
+  for (let i = 0; i < Math.max(1, n); i++) minar(960, floor - i * mh, mh, 3.2);
+  // magnifier: one Qutub Minar at true proportions
+  const mx = 1500, my = 640, mr = 170; g.save(); g.beginPath(); g.arc(mx, my, mr, 0, Math.PI * 2); g.fillStyle = '#e4f1f9'; g.fill(); g.clip();
+  g.fillStyle = '#d9c39a'; g.fillRect(mx - mr, my + 120, 2 * mr, 80); minar(mx, my + 120, 230); g.restore();
+  g.strokeStyle = '#fff'; g.lineWidth = 6; g.beginPath(); g.arc(mx, my, mr, 0, Math.PI * 2); g.stroke();
+  g.lineWidth = 3; g.beginPath(); g.moveTo(mx - mr * .72, my + mr * .7); g.lineTo(975, floor - 20); g.stroke();
+  txt('QUTUB MINAR × ' + Math.max(1, n), 1010 + 40, floor - Math.max(1, n) * mh + 10, { size: 46 });
+  txt('1 QUTUB MINAR = 73 M', 140, 140, { size: 34, f: 'INT', w: 800, ls: 2, sw: 6 });
+  note('DRAWN 8 TIMES TALLER THAN WIDE');
+};
+
+// ---------- 3. India's journey (PALEOMAP coastlines) ----------
+let PALEO = null;
+D.drift = t => {
+  navy();
+  if (!PALEO) return;
+  const times = PALEO.times;                             // ascending ages, e.g. [85,80,...,0]
+  const age = lerp(P.from ?? 85, P.to ?? 0, ramp(t, DUR * .05, DUR * .9));
+  let i = 0; while (i < times.length - 2 && times[i + 1] >= age) i++;
+  const a0 = times[i], a1 = times[i + 1]; const k = (a0 - age) / (a0 - a1);
+  const pr = d3.geoEquirectangular().scale(760).center([78, -8]).translate([W / 2, H / 2]); const path = d3.geoPath(pr, g);
+  const cNow = PALEO.cent[a0].map((v, j) => lerp(v, PALEO.cent[a1][j], k));
+  const drawSet = (fc, alpha, ta, india) => { g.globalAlpha = alpha; const dx = cNow[0] - PALEO.cent[ta][0], dy = cNow[1] - PALEO.cent[ta][1];
+    const pS = india ? d3.geoPath(d3.geoTransform({ point(x, y) { const q = pr([x + dx, y + dy]); this.stream.point(q[0], q[1]); } }), g) : path;
+    for (const f of fc.features) { const isI = f.properties.PLATEID1 === 501; if (isI !== india) continue; g.beginPath(); pS(f); g.fillStyle = isI ? '#F5A623' : '#a8b8cb'; g.fill(); if (isI) { g.strokeStyle = '#fff6'; g.lineWidth = 2; g.stroke(); } } g.globalAlpha = 1; };
+  drawSet(PALEO.fc[a0], 1 - k, a0, false); drawSet(PALEO.fc[a1], k, a1, false);
+  drawSet(PALEO.fc[k < .5 ? a0 : a1], 1, k < .5 ? a0 : a1, true);
+  // hotspots (fixed) and their trails, built from India's displacement since each moment
+  const C = a => { const c0 = PALEO.cent[times[0]], idx = times.findIndex(x => x <= a); const j = Math.max(1, idx); const b0 = times[j - 1], b1 = times[j]; const q = (b0 - a) / (b0 - b1);
+    const p0 = PALEO.cent[b0], p1 = PALEO.cent[b1]; return [lerp(p0[0], p1[0], q), lerp(p0[1], p1[1], q)]; };
+  const now = C(age);
+  for (const hs of [[55.7, -21.1, 66], [69.0, -49.0, 82]]) {
+    if (age > hs[2]) continue;
+    const pts = []; for (let a = hs[2]; a >= age; a -= .5) { const ca = C(a); pts.push([hs[0] + now[0] - ca[0], hs[1] + now[1] - ca[1]]); }
+    g.strokeStyle = '#FFD86A'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); pts.forEach((p, j) => { const q = pr(p); j ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); }); g.stroke();
+    const q = pr([hs[0], hs[1]]); const gl = g.createRadialGradient(q[0], q[1], 2, q[0], q[1], 46); gl.addColorStop(0, '#fff'); gl.addColorStop(.25, '#FFB347'); gl.addColorStop(1, 'rgba(255,120,40,0)'); g.fillStyle = gl; g.beginPath(); g.arc(q[0], q[1], 46, 0, Math.PI * 2); g.fill();
+  }
+  const ci = pr(PALEO.cent[a0].map((v, j) => lerp(v, PALEO.cent[a1][j], k)));
+  txt('INDIA', ci[0], ci[1], { size: 48 });
+  txt(age < .5 ? 'TODAY' : Math.round(age) + ' MILLION YEARS AGO', 110, 110, { size: 54 });
+};
+
+// ---------- 4. Bengal Fan mud vs Everest (true scale) ----------
+D.mud = t => {
+  navy();
+  const base = 900, kmpx = 46;                           // true scale: 1 km = 46 px both ways
+  const ev = 8.85 * kmpx, mud = 16.5 * kmpx * ramp(t, DUR * .2, DUR * .7);
+  // Everest
+  g.fillStyle = '#dfe7ef'; g.beginPath(); g.moveTo(260, base); g.lineTo(520, base - ev); g.lineTo(780, base); g.fill();
+  g.fillStyle = '#9fb0c2'; g.beginPath(); g.moveTo(520, base - ev); g.lineTo(780, base); g.lineTo(600, base); g.fill();
+  txt('EVEREST', 520, base - ev - 40, { size: 40 }); txt('8.8 KM', 520, base + 40, { size: 34, f: 'INT', w: 800 });
+  // mud column
+  const x0 = 980, x1 = 1640; const top = base - mud;
+  for (let k = 0; k * 40 < mud; k++) { g.fillStyle = k % 2 ? '#8a6542' : '#a07a52'; g.fillRect(x0, base - Math.min(mud, (k + 1) * 40), x1 - x0, Math.min(40, mud - k * 40)); }
+  g.fillStyle = '#2f78b4'; g.fillRect(x0, top - 18, x1 - x0, 18); txt('SEA', x0 + 16, top - 36, { size: 26, f: 'INT', w: 800 });
+  g.fillStyle = '#3a2b20'; g.fillRect(x0, base, x1 - x0, H - base); txt('ROCK', (x0 + x1) / 2, base + 70, { size: 34 });
+  txt('MUD', (x0 + x1) / 2, base - mud / 2, { size: 64, a: cl(mud / 200, 0, 1) });
+  // bracket
+  g.strokeStyle = '#fff'; g.lineWidth = 3; g.beginPath(); g.moveTo(x1 + 30, top); g.lineTo(x1 + 44, top); g.lineTo(x1 + 44, base); g.lineTo(x1 + 30, base); g.stroke();
+  txt((16.5 * ramp(t, DUR * .2, DUR * .7)).toFixed(1) + ' KM', x1 + 64, (top + base) / 2, { size: 40 });
+  note('TRUE SCALE');
+};
+
+// ---------- 5. the geoid low (sea surface dips south of Sri Lanka) ----------
+D.geoid = t => {
+  sky('#cfe6f5', '#eef7fc');
+  const flat = ramp(t, DUR * (P.flat0 ?? .62), DUR * (P.flat1 ?? .82));            // 0: exaggerated, 1: true scale
+  const y0 = 470, dip = lerp(330, 3, flat);
+  const surf = x => y0 + dip * Math.exp(-Math.pow((x - 900) / 360, 2));
+  let gr = g.createLinearGradient(0, y0, 0, H); gr.addColorStop(0, '#2f78b4'); gr.addColorStop(1, '#123f6b'); g.fillStyle = gr;
+  g.beginPath(); g.moveTo(0, surf(0)); for (let x = 0; x <= W; x += 8) g.lineTo(x, surf(x)); g.lineTo(W, H); g.lineTo(0, H); g.fill();
+  g.setLineDash([14, 12]); g.strokeStyle = '#ffffffcc'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, y0); g.lineTo(W, y0); g.stroke(); g.setLineDash([]);
+  // Sumatra
+  g.fillStyle = '#3f8f4f'; g.beginPath(); g.ellipse(1720, surf(1720) - 6, 120, 26, 0, Math.PI, 0); g.fill(); txt('SUMATRA', 1720, surf(1720) - 64, { size: 32 });
+  // ship sailing along the surface
+  const sx = lerp(260, 1450, ramp(t, DUR * .1, DUR * .95)); const sy = surf(sx), sl = (surf(sx + 4) - surf(sx - 4)) / 8;
+  g.save(); g.translate(sx, sy); g.rotate(Math.atan(sl)); g.fillStyle = '#8e1b14'; g.beginPath(); g.moveTo(-90, -4); g.lineTo(90, -4); g.lineTo(70, 18); g.lineTo(-80, 18); g.fill();
+  g.fillStyle = '#f3efe6'; g.fillRect(-60, -30, 120, 26); g.fillRect(30, -58, 26, 28); g.restore();
+  // dip measure
+  if (flat < .5) { const a = 1 - flat * 2; g.globalAlpha = a; g.strokeStyle = '#F5C542'; g.lineWidth = 4; g.beginPath(); g.moveTo(900, y0); g.lineTo(900, surf(900)); g.stroke(); g.globalAlpha = 1;
+    txt('ABOUT 106 M LOWER', 940, (y0 + surf(900)) / 2, { size: 40, a }); }
+  txt('INDIAN OCEAN GEOID LOW', 900, Math.max(surf(900), y0) + 90, { size: 48 });
+  note(flat > .5 ? 'TRUE SCALE' : 'HEIGHTS EXAGGERATED');
+};
+
+// ---------- 6. Earth cross-section: old ocean floor sinks, light hot rock rises ----------
+D.wedge = t => {
+  g.fillStyle = '#0b1424'; g.fillRect(0, 0, W, H);
+  const cx = W / 2, cy = 2350, R0 = 2080, R1 = 980, a0 = -Math.PI / 2 - .5, a1 = -Math.PI / 2 + .5;
+  let gr = g.createRadialGradient(cx, cy, R1, cx, cy, R0); gr.addColorStop(0, '#c9561c'); gr.addColorStop(.35, '#8a3b22'); gr.addColorStop(1, '#4a2420');
+  g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, R0, a0, a1); g.arc(cx, cy, R1, a1, a0, true); g.closePath(); g.fill();
+  g.fillStyle = '#f39a2c'; g.beginPath(); g.arc(cx, cy, R1, a0, a1); g.lineTo(cx, cy); g.fill(); txt('CORE', cx, cy - R1 + 70, { size: 40 });
+  const P_ = (a, r) => [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
+  // India plate moving north (left -> right) along the surface
+  const FR = Object.assign({ india: [0, .55], slab: [.1, .6], rise: [.5, .95] }, P.fr || {});
+  const ai = lerp(a0 + .12, a1 - .32, ramp(t, DUR * FR.india[0], DUR * FR.india[1]));
+  // slab: old ocean floor diving down ahead of India
+  const slabLen = lerp(60, 760, ramp(t, DUR * FR.slab[0], DUR * FR.slab[1]));
+  g.strokeStyle = '#9fb3cc'; g.lineWidth = 34; g.lineCap = 'round'; g.beginPath();
+  for (let s = 0; s <= slabLen; s += 10) { const p = P_(ai + .06 + Math.min(.05, s / 9000), R0 - 10 - s); s ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); } g.stroke();
+  if (slabLen > 300) { const p = P_(ai + .1, R0 - slabLen * .6); txt('OLD OCEAN FLOOR', p[0] + 60, p[1], { size: 34, align: 'left' }); }
+  // light hot rock rising under where the dip will be
+  const rise = ramp(t, DUR * FR.rise[0], DUR * FR.rise[1]); const pb = P_(a0 + .32, lerp(R1 + 120, R0 - 380, rise));
+  const glw = g.createRadialGradient(pb[0], pb[1], 10, pb[0], pb[1], 220); glw.addColorStop(0, 'rgba(255,230,190,.95)'); glw.addColorStop(1, 'rgba(255,200,140,0)'); g.fillStyle = glw; g.beginPath(); g.arc(pb[0], pb[1], 220, 0, Math.PI * 2); g.fill();
+  if (rise > .05) txt(rise > .6 ? 'LIGHTER ROCK' : 'HOT ROCK RISING', pb[0], pb[1], { size: 38, a: cl(rise * 3, 0, 1) });
+  // surface (sea level) with the dip growing over the light rock
+  g.strokeStyle = '#59b8f0'; g.lineWidth = 6; g.beginPath();
+  for (let a = a0; a <= a1; a += .004) { const d = 60 * rise * Math.exp(-Math.pow((a - (a0 + .32)) / .12, 2)); const p = P_(a, R0 + 14 - d); a === a0 ? g.moveTo(p[0], p[1]) : g.lineTo(p[0], p[1]); } g.stroke();
+  const pi = P_(ai, R0 + 4); g.save(); g.translate(pi[0], pi[1]); g.rotate(ai + Math.PI / 2); g.fillStyle = '#F5A623'; g.fillRect(-90, -24, 180, 34); g.restore(); txt('INDIA', pi[0], pi[1] - 60, { size: 40 });
+  note('NOT TO SCALE');
+};
+
+// ---------- 7. Ice Age globe (approximate ice sheets ~20,000 years ago) ----------
+let LAND = null;
+const ICE = [   // rough outlines of the main Last Glacial Maximum ice sheets (lon, lat)
+  [[-168, 66], [-150, 70], [-125, 72], [-95, 79], [-70, 82], [-58, 76], [-62, 60], [-55, 50], [-68, 44], [-75, 41], [-88, 39], [-98, 43], [-112, 48], [-125, 47], [-135, 57], [-150, 60], [-168, 66]],
+  [[-73, 78], [-60, 82], [-30, 84], [-15, 80], [-20, 70], [-40, 60], [-50, 64], [-60, 70], [-73, 78]],
+  [[-10, 60], [0, 62], [10, 70], [25, 78], [50, 82], [70, 77], [60, 68], [45, 63], [32, 55], [22, 52], [12, 53], [3, 52], [-5, 51], [-10, 54], [-10, 60]],
+];
+D.iceglobe = t => {
+  g.fillStyle = '#060d1a'; g.fillRect(0, 0, W, H);
+  if (!LAND) return;
+  const rot = lerp(P.lon0 ?? 95, P.lon1 ?? -20, ramp(t, 0, DUR));
+  const pr = d3.geoOrthographic().scale(470).translate([W / 2, H / 2]).rotate([rot, -38]).clipAngle(90); const path = d3.geoPath(pr, g);
+  const gl = g.createRadialGradient(W / 2 - 120, H / 2 - 160, 60, W / 2, H / 2, 520); gl.addColorStop(0, '#2d5c9a'); gl.addColorStop(1, '#10284d');
+  g.beginPath(); path({ type: 'Sphere' }); g.fillStyle = gl; g.fill();
+  g.beginPath(); path(LAND); g.fillStyle = '#6f9a5a'; g.fill();
+  const ia = ramp(t, DUR * .08, DUR * .35);
+  g.globalAlpha = ia; for (const r of ICE) { let poly = { type: 'Polygon', coordinates: [r] }; if (d3.geoArea(poly) > 2 * Math.PI) poly = { type: 'Polygon', coordinates: [r.slice().reverse()] }; g.beginPath(); path(poly); g.fillStyle = '#f4f8fb'; g.fill(); } g.globalAlpha = 1;
+  g.beginPath(); path({ type: 'Sphere' }); g.strokeStyle = 'rgba(160,200,255,.35)'; g.lineWidth = 3; g.stroke();
+  txt('ABOUT 20,000 YEARS AGO', 110, 110, { size: 50, a: ia });
+  note('ICE SHEETS APPROXIMATE', ia);
+};
+
+// ---------- 8. geoid globe (EGM96: blue = sea surface lower, red = higher) ----------
+let GEO = null;
+D.geoglobe = t => {
+  g.fillStyle = '#060d1a'; g.fillRect(0, 0, W, H);
+  if (!GEO || !LAND) return;
+  const rot = lerp(P.lon0 ?? -60, P.lon1 ?? -80, ramp(t, 0, DUR));
+  const R = 470, pr = d3.geoOrthographic().scale(R).translate([W / 2, H / 2]).rotate([rot, 10]).clipAngle(90);
+  const img = g.createImageData(2 * R, 2 * R), d = img.data;
+  for (let y = 0; y < 2 * R; y += 1) for (let x = 0; x < 2 * R; x += 1) {
+    const o0 = (y * 2 * R + x) * 4; const ll = pr.invert([W / 2 - R + x, H / 2 - R + y]); if (!ll || ((x - R) ** 2 + (y - R) ** 2) > R * R) { d[o0] = 6; d[o0 + 1] = 13; d[o0 + 2] = 26; d[o0 + 3] = 255; continue; }
+    const gi = Math.floor((90 - ll[1]) / 180 * (GEO.h - 1)), gj = Math.floor(((ll[0] + 360) % 360) / 360 * (GEO.w - 1)); const v = GEO.v[gi * GEO.w + gj];
+    const k = cl(v / 80, -1, 1); let r, gg, b;
+    if (k < 0) { r = lerp(235, 30, -k); gg = lerp(238, 70, -k); b = lerp(242, 200, -k); } else { r = lerp(235, 200, k); gg = lerp(238, 40, k); b = lerp(242, 40, k); }
+    const o = (y * 2 * R + x) * 4; d[o] = r; d[o + 1] = gg; d[o + 2] = b; d[o + 3] = 255; }
+  g.putImageData(img, W / 2 - R, H / 2 - R);
+  const path = d3.geoPath(pr, g); g.beginPath(); path(LAND); g.fillStyle = 'rgba(96,120,92,.88)'; g.fill();
+  g.beginPath(); path({ type: 'Sphere' }); g.strokeStyle = 'rgba(160,200,255,.35)'; g.lineWidth = 3; g.stroke();
+  note('HEIGHTS EXAGGERATED · EGM96 GEOID');
+};
+
+
+// ---------- 9. Sclater 1864 (public-domain text, re-typeset) ----------
+D.lemuria = t => {
+  g.fillStyle = '#ece5d3'; g.fillRect(0, 0, W, H);
+  const z = lerp(1, 1.08, ramp(t, 0, DUR)); g.save(); g.translate(W / 2, H / 2); g.scale(z, z); g.translate(-W / 2, -H / 2);
+  g.fillStyle = '#f7efcf'; g.shadowColor = 'rgba(0,0,0,.18)'; g.shadowBlur = 30; g.fillRect(330, 150, 1260, 720); g.shadowBlur = 0;
+  const T = ['... by supposing that, anterior to the existence of Africa in its present', 'shape, a large continent occupied parts of the Atlantic and Indian Oceans', 'stretching out towards (what is now) America on the west, and to India and', 'its islands on the east; that this continent was broken up into islands, of', 'which some became amalgamated with the present continent of Africa, and', 'some possibly with what is now Asia—and that in Madagascar and the', 'Mascarene Islands we have existing relics of this great continent, for which', 'as the original focus of the “Stirps Lemurum,” I should propose the name'];
+  g.font = '34px Georgia, "Times New Roman", serif'; g.fillStyle = '#2a2418'; g.textBaseline = 'alphabetic';
+  T.forEach((l, i) => g.fillText(l, 400, 250 + i * 64));
+  const y = 250 + T.length * 64; g.font = '34px Georgia, serif'; const wv = g.measureText('Lemuria!').width;
+  const hl = ramp(t, DUR * .35, DUR * .55); g.fillStyle = 'rgba(255,210,26,.75)'; g.fillRect(392, y - 34, (wv + 16) * hl, 46);
+  g.fillStyle = '#2a2418'; g.fillText('Lemuria!', 400, y);
+  g.restore();
+  txt('P. L. SCLATER, 1864', 340, 950, { size: 30, f: 'INT', w: 800, ls: 3, col: '#2a2418', stroke: false });
+};
+
+async function init() {
+  await document.fonts.load('900 40px BSD'); await document.fonts.load('800 40px INT');
+  if (['iceglobe', 'geoglobe'].includes(NAME)) { const topo = await fetch('assets/land-50m.json').then(r => r.json()); LAND = topojson.feature(topo, topo.objects.land); }
+  if (NAME === 'geoglobe') GEO = await fetch('assets/egm96.json').then(r => r.json());
+  if (NAME === 'drift') { const P0 = await fetch('assets/paleo.json').then(r => r.json());
+    const fixPoly = rings => { const poly = { type: 'Polygon', coordinates: rings }; return d3.geoArea(poly) > 2 * Math.PI ? rings.map(r => r.slice().reverse()) : rings; };
+    for (const k in P0.fc) for (const f of P0.fc[k].features) { const gm = f.geometry;
+      if (gm.type === 'Polygon') gm.coordinates = fixPoly(gm.coordinates); else if (gm.type === 'MultiPolygon') gm.coordinates = gm.coordinates.map(fixPoly); }
+    PALEO = P0; }
+  window.__seek = t => D[NAME](t); window.__seek(0); window.__ok = true;
+}
+init().catch(e => { window.__err = String(e.stack || e); });
+}
+</script></body></html>

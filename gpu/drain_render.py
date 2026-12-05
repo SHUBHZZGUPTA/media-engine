@@ -18,7 +18,7 @@ import urllib.request
 OUT = "/kaggle/working"
 W = "/tmp/clips"
 P = json.loads(JOB_PARAMS)  # noqa: F821  (prepended by tools/kaggle_run.py)
-BASE = f"https://raw.githubusercontent.com/SHUBHZZGUPTA/media-engine/main/gpu/{P['src_dir']}/"
+BASE = f"https://raw.githubusercontent.com/SHUBHZZGUPTA/media-engine/{P.get('branch', 'main')}/gpu/{P['src_dir']}/"
 os.makedirs(OUT, exist_ok=True)
 RES = {"params": {k: v for k, v in P.items() if k != "clips"}, "steps": {}}
 
@@ -113,7 +113,7 @@ for (const [cid, dur] of JSON.parse(clipsJson)) {
     checked = true;
   }
   const t0 = Date.now(); const out = `${outDir}/${cid}.mp4`; const n = Math.round(dur * 30);
-  const enc = spawn(ff, ["-v", "error", "-y", "-f", "image2pipe", "-framerate", "30", "-c:v", "mjpeg", "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", out], { stdio: ["pipe", "inherit", "inherit"] });
+  const enc = spawn(ff, ["-v", "error", "-y", "-f", "image2pipe", "-framerate", "30", "-c:v", "mjpeg", "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "__CRF__", "-pix_fmt", "yuv420p", out], { stdio: ["pipe", "inherit", "inherit"] });
   let last = null;
   for (let f = 0; f < n; f++) {
     await p.evaluate(t => { window.__timelines.main.seek(t, false); }, f / 30);
@@ -126,13 +126,16 @@ for (const [cid, dur] of JSON.parse(clipsJson)) {
 }
 await b.close(); console.log("ALL_DONE");
 '''
-open(f"{W}/render.mjs", "w").write(RENDER)
+open(f"{W}/render.mjs", "w").write(RENDER.replace("__CRF__", str(P.get("crf", 16))))
 clips = [[c["id"], c["dur"]] for c in P["clips"]]
 c, s, log = sh(f"node render.mjs {CH} {FF} {OUT} '{json.dumps(clips)}' {P.get('jpeg_q', 95)}", cwd=W, timeout=P.get("render_timeout_s", 5400))
 srv.terminate()
 RES["steps"]["render"] = {"exit": c, "secs": s, "tail": log[-1500:]}
 RES["renderer"] = open(f"{OUT}/renderer.txt").read() if os.path.exists(f"{OUT}/renderer.txt") else None
 done = sorted(f[:-4] for f in os.listdir(OUT) if f.endswith(".mp4"))
+for f in done:   # keep every committed file under 38 MB
+    fp = f"{OUT}/{f}.mp4"
+    if os.path.getsize(fp) > 38 * 2 ** 20: sh(f"split -b 36M -d -a 2 {fp} {fp}.part && rm {fp}")
 RES["files"] = done
 RES["verdict"] = "GPU RENDER COMPLETE" if c == 0 and len(done) == len(clips) else f"INCOMPLETE exit {c}, {len(done)}/{len(clips)}"
 save()
