@@ -1,7 +1,7 @@
 {
  "id": "turkey2c-hi-v1",
  "script": "gpu/hf3d_render.py",
- "accelerator": "NvidiaTeslaT4",
+ "accelerator": "NvidiaTeslaP100",
  "internet": true,
  "timeout_minutes": 60,
  "wait_minutes": 180,
@@ -49,5 +49,5 @@
   "still_every_s": 5,
   "render_timeout_s": 16000
  },
- "try": 2
+ "try": 3
 }
