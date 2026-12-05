@@ -1,0 +1,59 @@
+{
+ "id": "mx-map",
+ "delay": 1.0,
+ "ua": "media-engine/1.0 (BHUGOL map fetch)",
+ "files": [
+  {
+   "name": "s2_00.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-99.340,19.190,-99.120,19.400&width=2080&height=2230"
+  },
+  {
+   "name": "s2_01.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-99.340,19.400,-99.120,19.610&width=2080&height=2230"
+  },
+  {
+   "name": "s2_10.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-99.120,19.190,-98.900,19.400&width=2080&height=2230"
+  },
+  {
+   "name": "s2_11.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-99.120,19.400,-98.900,19.610&width=2080&height=2230"
+  },
+  {
+   "name": "s2_mid.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-100.2,18.7,-98.0,20.1&width=4096&height=2600"
+  },
+  {
+   "name": "lago1519_a.json",
+   "url": "https://sieg.cdmx.gob.mx/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode:lago1519&outputFormat=application/json&srsName=EPSG:4326"
+  },
+  {
+   "name": "lago1519_b.json",
+   "url": "https://dev-sieg.cdmx.gob.mx/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode:lago1519&outputFormat=application/json&srsName=EPSG:4326"
+  },
+  {
+   "name": "basin_svg.svg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Basin_of_Mexico_1519_map-en.svg"
+  },
+  {
+   "name": "sr_angel.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal&iiurlwidth=1280&format=json&gsrsearch=Angel%20de%20la%20Independencia%20Mexico"
+  },
+  {
+   "name": "sr_steps.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal&iiurlwidth=1280&format=json&gsrsearch=Angel%20de%20la%20Independencia%20escalinata%20base"
+  },
+  {
+   "name": "sr_tenoch.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal&iiurlwidth=1280&format=json&gsrsearch=Tenochtitlan%20maqueta%20Museo%20Nacional%20de%20Antropologia"
+  },
+  {
+   "name": "sr_cdmx.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal&iiurlwidth=1280&format=json&gsrsearch=Mexico%20City%20aerial%20view%20skyline"
+  },
+  {
+   "name": "sr_cath.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal&iiurlwidth=1280&format=json&gsrsearch=Catedral%20Metropolitana%20Mexico%20hundimiento"
+  }
+ ]
+}
