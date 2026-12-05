@@ -1,0 +1,87 @@
+{
+ "id": "sa-en",
+ "models": [
+  "gemini-3.8-flash-tts"
+ ],
+ "key": "longform",
+ "items": [
+  {
+   "name": "narration_en",
+   "direction": "Narrate this as a high-energy, feel-good geography fun-fact Short for BHUGOL, a popular geography fun-facts YouTube channel. The Narrator is thrilled to be telling you this: enthusiastic, upbeat, bright and very expressive, like an excited friend who can't wait to show you something amazing. Big smile in the voice the whole way. Wide, lively pitch movement: rise with real curiosity on every question, and say every number with genuine amazement, as if it surprises you too. The opening 'I bet you didn't know...' is a playful, cocky dare. 'right now, as you watch this' is a hushed, delighted lean-in. 'then more than a hundred aftershocks' lands with wide-eyed amazement. 'So why does California never stop shaking?' is a punchy, intrigued question. 'as fast as your fingernails grow' is a cheeky aside. 'They stick. Like LA traffic.' is a deadpan comic beat after a tiny pause. 'until the rock snaps' snaps hard on the last word. 'And you can actually see where it snapped.' leans in like a secret, whispered-excited. 'Still won't fix the rent.' is a dry deadpan punchline after a comic pause. The last line 'Don't believe me? Let's bet.' is playful and stays up, unfinished, so it loops straight back into the first line. Pace is quick and bouncy, about 170 words per minute, with short crisp pauses; never slow, flat, calm, sleepy or documentary-serious. Accent: native General American English narrator, neutral American accent from the first word to the last. VOICE IDENTITY: always the same warm baritone host, same person and same energy level from the first line to the last. Read numbers naturally. Pronounce San Andreas as san an-DRAY-us, Carrizo as kuh-REE-zoh, Los Angeles as loss AN-juh-lus.",
+   "speakers": {
+    "Narrator": "Sadaltager",
+    "Chars": "Puck"
+   },
+   "lines": [
+    [
+     "Narrator",
+     "I bet you didn't know Los Angeles is sliding towards San Francisco, right now, as you watch this."
+    ],
+    [
+     "Narrator",
+     "And this November, LA felt it: a magnitude five, just off the coast..."
+    ],
+    [
+     "Narrator",
+     "then more than a hundred aftershocks."
+    ],
+    [
+     "Narrator",
+     "But for Southern California, that's normal. The ground shakes about ten thousand times a year."
+    ],
+    [
+     "Narrator",
+     "Most are too small to feel. So why does California never stop shaking?"
+    ],
+    [
+     "Narrator",
+     "Because it sits where two plates meet. The main crack: the San Andreas Fault, twelve hundred kilometres long."
+    ],
+    [
+     "Narrator",
+     "West of the crack, the Pacific Plate drags LA north-west."
+    ],
+    [
+     "Narrator",
+     "East of it, North America carries San Francisco the other way."
+    ],
+    [
+     "Narrator",
+     "They slide past each other about five centimetres a year... as fast as your fingernails grow."
+    ],
+    [
+     "Narrator",
+     "But they don't glide. They stick. Like LA traffic."
+    ],
+    [
+     "Narrator",
+     "So the strain builds for decades... until the rock snaps."
+    ],
+    [
+     "Narrator",
+     "And you can actually see where it snapped."
+    ],
+    [
+     "Narrator",
+     "In the Carrizo Plain, a creek runs into the fault... and jumps a hundred and thirty metres sideways."
+    ],
+    [
+     "Narrator",
+     "One earthquake in eighteen fifty-seven shoved it about nine metres."
+    ],
+    [
+     "Narrator",
+     "Keep that going for fifteen million years... and LA and San Francisco become neighbours."
+    ],
+    [
+     "Narrator",
+     "Still won't fix the rent."
+    ],
+    [
+     "Narrator",
+     "Don't believe me? Let's bet."
+    ]
+   ]
+  }
+ ]
+}
