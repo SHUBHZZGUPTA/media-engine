@@ -1,0 +1,91 @@
+{
+ "id": "dr-media",
+ "delay": 0.8,
+ "ua": "BHUGOL-media-engine/1.0 (geography video research; contact via github SHUBHZZGUPTA)",
+ "files": [
+  {
+   "name": "adams_bridge_aster.jpg",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Adam%27s%20Bridge%2C%20India-Sri%20Lanka%20%28ASTER%29.jpg?width=1895"
+  },
+  {
+   "name": "shore_temple_zwegers.jpg",
+   "url": "https://www.worldhistory.org/uploads/images/5283.jpg"
+  },
+  {
+   "name": "shore_temple_0.jpg",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Shore%20Temple%200.jpg?width=2400"
+  },
+  {
+   "name": "hydrate_flame_loop.gif",
+   "url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/thumbnails/image/gas_hydrate_flame_loop.gif"
+  },
+  {
+   "name": "tsunami_sumatra_navy.jpg",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/US%20Navy%20050102-N-9593M-040%20A%20village%20near%20the%20coast%20of%20Sumatra%20lays%20in%20ruin%20after%20the%20Tsunami%20that%20struck%20South%20East%20Asia.jpg?width=2400"
+  },
+  {
+   "name": "egm96_15.tif",
+   "url": "https://cdn.proj.org/us_nga_egm96_15.tif"
+  },
+  {
+   "name": "delhi.geojson",
+   "url": "https://nominatim.openstreetmap.org/search?q=National+Capital+Territory+of+Delhi&format=geojson&polygon_geojson=1&polygon_threshold=0.003&limit=1"
+  },
+  {
+   "name": "s2_barren.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless-2020&styles=&srs=EPSG:4326&bbox=93.78,12.2,93.94,12.36&width=1600&height=1600&format=image/jpeg"
+  },
+  {
+   "name": "s2_bangaram.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless-2020&styles=&srs=EPSG:4326&bbox=72.22,10.88,72.36,11.02&width=1600&height=1600&format=image/jpeg"
+  },
+  {
+   "name": "s2_sundarbans.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless-2020&styles=&srs=EPSG:4326&bbox=88.9,21.55,90.0,22.25&width=3200&height=2100&format=image/jpeg"
+  },
+  {
+   "name": "s2_kg.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless-2020&styles=&srs=EPSG:4326&bbox=81.4,15.4,83.2,17.2&width=2400&height=2400&format=image/jpeg"
+  },
+  {
+   "name": "coast_85.geojson",
+   "url": "https://gws.gplates.org/reconstruct/coastlines/?time=85&model=PALEOMAP"
+  },
+  {
+   "name": "coast_80.geojson",
+   "url": "https://gws.gplates.org/reconstruct/coastlines/?time=80&model=PALEOMAP"
+  },
+  {
+   "name": "coast_72.geojson",
+   "url": "https://gws.gplates.org/reconstruct/coastlines/?time=72&model=PALEOMAP"
+  },
+  {
+   "name": "coast_61.geojson",
+   "url": "https://gws.gplates.org/reconstruct/coastlines/?time=61&model=PALEOMAP"
+  },
+  {
+   "name": "coast_50.geojson",
+   "url": "https://gws.gplates.org/reconstruct/coastlines/?time=50&model=PALEOMAP"
+  },
+  {
+   "name": "coast_40.geojson",
+   "url": "https://gws.gplates.org/reconstruct/coastlines/?time=40&model=PALEOMAP"
+  },
+  {
+   "name": "coast_33.geojson",
+   "url": "https://gws.gplates.org/reconstruct/coastlines/?time=33&model=PALEOMAP"
+  },
+  {
+   "name": "coast_30.geojson",
+   "url": "https://gws.gplates.org/reconstruct/coastlines/?time=30&model=PALEOMAP"
+  },
+  {
+   "name": "coast_17.geojson",
+   "url": "https://gws.gplates.org/reconstruct/coastlines/?time=17&model=PALEOMAP"
+  },
+  {
+   "name": "coast_0.geojson",
+   "url": "https://gws.gplates.org/reconstruct/coastlines/?time=0&model=PALEOMAP"
+  }
+ ]
+}
