@@ -1,0 +1,21 @@
+{
+ "job": "drain-en-full",
+ "items": [
+  {
+   "name": "full1",
+   "ok": true,
+   "model": "gemini-3.8-flash-tts",
+   "mime": "audio/wav",
+   "seconds": 562.3,
+   "took": 38.1
+  },
+  {
+   "name": "full2",
+   "ok": true,
+   "model": "gemini-3.8-flash-tts",
+   "mime": "audio/wav",
+   "seconds": 559.83,
+   "took": 38.8
+  }
+ ]
+}
