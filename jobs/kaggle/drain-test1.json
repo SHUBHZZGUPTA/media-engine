@@ -1,7 +1,7 @@
 {
  "id": "drain-test1",
  "script": "gpu/drain_render.py",
- "accelerator": "NvidiaTeslaT4",
+ "accelerator": "NvidiaTeslaP100",
  "internet": true,
  "timeout_minutes": 60,
  "wait_minutes": 90,
