@@ -4,7 +4,7 @@
  "accelerator": "NvidiaTeslaT4",
  "internet": true,
  "timeout_minutes": 60,
- "wait_minutes": 150,
+ "wait_minutes": 180,
  "params": {
   "name": "turkey2c-hi-v1",
   "src_dir": "turkey2c",
@@ -48,5 +48,6 @@
   ],
   "still_every_s": 5,
   "render_timeout_s": 16000
- }
+ },
+ "try": 2
 }
