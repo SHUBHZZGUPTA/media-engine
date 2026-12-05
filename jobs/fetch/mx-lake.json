@@ -1,0 +1,59 @@
+{
+ "id": "mx-lake",
+ "delay": 1.0,
+ "ua": "media-engine/1.0 (BHUGOL map fetch)",
+ "files": [
+  {
+   "name": "ii_maps.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist&iiurlwidth=1280&format=json&titles=File:Basin_of_Mexico_1519_map-en.svg|File:Lake_Texcoco_c_1519.png"
+  },
+  {
+   "name": "ne_lakes_hist.zip",
+   "url": "https://naciscdn.org/naturalearth/10m/physical/ne_10m_lakes_historic.zip"
+  },
+  {
+   "name": "lago1519_c.json",
+   "url": "http://sieg.cdmx.gob.mx/geoserver/ows?request=GetFeature&typeName=geonode:lago1519&outputFormat=application/json&srsName=EPSG:4326&service=WFS&version=1.0.0"
+  },
+  {
+   "name": "lago1519_d.json",
+   "url": "https://sieg.cdmx.gob.mx/geoserver/wfs?request=GetFeature&typeName=geonode:lago1519&outputFormat=application/json&srsName=EPSG:4326&service=WFS&version=1.0.0"
+  },
+  {
+   "name": "dem_229_454.tif",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/229/454.tif"
+  },
+  {
+   "name": "dem_229_455.tif",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/229/455.tif"
+  },
+  {
+   "name": "dem_229_456.tif",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/229/456.tif"
+  },
+  {
+   "name": "dem_230_454.tif",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/230/454.tif"
+  },
+  {
+   "name": "dem_230_455.tif",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/230/455.tif"
+  },
+  {
+   "name": "dem_230_456.tif",
+   "url": "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/10/230/456.tif"
+  },
+  {
+   "name": "sr_tenoch2.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist&iiurlwidth=1280&format=json&gsrsearch=Tenochtitlan%20model"
+  },
+  {
+   "name": "sr_reforma.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist&iiurlwidth=1280&format=json&gsrsearch=Paseo%20de%20la%20Reforma%20skyline"
+  },
+  {
+   "name": "sr_angelbase.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist&iiurlwidth=1280&format=json&gsrsearch=Angel%20Independencia%20base%20escalones"
+  }
+ ]
+}
