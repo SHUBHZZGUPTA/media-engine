@@ -1,0 +1,620 @@
+{
+ "id": "drain-en-full",
+ "models": [
+  "gemini-3.8-flash-tts"
+ ],
+ "try": 2,
+ "key": "longform",
+ "items": [
+  {
+   "speakers": {
+    "Narrator": "Fenrir"
+   },
+   "name": "full1",
+   "direction": "Narrate this as a calm, curious, cinematic geography documentary for YouTube: we slowly drain the sea around India and stop at what each level reveals. The Narrator is a warm, thoughtful storyteller with quiet wonder in his voice, like a great nature-documentary narrator: relaxed, clear, intimate, never rushed, never shouty, never salesy, never flat or sleepy. Gentle intrigue on the open questions ('the strangest thing we find today is not on the sea floor at all', 'what are a hundred metres hiding?', 'So, what's the last thing?'); real, understated awe on the big reveals (the stone lion, ice that burns, fourteen Qutub Minars, twice the height of Everest, the gravity hole). Pace steady and unhurried, about 150 words per minute, with natural breathing pauses between sentences and a slightly longer pause before each new section. Accent: native General American English, neutral American accent from first word to last. VOICE IDENTITY: the same person, same tone and same pace from the first line to the last. Pronounce 'Dhanushkodi' as 'dhuh-noosh-KOH-dee', 'Ram Setu' as 'raam SAY-too', 'Mahabalipuram' as 'muh-haa-buh-lee-POO-rum', 'Poompuhar' as 'poom-POO-har', 'Dwarka' as 'DWAAR-kuh', 'Palk' as 'pawk', 'Kumari Kandam' as 'koo-MAA-ree KUN-dum', 'Kanyakumari' as 'kun-yaa-KOO-mah-ree', 'Lemuria' as 'leh-MYOOR-ee-uh', 'Qutub Minar' as 'KOO-tub mee-NAAR', 'Sundarbans' as 'SOON-der-bunz', 'Ganga' as 'GUNG-gaa', 'Brahmaputra' as 'brah-muh-POO-truh', 'Krishna-Godavari' as 'KRISH-nuh go-DAA-vuh-ree', 'Lakshadweep' as 'luk-SHUD-weep', 'Deccan' as 'DEK-un', 'Himalaya' as 'him-AA-luh-yuh', 'Andaman' as 'AN-duh-mun', 'Bengaluru' as 'BENG-guh-loo-roo', 'Sri Lanka' as 'shree LUNG-kuh'. Read ONLY the text provided, word for word: stop right after the final sentence and never add, invent or continue with any words of your own. The text is given one sentence group per line: read every line in order, do not skip any line.",
+   "lines": [
+    [
+     "Narrator",
+     "Imagine pulling a plug at the bottom of the ocean around India, and watching the water slip away."
+    ],
+    [
+     "Narrator",
+     "Lower it by just three metres, and a thin road of sand surfaces between India and Sri Lanka."
+    ],
+    [
+     "Narrator",
+     "A little more, and an entire bay turns into dry land. Off Mumbai and Gujarat, the beach runs away from the coast by hundreds of kilometres."
+    ],
+    [
+     "Narrator",
+     "In the Bay of Bengal, the empty floor cracks open into a canyon so deep that it is still full of water when everything around it is dry."
+    ],
+    [
+     "Narrator",
+     "We are going all the way down, thousands of metres, to the very bottom, and we will stop at every secret the sea has kept."
+    ],
+    [
+     "Narrator",
+     "But the strangest thing we find today is not on the sea floor at all."
+    ],
+    [
+     "Narrator",
+     "Let's start with that road of sand."
+    ],
+    [
+     "Narrator",
+     "Drive to the tip of Dhanushkodi, and the road simply runs out into the waves."
+    ],
+    [
+     "Narrator",
+     "From space, though, the land keeps going: a dotted chain of sandbanks, stepping across the water to Sri Lanka."
+    ],
+    [
+     "Narrator",
+     "This is Ram Setu, also called Adam's Bridge. Most of it sits less than a metre below the surface."
+    ],
+    [
+     "Narrator",
+     "Drop the sea by about the height of a single storey, and the last gaps close."
+    ],
+    [
+     "Narrator",
+     "You could cross to Sri Lanka on foot, and barely get your shoes wet."
+    ],
+    [
+     "Narrator",
+     "And this isn't just a thought experiment. In the last Ice Age, people really could walk this way. The sea only cut the path in the last seven thousand years or so."
+    ],
+    [
+     "Narrator",
+     "But those are only the first few metres. Now head up the coast, to Mahabalipuram."
+    ],
+    [
+     "Narrator",
+     "Fishermen here have told stories for generations, about temples lying under the waves."
+    ],
+    [
+     "Narrator",
+     "When divers went down to look, they found what appear to be stone walls, just five to eight metres deep."
+    ],
+    [
+     "Narrator",
+     "Then, in two thousand four, the great tsunami pulled the sand off this beach, and exposed a stone lion and other old carvings that no one living had ever seen."
+    ],
+    [
+     "Narrator",
+     "Off Poompuhar, and off Dwarka, divers have found old stone structures too."
+    ],
+    [
+     "Narrator",
+     "So if a few metres of water can hide all that, what are a hundred metres hiding?"
+    ],
+    [
+     "Narrator",
+     "At twenty-five metres, all of Palk Bay drains."
+    ],
+    [
+     "Narrator",
+     "The thin chain of sandbanks becomes a broad land bridge, more than ten times the size of Delhi."
+    ],
+    [
+     "Narrator",
+     "And this has happened again and again. In every Ice Age of the last half a million years, the sea went down, and this bridge came back."
+    ],
+    [
+     "Narrator",
+     "But to see India's real Ice Age coastline, we have to keep going."
+    ],
+    [
+     "Narrator",
+     "About twenty thousand years ago, the sea stood roughly one hundred and twenty metres lower than it does today."
+    ],
+    [
+     "Narrator",
+     "Where did all that water go? It was lifted out of the oceans, fell as snow over North America and Europe, and piled up into ice sheets kilometres thick."
+    ],
+    [
+     "Narrator",
+     "Every drop of that ice had once been seawater."
+    ],
+    [
+     "Narrator",
+     "Off Mumbai, the coast slid out to sea by more than two hundred kilometres. That's further than the drive from Mumbai to Pune."
+    ],
+    [
+     "Narrator",
+     "Down south, Tamil legends speak of Kumari Kandam, a lost land swallowed by the sea below Kanyakumari."
+    ],
+    [
+     "Narrator",
+     "In eighteen sixty-four, a British zoologist went further, and imagined a whole sunken continent out here. He named it Lemuria."
+    ],
+    [
+     "Narrator",
+     "The sea floor tells a different story. South of Kanyakumari, the land grows by less than a hundred kilometres, and then it plunges into deep water."
+    ],
+    [
+     "Narrator",
+     "India's lost land is real. But it's in the west, and between India and Sri Lanka."
+    ],
+    [
+     "Narrator",
+     "And we're still nowhere near that last surprise."
+    ],
+    [
+     "Narrator",
+     "Beyond the old coastline, the continent ends, and the floor drops off a cliff."
+    ],
+    [
+     "Narrator",
+     "In the Bay of Bengal, that drop holds a canyon with a strange name: the Swatch of No Ground."
+    ],
+    [
+     "Narrator",
+     "British sailors called it that because their weighted lines kept sinking, and never seemed to find the bottom."
+    ],
+    [
+     "Narrator",
+     "Its walls fall more than a kilometre. Stack fourteen Qutub Minars on top of each other, and they still wouldn't reach the rim."
+    ],
+    [
+     "Narrator",
+     "It begins just off the Sundarbans, in Bangladesh's waters, and it works like a giant slide."
+    ],
+    [
+     "Narrator",
+     "Mud from the Ganga and the Brahmaputra pours down it, into the deep sea. Keep that mud in mind. It comes back later."
+    ],
+    [
+     "Narrator",
+     "Further south, off the Krishna-Godavari coast, about a kilometre down, the mud is hiding something even stranger: ice that burns."
+    ],
+    [
+     "Narrator",
+     "It looks like ice, but it's gas, trapped inside frozen water by the cold and the crushing weight of the sea above."
+    ],
+    [
+     "Narrator",
+     "Bring a lump of it up, hold a flame to it, and it catches fire."
+    ],
+    [
+     "Narrator",
+     "Drain the sea, and all of it would fizz away into the air. India has already drilled into it, because one day, it could be fuel."
+    ],
+    [
+     "Narrator",
+     "Then there's Barren Island, India's only active volcano. From a boat, it looks small."
+    ],
+    [
+     "Narrator",
+     "But the island is just the tip. Underneath it is a mountain rising more than two kilometres from the sea floor."
+    ],
+    [
+     "Narrator",
+     "We're halfway down now, and the strangest thing is still waiting."
+    ],
+    [
+     "Narrator",
+     "Pull back, and look at the whole ocean floor at once."
+    ],
+    [
+     "Narrator",
+     "Two long, ruler-straight lines of underwater mountains point right at India."
+    ],
+    [
+     "Narrator",
+     "Why so straight? Because India moved."
+    ],
+    [
+     "Narrator",
+     "For tens of millions of years, India sailed north across this ocean, passing over hot spots, places where molten rock rises from deep inside the Earth."
+    ],
+    [
+     "Narrator",
+     "The hot spots stayed put. India slid across the top, and each one left a line of volcanoes behind it."
+    ],
+    [
+     "Narrator",
+     "The western line carries Lakshadweep: rings of coral that grew on top of old volcanoes, as they slowly sank."
+    ],
+    [
+     "Narrator",
+     "That same hot spot once flooded India with lava. The giant steps of the Western Ghats are stacked layers of it: the Deccan Traps."
+    ],
+    [
+     "Narrator",
+     "The eastern line is the Ninety East Ridge, about five thousand kilometres long. That's longer than the whole of India, from Kashmir to Kanyakumari."
+    ],
+    [
+     "Narrator",
+     "India's journey north is written right here, on the sea floor."
+    ],
+    [
+     "Narrator",
+     "And when India finally crashed into Asia, it pushed up the Himalaya."
+    ],
+    [
+     "Narrator",
+     "Now the Himalaya is coming back down. Remember that mud? The Ganga and the Brahmaputra wash it off the mountains, and send it down that canyon."
+    ],
+    [
+     "Narrator",
+     "Near Bangladesh, the mud piled up under the sea floor is up to sixteen and a half kilometres thick. That's nearly twice the height of Everest."
+    ],
+    [
+     "Narrator",
+     "River by river, the Himalaya is being carried three thousand kilometres out to sea."
+    ],
+    [
+     "Narrator",
+     "Some of that mud has spilled into the trench along the Andaman Islands, where the ocean floor dives down into the Earth."
+    ],
+    [
+     "Narrator",
+     "This is where, in two thousand four, the sea floor ruptured from Sumatra all the way up to the Andamans, and sent out one of the deadliest tsunamis in history."
+    ],
+    [
+     "Narrator",
+     "And now, the sea is completely gone. Every last metre of it."
+    ],
+    [
+     "Narrator",
+     "So, what's the last thing?"
+    ],
+    [
+     "Narrator",
+     "This whole time, we've measured every depth from sea level. But out here, sea level isn't level."
+    ],
+    [
+     "Narrator",
+     "Satellites that map the height of the ocean have found that its surface is lumpy, with hills and hollows where gravity pulls a little harder, or a little softer."
+    ],
+    [
+     "Narrator",
+     "And the deepest hollow on the entire planet is right here, south of Sri Lanka."
+    ],
+    [
+     "Narrator",
+     "The ocean surface sits about one hundred and six metres lower than it should. Some people call it a gravity hole."
+    ],
+    [
+     "Narrator",
+     "But it's spread over three million square kilometres, so gently that a ship could sail right across it, and never feel a thing."
+    ],
+    [
+     "Narrator",
+     "So why is it here? Something deep under this ocean is lighter than it should be, so the Earth pulls on the water a little less."
+    ],
+    [
+     "Narrator",
+     "In twenty twenty-three, scientists at the Indian Institute of Science in Bengaluru modelled the Earth's interior, and traced it back to India's journey."
+    ],
+    [
+     "Narrator",
+     "As India raced north, the floor of the ancient ocean in front of it sank deep into the Earth."
+    ],
+    [
+     "Narrator",
+     "That stirred up hot, light rock far below, and some of it rose up beneath this very sea."
+    ],
+    [
+     "Narrator",
+     "We drained the sea to see what it was hiding. What we found was the trail of India's journey."
+    ],
+    [
+     "Narrator",
+     "And the last piece of that trail isn't in the rock at all. It's in the shape of the water itself."
+    ],
+    [
+     "Narrator",
+     "Which sea should we drain next? Tell us in the comments, and subscribe, so you don't miss it."
+    ]
+   ]
+  },
+  {
+   "speakers": {
+    "Narrator": "Fenrir"
+   },
+   "name": "full2",
+   "direction": "Narrate this as a calm, curious, cinematic geography documentary for YouTube: we slowly drain the sea around India and stop at what each level reveals. The Narrator is a warm, thoughtful storyteller with quiet wonder in his voice, like a great nature-documentary narrator: relaxed, clear, intimate, never rushed, never shouty, never salesy, never flat or sleepy. Gentle intrigue on the open questions ('the strangest thing we find today is not on the sea floor at all', 'what are a hundred metres hiding?', 'So, what's the last thing?'); real, understated awe on the big reveals (the stone lion, ice that burns, fourteen Qutub Minars, twice the height of Everest, the gravity hole). Pace steady and unhurried, about 150 words per minute, with natural breathing pauses between sentences and a slightly longer pause before each new section. Accent: native General American English, neutral American accent from first word to last. VOICE IDENTITY: the same person, same tone and same pace from the first line to the last. Pronounce 'Dhanushkodi' as 'dhuh-noosh-KOH-dee', 'Ram Setu' as 'raam SAY-too', 'Mahabalipuram' as 'muh-haa-buh-lee-POO-rum', 'Poompuhar' as 'poom-POO-har', 'Dwarka' as 'DWAAR-kuh', 'Palk' as 'pawk', 'Kumari Kandam' as 'koo-MAA-ree KUN-dum', 'Kanyakumari' as 'kun-yaa-KOO-mah-ree', 'Lemuria' as 'leh-MYOOR-ee-uh', 'Qutub Minar' as 'KOO-tub mee-NAAR', 'Sundarbans' as 'SOON-der-bunz', 'Ganga' as 'GUNG-gaa', 'Brahmaputra' as 'brah-muh-POO-truh', 'Krishna-Godavari' as 'KRISH-nuh go-DAA-vuh-ree', 'Lakshadweep' as 'luk-SHUD-weep', 'Deccan' as 'DEK-un', 'Himalaya' as 'him-AA-luh-yuh', 'Andaman' as 'AN-duh-mun', 'Bengaluru' as 'BENG-guh-loo-roo', 'Sri Lanka' as 'shree LUNG-kuh'. Read ONLY the text provided, word for word: stop right after the final sentence and never add, invent or continue with any words of your own. The text is given one sentence group per line: read every line in order, do not skip any line.",
+   "lines": [
+    [
+     "Narrator",
+     "Imagine pulling a plug at the bottom of the ocean around India, and watching the water slip away."
+    ],
+    [
+     "Narrator",
+     "Lower it by just three metres, and a thin road of sand surfaces between India and Sri Lanka."
+    ],
+    [
+     "Narrator",
+     "A little more, and an entire bay turns into dry land. Off Mumbai and Gujarat, the beach runs away from the coast by hundreds of kilometres."
+    ],
+    [
+     "Narrator",
+     "In the Bay of Bengal, the empty floor cracks open into a canyon so deep that it is still full of water when everything around it is dry."
+    ],
+    [
+     "Narrator",
+     "We are going all the way down, thousands of metres, to the very bottom, and we will stop at every secret the sea has kept."
+    ],
+    [
+     "Narrator",
+     "But the strangest thing we find today is not on the sea floor at all."
+    ],
+    [
+     "Narrator",
+     "Let's start with that road of sand."
+    ],
+    [
+     "Narrator",
+     "Drive to the tip of Dhanushkodi, and the road simply runs out into the waves."
+    ],
+    [
+     "Narrator",
+     "From space, though, the land keeps going: a dotted chain of sandbanks, stepping across the water to Sri Lanka."
+    ],
+    [
+     "Narrator",
+     "This is Ram Setu, also called Adam's Bridge. Most of it sits less than a metre below the surface."
+    ],
+    [
+     "Narrator",
+     "Drop the sea by about the height of a single storey, and the last gaps close."
+    ],
+    [
+     "Narrator",
+     "You could cross to Sri Lanka on foot, and barely get your shoes wet."
+    ],
+    [
+     "Narrator",
+     "And this isn't just a thought experiment. In the last Ice Age, people really could walk this way. The sea only cut the path in the last seven thousand years or so."
+    ],
+    [
+     "Narrator",
+     "But those are only the first few metres. Now head up the coast, to Mahabalipuram."
+    ],
+    [
+     "Narrator",
+     "Fishermen here have told stories for generations, about temples lying under the waves."
+    ],
+    [
+     "Narrator",
+     "When divers went down to look, they found what appear to be stone walls, just five to eight metres deep."
+    ],
+    [
+     "Narrator",
+     "Then, in two thousand four, the great tsunami pulled the sand off this beach, and exposed a stone lion and other old carvings that no one living had ever seen."
+    ],
+    [
+     "Narrator",
+     "Off Poompuhar, and off Dwarka, divers have found old stone structures too."
+    ],
+    [
+     "Narrator",
+     "So if a few metres of water can hide all that, what are a hundred metres hiding?"
+    ],
+    [
+     "Narrator",
+     "At twenty-five metres, all of Palk Bay drains."
+    ],
+    [
+     "Narrator",
+     "The thin chain of sandbanks becomes a broad land bridge, more than ten times the size of Delhi."
+    ],
+    [
+     "Narrator",
+     "And this has happened again and again. In every Ice Age of the last half a million years, the sea went down, and this bridge came back."
+    ],
+    [
+     "Narrator",
+     "But to see India's real Ice Age coastline, we have to keep going."
+    ],
+    [
+     "Narrator",
+     "About twenty thousand years ago, the sea stood roughly one hundred and twenty metres lower than it does today."
+    ],
+    [
+     "Narrator",
+     "Where did all that water go? It was lifted out of the oceans, fell as snow over North America and Europe, and piled up into ice sheets kilometres thick."
+    ],
+    [
+     "Narrator",
+     "Every drop of that ice had once been seawater."
+    ],
+    [
+     "Narrator",
+     "Off Mumbai, the coast slid out to sea by more than two hundred kilometres. That's further than the drive from Mumbai to Pune."
+    ],
+    [
+     "Narrator",
+     "Down south, Tamil legends speak of Kumari Kandam, a lost land swallowed by the sea below Kanyakumari."
+    ],
+    [
+     "Narrator",
+     "In eighteen sixty-four, a British zoologist went further, and imagined a whole sunken continent out here. He named it Lemuria."
+    ],
+    [
+     "Narrator",
+     "The sea floor tells a different story. South of Kanyakumari, the land grows by less than a hundred kilometres, and then it plunges into deep water."
+    ],
+    [
+     "Narrator",
+     "India's lost land is real. But it's in the west, and between India and Sri Lanka."
+    ],
+    [
+     "Narrator",
+     "And we're still nowhere near that last surprise."
+    ],
+    [
+     "Narrator",
+     "Beyond the old coastline, the continent ends, and the floor drops off a cliff."
+    ],
+    [
+     "Narrator",
+     "In the Bay of Bengal, that drop holds a canyon with a strange name: the Swatch of No Ground."
+    ],
+    [
+     "Narrator",
+     "British sailors called it that because their weighted lines kept sinking, and never seemed to find the bottom."
+    ],
+    [
+     "Narrator",
+     "Its walls fall more than a kilometre. Stack fourteen Qutub Minars on top of each other, and they still wouldn't reach the rim."
+    ],
+    [
+     "Narrator",
+     "It begins just off the Sundarbans, in Bangladesh's waters, and it works like a giant slide."
+    ],
+    [
+     "Narrator",
+     "Mud from the Ganga and the Brahmaputra pours down it, into the deep sea. Keep that mud in mind. It comes back later."
+    ],
+    [
+     "Narrator",
+     "Further south, off the Krishna-Godavari coast, about a kilometre down, the mud is hiding something even stranger: ice that burns."
+    ],
+    [
+     "Narrator",
+     "It looks like ice, but it's gas, trapped inside frozen water by the cold and the crushing weight of the sea above."
+    ],
+    [
+     "Narrator",
+     "Bring a lump of it up, hold a flame to it, and it catches fire."
+    ],
+    [
+     "Narrator",
+     "Drain the sea, and all of it would fizz away into the air. India has already drilled into it, because one day, it could be fuel."
+    ],
+    [
+     "Narrator",
+     "Then there's Barren Island, India's only active volcano. From a boat, it looks small."
+    ],
+    [
+     "Narrator",
+     "But the island is just the tip. Underneath it is a mountain rising more than two kilometres from the sea floor."
+    ],
+    [
+     "Narrator",
+     "We're halfway down now, and the strangest thing is still waiting."
+    ],
+    [
+     "Narrator",
+     "Pull back, and look at the whole ocean floor at once."
+    ],
+    [
+     "Narrator",
+     "Two long, ruler-straight lines of underwater mountains point right at India."
+    ],
+    [
+     "Narrator",
+     "Why so straight? Because India moved."
+    ],
+    [
+     "Narrator",
+     "For tens of millions of years, India sailed north across this ocean, passing over hot spots, places where molten rock rises from deep inside the Earth."
+    ],
+    [
+     "Narrator",
+     "The hot spots stayed put. India slid across the top, and each one left a line of volcanoes behind it."
+    ],
+    [
+     "Narrator",
+     "The western line carries Lakshadweep: rings of coral that grew on top of old volcanoes, as they slowly sank."
+    ],
+    [
+     "Narrator",
+     "That same hot spot once flooded India with lava. The giant steps of the Western Ghats are stacked layers of it: the Deccan Traps."
+    ],
+    [
+     "Narrator",
+     "The eastern line is the Ninety East Ridge, about five thousand kilometres long. That's longer than the whole of India, from Kashmir to Kanyakumari."
+    ],
+    [
+     "Narrator",
+     "India's journey north is written right here, on the sea floor."
+    ],
+    [
+     "Narrator",
+     "And when India finally crashed into Asia, it pushed up the Himalaya."
+    ],
+    [
+     "Narrator",
+     "Now the Himalaya is coming back down. Remember that mud? The Ganga and the Brahmaputra wash it off the mountains, and send it down that canyon."
+    ],
+    [
+     "Narrator",
+     "Near Bangladesh, the mud piled up under the sea floor is up to sixteen and a half kilometres thick. That's nearly twice the height of Everest."
+    ],
+    [
+     "Narrator",
+     "River by river, the Himalaya is being carried three thousand kilometres out to sea."
+    ],
+    [
+     "Narrator",
+     "Some of that mud has spilled into the trench along the Andaman Islands, where the ocean floor dives down into the Earth."
+    ],
+    [
+     "Narrator",
+     "This is where, in two thousand four, the sea floor ruptured from Sumatra all the way up to the Andamans, and sent out one of the deadliest tsunamis in history."
+    ],
+    [
+     "Narrator",
+     "And now, the sea is completely gone. Every last metre of it."
+    ],
+    [
+     "Narrator",
+     "So, what's the last thing?"
+    ],
+    [
+     "Narrator",
+     "This whole time, we've measured every depth from sea level. But out here, sea level isn't level."
+    ],
+    [
+     "Narrator",
+     "Satellites that map the height of the ocean have found that its surface is lumpy, with hills and hollows where gravity pulls a little harder, or a little softer."
+    ],
+    [
+     "Narrator",
+     "And the deepest hollow on the entire planet is right here, south of Sri Lanka."
+    ],
+    [
+     "Narrator",
+     "The ocean surface sits about one hundred and six metres lower than it should. Some people call it a gravity hole."
+    ],
+    [
+     "Narrator",
+     "But it's spread over three million square kilometres, so gently that a ship could sail right across it, and never feel a thing."
+    ],
+    [
+     "Narrator",
+     "So why is it here? Something deep under this ocean is lighter than it should be, so the Earth pulls on the water a little less."
+    ],
+    [
+     "Narrator",
+     "In twenty twenty-three, scientists at the Indian Institute of Science in Bengaluru modelled the Earth's interior, and traced it back to India's journey."
+    ],
+    [
+     "Narrator",
+     "As India raced north, the floor of the ancient ocean in front of it sank deep into the Earth."
+    ],
+    [
+     "Narrator",
+     "That stirred up hot, light rock far below, and some of it rose up beneath this very sea."
+    ],
+    [
+     "Narrator",
+     "We drained the sea to see what it was hiding. What we found was the trail of India's journey."
+    ],
+    [
+     "Narrator",
+     "And the last piece of that trail isn't in the rock at all. It's in the shape of the water itself."
+    ],
+    [
+     "Narrator",
+     "Which sea should we drain next? Tell us in the comments, and subscribe, so you don't miss it."
+    ]
+   ]
+  }
+ ]
+}
