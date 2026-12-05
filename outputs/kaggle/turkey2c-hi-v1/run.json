@@ -11,5 +11,10 @@
  "accelerator": "NvidiaTeslaT4",
  "version": 1,
  "status": "QUEUED",
- "checked_at": "2026-12-04T22:24:49+00:00"
+ "checked_at": "2026-12-05T01:07:27+00:00",
+ "gpu_quota_now": {
+  "used_h": 0.28,
+  "remaining_h": 29.72,
+  "total_h": 30.0
+ }
 }
