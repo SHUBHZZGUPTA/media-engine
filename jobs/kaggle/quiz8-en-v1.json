@@ -1,0 +1,45 @@
+{
+ "id": "quiz8-en-v1",
+ "script": "gpu/hf3d_render.py",
+ "accelerator": "NvidiaTeslaT4",
+ "internet": true,
+ "timeout_minutes": 60,
+ "wait_minutes": 150,
+ "params": {
+  "name": "quiz8-en-v1",
+  "src_dir": "quiz8",
+  "page_dir": "hf_en",
+  "src_parts": [
+   "quiz8.tgz.part00",
+   "quiz8.tgz.part01"
+  ],
+  "src_sha256": "df557cb050cc09bc768d055f556d0d8f33856996db5c4c7857e76056ed19ec20",
+  "dur": 74.833,
+  "fps": 30,
+  "workers": 3,
+  "jpeg_q": 95,
+  "stills": [
+   0,
+   1,
+   117,
+   203,
+   300,
+   383,
+   516,
+   599,
+   796,
+   879,
+   1024,
+   1141,
+   1309,
+   1415,
+   1593,
+   1677,
+   1822,
+   1937,
+   2243
+  ],
+  "still_every_s": 5,
+  "render_timeout_s": 16000
+ }
+}
