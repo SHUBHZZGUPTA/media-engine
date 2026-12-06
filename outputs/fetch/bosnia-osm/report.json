@@ -1,0 +1,17 @@
+[
+ {
+  "name": "osm.json",
+  "ok": false,
+  "error": "<HTTPError 504: 'Gateway Timeout'>"
+ },
+ {
+  "name": "osm_kumi.json",
+  "ok": true,
+  "bytes": 6516766
+ },
+ {
+  "name": "osm_pc.json",
+  "ok": true,
+  "bytes": 634
+ }
+]
