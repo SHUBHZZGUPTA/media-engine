@@ -1,0 +1,59 @@
+{
+ "id": "tdc-map",
+ "delay": 1.0,
+ "ua": "media-engine/1.0 (BHUGOL map fetch)",
+ "files": [
+  {
+   "name": "bm_atl.jpg",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=BlueMarble_ShadedRelief_Bathymetry&STYLES=&SRS=EPSG:4326&FORMAT=image/jpeg&BBOX=-50,-70,55,10&WIDTH=4200&HEIGHT=3200"
+  },
+  {
+   "name": "bm_tdc.jpg",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=BlueMarble_ShadedRelief_Bathymetry&STYLES=&SRS=EPSG:4326&FORMAT=image/jpeg&BBOX=-17,-41,-7.6,-33.2&WIDTH=2048&HEIGHT=1700"
+  },
+  {
+   "name": "bm_sh.jpg",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=BlueMarble_ShadedRelief_Bathymetry&STYLES=&SRS=EPSG:4326&FORMAT=image/jpeg&BBOX=-9.5,-19.5,-2,-12.3&WIDTH=1700&HEIGHT=1640"
+  },
+  {
+   "name": "s2t_00.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-12.540,-37.310,-12.290,-37.110&width=2200&height=2220"
+  },
+  {
+   "name": "s2t_01.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-12.540,-37.110,-12.290,-36.910&width=2200&height=2220"
+  },
+  {
+   "name": "s2t_10.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-12.290,-37.310,-12.040,-37.110&width=2200&height=2220"
+  },
+  {
+   "name": "s2t_11.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-12.290,-37.110,-12.040,-36.910&width=2200&height=2220"
+  },
+  {
+   "name": "s2h_0.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-5.850,-16.100,-5.570,-15.965&width=3000&height=1500"
+  },
+  {
+   "name": "s2h_1.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-5.850,-15.965,-5.570,-15.830&width=3000&height=1500"
+  },
+  {
+   "name": "ph_town1.jpg",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Edinburgh_of_the_Seven_Seas_01.jpg?width=1400"
+  },
+  {
+   "name": "ph_town2.jpg",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Edinburgh-Tristan.jpg?width=1400"
+  },
+  {
+   "name": "ph_napoleon.jpg",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg?width=1400"
+  },
+  {
+   "name": "lic.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=extmetadata|url&titles=File:Edinburgh_of_the_Seven_Seas_01.jpg|File:Edinburgh-Tristan.jpg|File:Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg"
+  }
+ ]
+}
