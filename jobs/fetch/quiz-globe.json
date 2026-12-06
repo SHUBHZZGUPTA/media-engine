@@ -1,0 +1,78 @@
+{
+ "id": "quiz-globe",
+ "delay": 0.5,
+ "files": [
+  {
+   "name": "g_w.jpg",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:4326&FORMAT=image/jpeg&STYLES=&LAYERS=BlueMarble_ShadedRelief_Bathymetry&BBOX=-90,-180,90,0&WIDTH=4096&HEIGHT=4096"
+  },
+  {
+   "name": "g_e.jpg",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:4326&FORMAT=image/jpeg&STYLES=&LAYERS=BlueMarble_ShadedRelief_Bathymetry&BBOX=-90,0,90,180&WIDTH=4096&HEIGHT=4096"
+  },
+  {
+   "name": "p_BRA.jpg",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:4326&FORMAT=image/jpeg&STYLES=&LAYERS=BlueMarble_ShadedRelief_Bathymetry&BBOX=-35,-75,6,-33&WIDTH=4096&HEIGHT=4000"
+  },
+  {
+   "name": "p_FRA.jpg",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:4326&FORMAT=image/jpeg&STYLES=&LAYERS=BlueMarble_ShadedRelief_Bathymetry&BBOX=41,-6,52,10&WIDTH=4096&HEIGHT=2816"
+  },
+  {
+   "name": "p_NOR.jpg",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:4326&FORMAT=image/jpeg&STYLES=&LAYERS=BlueMarble_ShadedRelief_Bathymetry&BBOX=57,3,81.5,34&WIDTH=4096&HEIGHT=3237"
+  },
+  {
+   "name": "p_ZAF.jpg",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:4326&FORMAT=image/jpeg&STYLES=&LAYERS=BlueMarble_ShadedRelief_Bathymetry&BBOX=-36,15,-21,34&WIDTH=4096&HEIGHT=3234"
+  },
+  {
+   "name": "p_PRT.jpg",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:4326&FORMAT=image/jpeg&STYLES=&LAYERS=BlueMarble_ShadedRelief_Bathymetry&BBOX=36,-10.5,43,-5.5&WIDTH=2048&HEIGHT=2867"
+  },
+  {
+   "name": "p_JPN.jpg",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:4326&FORMAT=image/jpeg&STYLES=&LAYERS=BlueMarble_ShadedRelief_Bathymetry&BBOX=23,122,46.5,148&WIDTH=4096&HEIGHT=3702"
+  },
+  {
+   "name": "p_ARG.jpg",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:4326&FORMAT=image/jpeg&STYLES=&LAYERS=BlueMarble_ShadedRelief_Bathymetry&BBOX=-56,-74.5,-21,-52.5&WIDTH=2575&HEIGHT=4096"
+  },
+  {
+   "name": "p_CHL.jpg",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&CRS=EPSG:4326&FORMAT=image/jpeg&STYLES=&LAYERS=BlueMarble_ShadedRelief_Bathymetry&BBOX=-56.5,-76.5,-17,-66&WIDTH=1089&HEIGHT=4096"
+  },
+  {
+   "name": "gb_BRA.geojson",
+   "url": "https://github.com/wmgeolab/geoBoundaries/raw/main/releaseData/gbOpen/BRA/ADM0/geoBoundaries-BRA-ADM0.geojson"
+  },
+  {
+   "name": "gb_FRA.geojson",
+   "url": "https://github.com/wmgeolab/geoBoundaries/raw/main/releaseData/gbOpen/FRA/ADM0/geoBoundaries-FRA-ADM0.geojson"
+  },
+  {
+   "name": "gb_NOR.geojson",
+   "url": "https://github.com/wmgeolab/geoBoundaries/raw/main/releaseData/gbOpen/NOR/ADM0/geoBoundaries-NOR-ADM0.geojson"
+  },
+  {
+   "name": "gb_ZAF.geojson",
+   "url": "https://github.com/wmgeolab/geoBoundaries/raw/main/releaseData/gbOpen/ZAF/ADM0/geoBoundaries-ZAF-ADM0.geojson"
+  },
+  {
+   "name": "gb_PRT.geojson",
+   "url": "https://github.com/wmgeolab/geoBoundaries/raw/main/releaseData/gbOpen/PRT/ADM0/geoBoundaries-PRT-ADM0.geojson"
+  },
+  {
+   "name": "gb_JPN.geojson",
+   "url": "https://github.com/wmgeolab/geoBoundaries/raw/main/releaseData/gbOpen/JPN/ADM0/geoBoundaries-JPN-ADM0.geojson"
+  },
+  {
+   "name": "gb_ARG.geojson",
+   "url": "https://github.com/wmgeolab/geoBoundaries/raw/main/releaseData/gbOpen/ARG/ADM0/geoBoundaries-ARG-ADM0.geojson"
+  },
+  {
+   "name": "gb_CHL.geojson",
+   "url": "https://github.com/wmgeolab/geoBoundaries/raw/main/releaseData/gbOpen/CHL/ADM0/geoBoundaries-CHL-ADM0.geojson"
+  }
+ ]
+}
