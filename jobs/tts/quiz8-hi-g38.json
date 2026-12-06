@@ -1,0 +1,90 @@
+{
+ "id": "quiz8-hi-g38",
+ "models": [
+  "gemini-3.8-flash-tts"
+ ],
+ "items": [
+  {
+   "name": "narration_hi",
+   "direction": "Narrate this as a high-energy, feel-good geography quiz for BHUGOL, a popular geography fun-facts YouTube channel, in natural spoken Hindi like a top Indian geography explainer channel: the viewer sees a country's shape and has three seconds to guess it. The Narrator is thrilled to be playing along: enthusiastic, upbeat, bright and very expressive, like an excited game-show host who can't wait to reveal the answer. Big smile in the voice the whole way. Announce each 'नंबर वन।', 'नंबर टू।' and so on as a bright, punchy game-show call, then stop. Shout every country name ('Brazil!', 'France!' ...) as a joyful reveal, then give its fact with genuine amazement. Numbers and English words (country names, islands, time zones, world record, fjord, coast, border, geography pro, miss) are spoken in English, naturally, the way Indian creators mix them. The last line trails off unfinished on 'फिर से देखो, क्योंकि...', voice staying up, so it loops straight back into the first line. Pace is quick and bouncy with short crisp pauses; never slow, flat, calm, sleepy or documentary-serious. VOICE IDENTITY: always the same warm baritone host, same person and same energy level throughout. Pronounce 'Lesotho' as 'leh-SOO-too', 'Aconcagua' as 'ah-kon-KAH-gwah', 'Chile' as 'चिली'.",
+   "speakers": {
+    "Narrator": "Sadaltager",
+    "Chars": "Puck"
+   },
+   "lines": [
+    [
+     "Narrator",
+     "बस shape दिखेगी। हर एक के तीन seconds। कितने पहचानोगे?"
+    ],
+    [
+     "Narrator",
+     "नंबर वन।"
+    ],
+    [
+     "Narrator",
+     "Brazil! पूरे South America का करीब आधा हिस्सा।"
+    ],
+    [
+     "Narrator",
+     "नंबर टू।"
+    ],
+    [
+     "Narrator",
+     "France! अपने islands की वजह से twelve time zones। World record!"
+    ],
+    [
+     "Narrator",
+     "नंबर थ्री।"
+    ],
+    [
+     "Narrator",
+     "Norway! हर fjord और island मिलाकर, इसका coast one hundred thousand kilometre से ज़्यादा है।"
+    ],
+    [
+     "Narrator",
+     "नंबर फ़ोर।"
+    ],
+    [
+     "Narrator",
+     "South Africa! ये छेद देखा? ये पूरा एक अलग देश है: Lesotho।"
+    ],
+    [
+     "Narrator",
+     "आधे हो गए। नंबर फ़ाइव।"
+    ],
+    [
+     "Narrator",
+     "Portugal! Spain के साथ इसका border twelve ninety-seven से लगभग बदला ही नहीं।"
+    ],
+    [
+     "Narrator",
+     "नंबर सिक्स।"
+    ],
+    [
+     "Narrator",
+     "Japan! चार islands नहीं... fourteen thousand से ज़्यादा!"
+    ],
+    [
+     "Narrator",
+     "नंबर सेवन।"
+    ],
+    [
+     "Narrator",
+     "Argentina! यहाँ है Aconcagua, Asia के बाहर सबसे ऊँची चोटी।"
+    ],
+    [
+     "Narrator",
+     "आख़िरी! नंबर एट।"
+    ],
+    [
+     "Narrator",
+     "Chile! four thousand kilometre से ज़्यादा लंबा... पर औसतन सिर्फ़ one seventy-seven चौड़ा।"
+    ],
+    [
+     "Narrator",
+     "आठों सही? आप geography pro हो। एक भी miss हुआ? फिर से देखो, क्योंकि..."
+    ]
+   ]
+  }
+ ]
+}
