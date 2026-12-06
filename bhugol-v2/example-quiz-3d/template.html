@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="__LANG__">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>BHUGOL What Country Is This (3D globe quiz)</title>
+<script src="./gsap.min.js"></script>
+<script src="./three.min.js"></script>
+<script src="./motion.js"></script>
+<style>
+@font-face { font-family: 'BSD'; font-weight: 900; src: url(assets/bsd900.woff2) format('woff2'); }
+@font-face { font-family: 'Arch'; font-weight: 800; src: url(assets/arch800.woff2) format('woff2'); }
+@font-face { font-family: 'Muk'; font-weight: 800; src: url(assets/muk800.woff2) format('woff2'); }
+@font-face { font-family: 'Fr'; font-weight: 700; src: url(assets/fr700.woff2) format('woff2'); }
+@font-face { font-family: 'In'; font-weight: 800; src: url(assets/in800.woff2) format('woff2'); }
+@font-face { font-family: 'Emo'; src: url(assets/emoji.ttf); }
+:root { --y: #FFD21A; --gold: #FFC23A; --w: #F6F9FC; --ink: #07121D; --red: #FF3B30;
+  --disp: 'BSD', 'Muk', 'Emo', sans-serif; --ui: 'Arch', 'Muk', 'Emo', sans-serif; }
+html[lang="hi"] .cl { font-family: 'Muk', 'BSD', 'Emo', sans-serif; font-weight: 800; }
+body { margin: 0; background: #02070D; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #02070D; }
+.L { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
+#gl { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+/* Thar typography: kicker rule + letter-spaced Inter + Fraunces headline */
+#ttl { position: absolute; left: 0; top: 0; width: 1080px; text-align: center; }
+#ttl .r1 { position: absolute; left: 480px; top: 112px; width: 120px; height: 4px; border-radius: 2px; background: var(--gold); box-shadow: 0 1px 8px rgba(0,0,0,.6); }
+#ttl .k1 { position: absolute; left: 0; width: 1080px; top: 134px; font: 800 26px 'In', sans-serif; letter-spacing: .3em; margin-left: .15em; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.85), 0 1px 12px rgba(0,0,0,.9); }
+#ttl .k1 b { color: var(--gold); font-weight: 800; }
+#ttl .k2 { position: absolute; left: 0; width: 1080px; top: 176px; font: 700 92px 'Fr', Georgia, serif; line-height: 1; color: #fff; white-space: nowrap;
+  text-shadow: 0 2px 3px rgba(0,0,0,.55), 0 4px 10px rgba(0,0,0,.55), 0 8px 40px rgba(0,0,0,.55); }
+#dots { position: absolute; left: 0; top: 300px; width: 1080px; height: 30px; }
+.dot { position: absolute; top: 0; width: 26px; height: 26px; margin-left: -13px; border-radius: 50%; box-sizing: border-box; border: 4px solid rgba(255,255,255,.85); background: rgba(7,18,29,.35); box-shadow: 0 2px 8px rgba(0,0,0,.5); }
+.dot i { position: absolute; inset: -4px; border-radius: 50%; background: var(--gold); transform: scale(0); }
+.dot u { position: absolute; inset: -13px; border-radius: 50%; border: 4px solid var(--gold); opacity: 0; }
+.lbl { position: absolute; left: 0; top: 0; font-family: var(--disp); font-weight: 900; color: var(--w); -webkit-text-stroke: 14px var(--ink); paint-order: stroke fill; letter-spacing: .04em; white-space: nowrap; opacity: 0; line-height: 1; }
+.lbl.sm { -webkit-text-stroke-width: 9px; }
+.lbl .em { -webkit-text-stroke: 0; font-family: 'Emo'; font-size: .82em; margin-right: .18em; vertical-align: .04em; filter: drop-shadow(0 4px 5px rgba(0,0,0,.55)); }
+.pin { position: absolute; left: 0; top: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: #FF4FA3; border: 6px solid #fff; box-sizing: border-box; box-shadow: 0 0 0 4px rgba(7,18,29,.6), 0 0 28px rgba(255,79,163,.9); opacity: 0; }
+.card { position: absolute; left: 0; top: 0; font-family: var(--ui); font-weight: 800; font-size: 50px; color: var(--ink); background: var(--y); padding: 14px 32px 12px; border-radius: 14px; box-shadow: 0 10px 0 rgba(7,18,29,.6), 0 18px 40px rgba(0,0,0,.45); white-space: nowrap; opacity: 0; letter-spacing: .03em; }
+.card .n { font-family: 'BSD', sans-serif; font-weight: 900; font-size: 74px; line-height: .9; vertical-align: -4px; margin-right: 10px; font-variant-numeric: tabular-nums; }
+#ring { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; }
+#rnum { position: absolute; left: 440px; top: 1320px; width: 200px; text-align: center; font: 900 150px 'BSD', sans-serif; line-height: 150px; color: #fff; -webkit-text-stroke: 20px var(--ink); paint-order: stroke fill; opacity: 0; }
+.cap { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; }
+.cl { position: absolute; left: 100px; width: 880px; text-align: center; white-space: nowrap; font-family: var(--disp); font-weight: 900; color: var(--w); -webkit-text-stroke-color: var(--ink); paint-order: stroke fill; line-height: 1; }
+.cl span { opacity: 0; display: inline-block; white-space: pre; }
+.cl span.k { color: var(--y); }
+#badge { position: absolute; left: 34px; top: 1712px; width: 150px; height: 150px; filter: drop-shadow(0 6px 10px rgba(0,0,0,.5)); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="__DUR__">
+  <div id="stage" class="L clip" data-start="0" data-duration="__DUR__">
+    <div id="shake" class="L"><div id="cshake" class="L"><div id="world" class="L"><canvas id="gl" width="1080" height="1920"></canvas><div id="ov" class="L"></div></div></div></div>
+    <div id="hud" class="L">
+      <div id="ttl"><div class="r1"></div><div class="k1">__KICK__</div><div class="k2">__TITLE__</div></div>
+      <div id="dots"></div>
+    </div>
+    <div id="fx" class="L"></div>
+    <svg id="ring" width="1080" height="1920"><circle id="rbg" cx="540" cy="1395" r="96" fill="rgba(7,18,29,.45)" stroke="rgba(255,255,255,.28)" stroke-width="16"/><circle id="rfg" cx="540" cy="1395" r="96" fill="none" stroke="#FFC23A" stroke-width="16" stroke-linecap="round" transform="rotate(-90 540 1395)"/></svg>
+    <div id="rnum"></div>
+    <div id="caps" class="L"></div>
+    <img id="badge" src="assets/bhugol_badge.png" alt="" />
+  </div>
+</div>
+<script>
+const D = __DATA__;
+const T3 = THREE, $ = id => document.getElementById(id);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const mk = (tag, attrs, parent) => { const e = document.createElement(tag); for (const k in attrs || {}) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const markup = (txt, el) => { let key = false; txt.split(' ').forEach((w, i) => { let word = w; if (word.startsWith('*')) { key = true; word = word.slice(1); } const end = word.endsWith('*'); if (end) word = word.slice(0, -1);
+  const s = document.createElement('span'); if (key) s.className = 'k'; s.textContent = (i ? ' ' : '') + word; el.appendChild(s); if (end) key = false; }); };
+
+/* ---------- keyframe tracks: every value is a pure function of time ---------- */
+const EZ = {}; const ease = n => EZ[n] || (EZ[n] = gsap.parseEase(n));
+function Track(base) { return { base, last: base, keys: [] }; }
+function key(T, to, at, dur, e) { const from = (typeof T.last === 'object') ? Object.assign({}, T.last) : T.last;
+  const tgt = (typeof to === 'object') ? Object.assign({}, from, to) : to; T.keys.push({ a: at, d: Math.max(.02, dur), from, to: tgt, e: ease(e || 'power2.inOut') }); T.last = tgt; }
+function valAt(T, t) { let v = T.base;
+  for (const k of T.keys) { if (t < k.a) break; const p = k.e(Math.min(1, (t - k.a) / k.d));
+    if (typeof k.to === 'object') { v = {}; for (const q in k.to) v[q] = k.from[q] + (k.to[q] - k.from[q]) * p; } else v = k.from + (k.to - k.from) * p; }
+  return v; }
+
+/* ---------- globe ---------- */
+const GLC = $('gl');
+const R = new T3.WebGLRenderer({ canvas: GLC, antialias: true, preserveDrawingBuffer: true }); R.setPixelRatio(1); R.setSize(1080, 1920, false);
+const SC = new T3.Scene(); SC.background = new T3.Color(0x040B18);
+const CAM = new T3.PerspectiveCamera(30, 1080 / 1920, .005, 100);
+const RAD = Math.PI / 180;
+const ll = (lon, lat, r) => { const ph = (lon + 180) * RAD, th = (90 - lat) * RAD; return new T3.Vector3(-Math.cos(ph) * Math.sin(th) * r, Math.cos(th) * r, Math.sin(ph) * Math.sin(th) * r); };
+const loader = new T3.TextureLoader(); const READY = [];
+const tex = (n, o) => new Promise(r => loader.load('assets/' + n, t => { t.anisotropy = 16; if (o && o.clamp) { t.wrapS = t.wrapT = T3.ClampToEdgeWrapping; } r(t); }));
+const GU = { day: { value: null } };
+const globe = new T3.Mesh(new T3.SphereGeometry(1, 256, 160), new T3.ShaderMaterial({ uniforms: GU,
+  vertexShader: `varying vec2 vUv; varying vec3 vN; void main(){ vUv = uv; vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+  fragmentShader: `uniform sampler2D day; varying vec2 vUv; varying vec3 vN;
+    void main(){ vec3 c = texture2D(day, vUv).rgb; float rim = pow(1.0 - clamp(vN.z, 0.0, 1.0), 2.5); c = mix(c, vec3(0.55, 0.8, 1.0), rim * 0.35); gl_FragColor = vec4(c, 1.0); }` }));
+SC.add(globe);
+READY.push(tex('globe.jpg').then(t => GU.day.value = t));
+SC.add(new T3.Mesh(new T3.SphereGeometry(1.06, 128, 96), new T3.ShaderMaterial({ side: T3.BackSide, transparent: true, blending: T3.AdditiveBlending, depthWrite: false,
+  vertexShader: `varying vec3 vN; varying vec3 vP; void main(){ vN = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position,1.0); vP = mv.xyz; gl_Position = projectionMatrix * mv; }`,
+  fragmentShader: `varying vec3 vN; varying vec3 vP; void main(){ float f = pow(clamp(1.0 - abs(dot(normalize(-vP), vN)), 0.0, 1.0), 2.6); gl_FragColor = vec4(0.38, 0.72, 1.0, f * 0.9); }` })));
+{ const n = 2200, p = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const a = (i * 2.399963) % (Math.PI * 2), z = 1 - 2 * ((i + .5) / n), r = Math.sqrt(1 - z * z); p.set([Math.cos(a) * r * 30, z * 30, Math.sin(a) * r * 30], i * 3); }
+  const g = new T3.BufferGeometry(); g.setAttribute('position', new T3.BufferAttribute(p, 3)); SC.add(new T3.Points(g, new T3.PointsMaterial({ color: 0xffffff, size: 1.6, sizeAttenuation: false, transparent: true, opacity: .7 }))); }
+
+/* ---------- one sharp patch per country: imagery + gold fill + flag wipe + white edge + lift shadow ---------- */
+const PFS = `uniform sampler2D img, fx, flag; uniform vec4 prect, frect; uniform float hl, fl, flA, edgeA, lift, pulse; varying vec2 vUv;
+  void main(){ vec2 uv = vUv; vec3 c = texture2D(img, uv).rgb; vec3 f = texture2D(fx, uv).rgb; float cov = f.r, edge = f.g, dist = f.b;
+    float fe = smoothstep(0.0, 0.025, uv.x) * smoothstep(1.0, 0.975, uv.x) * smoothstep(0.0, 0.025, uv.y) * smoothstep(1.0, 0.975, uv.y);
+    float sh = texture2D(fx, uv + vec2(-0.0035, 0.0055) * lift).r; c *= 1.0 - 0.5 * clamp(lift, 0.0, 1.0) * sh * (1.0 - cov);
+    float lum = dot(c, vec3(0.299, 0.587, 0.114));
+    vec3 gold = vec3(1.0, 0.77, 0.24) * (0.70 + 0.6 * lum) + pulse * 0.25;
+    c = mix(c, gold, cov * clamp(hl, 0.0, 1.0) * 0.9);
+    vec2 ll2 = mix(prect.xy, prect.zw, uv); vec2 fuv = (ll2 - frect.xy) / (frect.zw - frect.xy);
+    vec3 fc = texture2D(flag, fuv).rgb * (0.80 + 0.45 * lum);
+    float inside = 1.0 - smoothstep(fl - 0.05, fl, dist);
+    c = mix(c, fc, inside * cov * flA);
+    float rim = exp(-pow((dist - fl) / 0.025, 2.0)) * step(0.001, fl) * (1.0 - smoothstep(1.0, 1.12, fl));
+    c += vec3(1.0, 0.95, 0.8) * rim * cov * 0.85 * flA;
+    c = mix(c, vec3(1.0), edge * edgeA);
+    #ifdef OVERLAY
+      float shA = 0.5 * clamp(lift, 0.0, 1.0) * sh * (1.0 - cov);
+      float a = max(max(cov * clamp(clamp(hl, 0.0, 1.0) + flA * inside + rim, 0.0, 1.0), edge * edgeA), shA);
+      gl_FragColor = vec4(c, a * fe);
+    #else
+      gl_FragColor = vec4(texture2D(img, uv).rgb, fe);
+    #endif
+  }`;
+const CO = {};
+for (const K of D.order) { const m = D.meta[K]; const [lo0, la0, lo1, la1] = m.patch;
+  const U = { img: { value: null }, fx: { value: null }, flag: { value: null }, prect: { value: new T3.Vector4(lo0, la0, lo1, la1) }, frect: { value: new T3.Vector4(...m.flagRect) },
+    hl: { value: 0 }, fl: { value: 0 }, flA: { value: 0 }, edgeA: { value: .0 }, lift: { value: 0 }, pulse: { value: 0 } };
+  const geo = new T3.SphereGeometry(1.0008, Math.max(24, Math.round((lo1 - lo0) * 4)), Math.max(24, Math.round((la1 - la0) * 4)), (lo0 + 180) * RAD, (lo1 - lo0) * RAD, (90 - la1) * RAD, (la1 - la0) * RAD);
+  const VS = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`;
+  const base = new T3.Mesh(geo, new T3.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, vertexShader: VS, fragmentShader: PFS })); base.renderOrder = 2; SC.add(base);
+  const over = new T3.Mesh(geo, new T3.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, vertexShader: VS, fragmentShader: PFS, defines: { OVERLAY: 1 } })); over.renderOrder = 10 + D.order.indexOf(K); SC.add(over);
+  READY.push(tex('p_' + K + '.jpg').then(t => U.img.value = t), tex('fx_' + K + '.png', { clamp: 1 }).then(t => U.fx.value = t), tex('flag_' + K + '.png', { clamp: 1 }).then(t => U.flag.value = t));
+  CO[K] = { U, hl: Track(0), fl: Track(0), flA: Track(0), edge: Track(0), lift: Track(0), pulse: Track(0) }; }
+
+/* ---------- camera ---------- */
+const CP = Track(Object.assign({}, D.open));   // lon, lat, dist, oy
+const ZK = Track(1);                           // punch multiplier on distance
+function camAt(t) { const k = valAt(CP, t); const d = k.dist * valAt(ZK, t); CAM.position.copy(ll(k.lon, k.lat, d)); CAM.up.set(0, 1, 0); CAM.lookAt(0, 0, 0);
+  CAM.setViewOffset(1080, 1920, 0, k.oy, 1080, 1920); CAM.updateMatrixWorld(); CAM.updateProjectionMatrix(); return k; }
+const proj = p => { const v = p.clone().project(CAM); return { x: (v.x + 1) / 2 * 1080, y: (1 - v.y) / 2 * 1920 }; };
+const facing = p => p.clone().normalize().dot(CAM.position.clone().normalize()) - 1 / CAM.position.length();
+const projLL = (t, lon, lat) => { camAt(t); return proj(ll(lon, lat, 1.002)); };
+
+/* ---------- DOM items pinned to the globe ---------- */
+const PINNED = [];
+function pinned(el, lon, lat, dx, dy) { const r = { el, lon, lat, dx: dx || 0, dy: dy || 0, a: Track(0), s: Track(1) }; PINNED.push(r); return r; }
+function placePinned(t) { for (const r of PINNED) { const a = valAt(r.a, t); if (a <= .001) { r.el.style.opacity = 0; continue; }
+  const P = ll(r.lon, r.lat, 1.002), q = proj(P), vis = clamp(facing(P) * 6, 0, 1);
+  r.el.style.opacity = (a * vis).toFixed(3); r.el.style.transform = `translate(${(q.x - r.el.offsetWidth / 2 + r.dx).toFixed(1)}px,${(q.y - r.el.offsetHeight / 2 + r.dy).toFixed(1)}px) scale(${valAt(r.s, t).toFixed(3)})`; } }
+
+/* ---------- render ---------- */
+function renderAt(t) { camAt(t);
+  for (const K in CO) { const c = CO[K], U = c.U; U.hl.value = valAt(c.hl, t); U.fl.value = valAt(c.fl, t); U.flA.value = valAt(c.flA, t); U.edgeA.value = valAt(c.edge, t); U.lift.value = valAt(c.lift, t); U.pulse.value = valAt(c.pulse, t); }
+  R.render(SC, CAM); placePinned(t); }
+
+/* ---------- captions ---------- */
+const CAPS = D.chunks.map(c => { const g = mk('div', { class: 'cap' }, $('caps'));
+  const lines = c.txt.split('|').map(ln => { const d = mk('div', { class: 'cl' }, g); markup(ln, d); return d; });
+  return { c, g, lines, words: [...g.querySelectorAll('span')] }; });
+function layout() {
+  for (const K of CAPS) { let fs = 94; K.g.style.opacity = 1;
+    for (const d of K.lines) { d.style.fontSize = '94px'; const w = d.scrollWidth; if (w > 880) fs = Math.min(fs, 94 * 880 / w); }
+    K.g.style.opacity = 0; const n = K.lines.length;
+    K.lines.forEach((d, i) => Object.assign(d.style, { fontSize: fs.toFixed(1) + 'px', webkitTextStrokeWidth: (fs * .2).toFixed(1) + 'px', top: (1395 + (i - (n - 1) / 2) * fs * 1.05 - fs * .5).toFixed(1) + 'px' })); }
+  const k2 = document.querySelector('#ttl .k2'); if (k2.scrollWidth > 1000) k2.style.fontSize = (92 * 1000 / k2.scrollWidth).toFixed(1) + 'px';
+}
+
+const emo = s => { const i = s.indexOf(' '); return `<span class="em">${s.slice(0, i)}</span>${s.slice(i + 1)}`; };
+/* ---------- timeline ---------- */
+function build() {
+  layout();
+  const tl = gsap.timeline({ paused: true }); const IR = { immediateRender: false };
+  const MO = BhugolMotion(tl);
+  const EVS = []; const ev = (kind, t, extra) => EVS.push(Object.assign({ kind, t: +t.toFixed(3) }, extra || {}));
+  const CAMK = [];
+  // progress dots
+  const DOTS = D.order.map((K, i) => { const d = mk('div', { class: 'dot' }, $('dots')); d.style.left = (540 + (i - 3.5) * 46) + 'px'; mk('i', {}, d); mk('u', {}, d); return d; });
+  // hook drift (camera at rest at frame 0 = the exact pose the loop ends on)
+  const P0 = D.plan.countries[0];
+  key(CP, { dist: D.open.dist * .965 }, 0, P0.g0, 'sine.inOut');
+  let prevK = null;
+  D.plan.countries.forEach((p, i) => { const K = p.K, c = D.cams[K], co = CO[K], m = D.meta[K], F = D.facts[K];
+    const gd = p.land - p.g0;
+    // ---- glide: position eases in-out; distance lifts out mid-way on long hops ----
+    const from = valAt(CP, p.g0 - .001); let lon1 = c.lon; while (lon1 - from.lon > 180) lon1 -= 360; while (lon1 - from.lon < -180) lon1 += 360;
+    const hop = D.hop[i];
+    if (hop > 0) { key(CP, { lon: (from.lon + lon1) / 2, lat: (from.lat + c.lat) / 2, dist: Math.max(from.dist, c.dist) + hop, oy: (from.oy + c.oy) / 2 }, p.g0, gd * .5, 'power2.in');
+      key(CP, { lon: lon1, lat: c.lat, dist: c.dist, oy: c.oy }, p.g0 + gd * .5, gd * .5, 'power2.out'); }
+    else key(CP, { lon: lon1, lat: c.lat, dist: c.dist, oy: c.oy }, p.g0, gd, 'power3.inOut');
+    CAMK.push({ at: p.g0, dur: gd }); ev('glide', p.g0);
+    // hold: slow push-in until the next glide
+    const next = D.plan.countries[i + 1]; const holdEnd = next ? next.g0 : D.plan.loop[0] - .2;
+    key(CP, { dist: c.dist * .955 }, p.land, holdEnd - p.land, 'sine.inOut');
+    // ---- light-up on landing ----
+    key(co.edge, 1, p.land - .35, .3, 'power2.out'); key(co.lift, 1, p.land - .35, .35, 'power2.out');
+    key(co.hl, 1, p.land - .3, .35, 'power2.out'); key(co.pulse, 1, p.land - .05, .12, 'power2.out'); key(co.pulse, 0, p.land + .07, .45, 'power2.inOut');
+    ev('light', p.land - .1);
+    // progress dot: current one pulses
+    const dt = DOTS[i]; tl.fromTo(dt.querySelector('u'), { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .3, ease: 'power3.out', ...IR }, p.land - .2);
+    // ---- countdown ring 3-2-1 ----
+    const beat = (p.R - p.cd) / 3; const rf = $('rfg'), L0 = 2 * Math.PI * 96;
+    tl.set($('ring'), { opacity: 1 }, p.cd - .12); tl.fromTo($('ring'), { scale: .5, transformOrigin: '540px 1395px' }, { scale: 1, duration: .25, ease: 'power3.out', ...IR }, p.cd - .12);
+    MO.driver(p.cd - .12, p.R + .05, t => { const u = clamp((t - p.cd) / (p.R - p.cd), 0, 1); rf.setAttribute('stroke-dasharray', `${(L0 * (1 - u)).toFixed(1)} ${L0.toFixed(1)}`); });
+    for (let b = 0; b < 3; b++) { const tb = p.cd + b * beat; tl.set($('rnum'), { textContent: String(3 - b), opacity: 1 }, tb);
+      tl.fromTo($('rnum'), { scale: 1.6 }, { scale: 1, duration: .22, ease: 'power3.out', ...IR }, tb); ev('beat', tb); }
+    tl.to([$('ring'), $('rnum')], { opacity: 0, scale: 1.25, duration: .18, ease: 'power2.in' }, p.R - .02);
+    tl.set([$('ring'), $('rnum')], { scale: 1 }, p.R + .2);
+    // ---- reveal: flag wipes out from the centre, name slams, small camera punch ----
+    key(co.flA, 1, p.R - .01, .01); key(co.fl, 1.15, p.R, .7, 'power2.out'); ev('reveal', p.R);
+    key(ZK, .955, p.R, .16, 'power2.out'); key(ZK, 1, p.R + .16, .6, 'power2.inOut');
+    MO.shake(p.R + .02, .5, 'rig-6d-wobble', .5);
+    tl.to(dt.querySelector('i'), { scale: 1, duration: .3, ease: 'back.out(2)' }, p.R + .05); tl.to(dt.querySelector('u'), { opacity: 0, duration: .3 }, p.R + .1);
+    const nm = mk('div', { class: 'lbl' }, $('ov')); nm.innerHTML = emo(D.names[K]); nm.style.fontSize = (D.nameSize[K] || 112) + 'px';
+    const NP = pinned(nm, D.nameAt[K][0], D.nameAt[K][1], 0, 0);
+    key(NP.a, 1, p.R + .02, .08, 'power2.out'); key(NP.s, 1.7, p.R, .01); key(NP.s, 1, p.R + .02, .3, 'power3.out');
+    const out = next ? next.g0 + .15 : D.plan.loop[0] + .2; key(NP.a, 0, out, .3, 'power2.in');
+    // after the country: gold off (flag stays), edge softer
+    key(co.hl, 0, out, .5, 'power2.inOut'); key(co.edge, .55, out, .5); key(co.lift, 0, out, .5); key(co.flA, .8, out, .5);
+    // ---- fact visuals ----
+    for (const f of F) { const at = D.T[f.at] + (f.off || 0), until = f.until ? D.T[f.until] + (f.uoff || 0) : out - .05;
+      if (f.kind === 'card') { const cd = mk('div', { class: 'card' }, $('fx')); cd.innerHTML = (f.pre || '') + `<span class="n">0</span>` + f.suf;
+        cd.querySelector('.n').textContent = f.year ? String(f.to) : Number(f.to).toLocaleString('en-US'); const cw = cd.offsetWidth + 6;
+        cd.style.left = (f.x === undefined ? 540 - cw / 2 : f.x - (f.right ? cw : 0)) + 'px'; cd.style.top = (f.y || 1205) + 'px';
+        tl.fromTo(cd, { opacity: 0, scale: .6, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: .32, ease: 'back.out(1.8)', ...IR }, at);
+        { const n = cd.querySelector('.n'), a0 = f.from || 0, du = f.dur || .9, ez = gsap.parseEase('power3.out'), fmt = v => f.year ? String(Math.round(v)) : Math.round(v).toLocaleString('en-US');
+          n.textContent = fmt(a0); MO.driver(at + .05, at + .05 + du + .05, t => { n.textContent = fmt(a0 + (f.to - a0) * ez(clamp((t - at - .05) / du, 0, 1))); }); } MO.textOut(cd, until); ev('card', at); ev('count', at + .05); }
+      else if (f.kind === 'circle') { const pos = t => projLL(t, f.lon, f.lat); MO.hwCircle($('fx'), pos, f.r[0], f.r[1], at, until, { seed: 5 + i, col: '#FF3B30' }); ev('circle', at); }
+      else if (f.kind === 'label') { const e = mk('div', { class: 'lbl sm' }, $('ov')); e.innerHTML = emo(f.text); e.style.fontSize = (f.fs || 64) + 'px';
+        const PL = pinned(e, f.lon, f.lat, f.dx || 0, f.dy || 0); key(PL.a, 1, at, .2, 'power2.out'); key(PL.s, 1.4, at - .01, .01); key(PL.s, 1, at, .3, 'power3.out'); key(PL.a, 0, until, .25, 'power2.in'); ev('label', at); }
+      else if (f.kind === 'pin') { const e = mk('div', { class: 'pin' }, $('ov')); const PP = pinned(e, f.lon, f.lat); key(PP.a, 1, at, .15); key(PP.s, 1.8, at - .01, .01); key(PP.s, 1, at, .35, 'back.out(2)'); key(PP.a, 0, until, .25); ev('pin', at); }
+      else if (f.kind === 'measure') { const ends = t => { const a = projLL(t, f.a[0], f.a[1]), b = projLL(t, f.b[0], f.b[1]); return { x0: a.x, y0: a.y, x1: b.x, y1: b.y }; };
+        MO.hwArrow($('fx'), ends, at, until, { seed: 9, col: '#FFFFFF', bend: 0, head: 44, w: 11, dur: .7 }); ev('measure', at); }
+    }
+    prevK = K; });
+  // ---- loop: back to the exact opening pose; everything resets on "Try again" ----
+  const [ls, le] = D.plan.loop; const lastC = D.plan.countries[D.plan.countries.length - 1];
+  const fromL = valAt(CP, ls - .2); let lonO = D.open.lon; while (lonO - fromL.lon > 180) lonO -= 360; while (lonO - fromL.lon < -180) lonO += 360;
+  key(CP, { lon: lonO, lat: D.open.lat, dist: D.open.dist, oy: D.open.oy }, ls - .2, D.dur - (ls - .2), 'power2.inOut'); CAMK.push({ at: ls - .2, dur: D.dur - ls + .2 }); ev('glide', ls - .2);
+  const tReset = D.T.again - .05;
+  for (const K of D.order) { const co = CO[K]; key(co.fl, 0, tReset, .7, 'power2.inOut'); key(co.edge, 0, tReset, .6, 'power2.inOut'); key(co.flA, 0, tReset + .7, .02); }
+  DOTS.slice().reverse().forEach((d, j) => tl.to(d.querySelector('i'), { scale: 0, duration: .2, ease: 'power2.in' }, tReset + j * .06));
+  ev('reset', tReset);
+  // captions (Thar: yellow keywords, no bar)
+  for (const K of CAPS) { const c = K.c; tl.set(K.g, { opacity: 1 }, c.sn); tl.set(K.g, { opacity: 0 }, c.en);
+    tl.fromTo(K.g, { scale: .9, transformOrigin: '540px 1395px' }, { scale: 1, duration: .2, ease: 'power3.out', ...IR }, c.sn);
+    MO.karaoke(K.words, c.wt, w => w.classList.contains('k')); }
+  MO.shakeOn($('cshake'), D.dur);
+  for (const T of [CP, ZK]) T.keys.sort((a, b) => a.a - b.a);
+  const clk = { t: 0 };
+  tl.fromTo(clk, { t: 0 }, { t: D.dur, duration: D.dur, ease: 'none', ...IR, onUpdate: () => renderAt(clk.t) }, 0);
+  window.__EVS = EVS; window.__CAMK = CAMK;
+  return tl;
+}
+window.__timelines = window.__timelines || {};
+document.fonts.ready.then(() => Promise.all(READY)).then(() => { window.__timelines['main'] = build(); renderAt(0);
+  window.__seek = t => { window.__timelines.main.seek(t, false); }; });
+</script>
+</body>
+</html>

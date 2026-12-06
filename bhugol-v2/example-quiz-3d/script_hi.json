@@ -1,0 +1,343 @@
+{
+ "lines": [
+  {
+   "who": "Narrator",
+   "kind": "hook",
+   "chunks": [
+    "बस *shape* दिखेगी।",
+    "हर एक के *तीन seconds।*",
+    "कितने *पहचानोगे?*"
+   ],
+   "tc": [
+    "बस shape दिखेगी।",
+    "हर एक के तीन seconds।",
+    "कितने पहचानोगे?"
+   ],
+   "tts": "बस shape दिखेगी। हर एक के तीन seconds। कितने पहचानोगे?",
+   "chunks_en": [
+    "It's *only* the shape.",
+    "*Three seconds* each.",
+    "How many can you *name?*"
+   ]
+  },
+  {
+   "who": "Narrator",
+   "kind": "cue",
+   "chunks": [
+    "नंबर *वन।*"
+   ],
+   "tc": [
+    "नंबर वन।"
+   ],
+   "tts": "नंबर वन।",
+   "chunks_en": [
+    "Number *one.*"
+   ]
+  },
+  {
+   "who": "Narrator",
+   "kind": "ans",
+   "chunks": [
+    "*Brazil!*",
+    "पूरे South America का",
+    "करीब *आधा* हिस्सा।"
+   ],
+   "tc": [
+    "Brazil!",
+    "पूरे South America का",
+    "करीब आधा हिस्सा।"
+   ],
+   "tts": "Brazil! पूरे South America का करीब आधा हिस्सा।",
+   "chunks_en": [
+    "*Brazil!*",
+    "Almost *half*",
+    "of South America."
+   ]
+  },
+  {
+   "who": "Narrator",
+   "kind": "cue",
+   "chunks": [
+    "नंबर *टू।*"
+   ],
+   "tc": [
+    "नंबर टू।"
+   ],
+   "tts": "नंबर टू।",
+   "chunks_en": [
+    "Number *two.*"
+   ]
+  },
+  {
+   "who": "Narrator",
+   "kind": "ans",
+   "chunks": [
+    "*France!*",
+    "अपने islands की वजह से",
+    "*12 time zones।*",
+    "*World record!*"
+   ],
+   "tc": [
+    "France!",
+    "अपने islands की वजह से",
+    "twelve time zones।",
+    "World record!"
+   ],
+   "tts": "France! अपने islands की वजह से twelve time zones। World record!",
+   "chunks_en": [
+    "*France!*",
+    "Thanks to its islands,",
+    "*12 time zones.*",
+    "A *world record.*"
+   ]
+  },
+  {
+   "who": "Narrator",
+   "kind": "cue",
+   "chunks": [
+    "नंबर *थ्री।*"
+   ],
+   "tc": [
+    "नंबर थ्री।"
+   ],
+   "tts": "नंबर थ्री।",
+   "chunks_en": [
+    "Number *three.*"
+   ]
+  },
+  {
+   "who": "Narrator",
+   "kind": "ans",
+   "chunks": [
+    "*Norway!*",
+    "हर fjord और island मिलाकर,",
+    "इसका coast",
+    "*100,000 km* से ज़्यादा है।"
+   ],
+   "tc": [
+    "Norway!",
+    "हर fjord और island मिलाकर,",
+    "इसका coast",
+    "one hundred thousand kilometre से ज़्यादा है।"
+   ],
+   "tts": "Norway! हर fjord और island मिलाकर, इसका coast one hundred thousand kilometre से ज़्यादा है।",
+   "chunks_en": [
+    "*Norway!*",
+    "With every fjord and island,",
+    "its coast runs over",
+    "*100,000 km.*"
+   ]
+  },
+  {
+   "who": "Narrator",
+   "kind": "cue",
+   "chunks": [
+    "नंबर *फ़ोर।*"
+   ],
+   "tc": [
+    "नंबर फ़ोर।"
+   ],
+   "tts": "नंबर फ़ोर।",
+   "chunks_en": [
+    "Number *four.*"
+   ]
+  },
+  {
+   "who": "Narrator",
+   "kind": "ans",
+   "chunks": [
+    "*South Africa!*",
+    "ये *छेद* देखा?",
+    "ये पूरा एक अलग देश है:",
+    "*Lesotho।*"
+   ],
+   "tc": [
+    "South Africa!",
+    "ये छेद देखा?",
+    "ये पूरा एक अलग देश है:",
+    "Lesotho।"
+   ],
+   "tts": "South Africa! ये छेद देखा? ये पूरा एक अलग देश है: Lesotho।",
+   "chunks_en": [
+    "*South Africa!*",
+    "See that *hole?*",
+    "That's a whole other country:",
+    "*Lesotho.*"
+   ]
+  },
+  {
+   "who": "Narrator",
+   "kind": "cue",
+   "chunks": [
+    "*आधे* हो गए।",
+    "नंबर *फ़ाइव।*"
+   ],
+   "tc": [
+    "आधे हो गए।",
+    "नंबर फ़ाइव।"
+   ],
+   "tts": "आधे हो गए। नंबर फ़ाइव।",
+   "chunks_en": [
+    "*Halfway.*",
+    "Number *five.*"
+   ]
+  },
+  {
+   "who": "Narrator",
+   "kind": "ans",
+   "chunks": [
+    "*Portugal!*",
+    "Spain के साथ इसका border",
+    "*1297* से",
+    "लगभग बदला ही नहीं।"
+   ],
+   "tc": [
+    "Portugal!",
+    "Spain के साथ इसका border",
+    "twelve ninety-seven से",
+    "लगभग बदला ही नहीं।"
+   ],
+   "tts": "Portugal! Spain के साथ इसका border twelve ninety-seven से लगभग बदला ही नहीं।",
+   "chunks_en": [
+    "*Portugal!*",
+    "Its border with Spain",
+    "has barely moved",
+    "since *1297.*"
+   ]
+  },
+  {
+   "who": "Narrator",
+   "kind": "cue",
+   "chunks": [
+    "नंबर *सिक्स।*"
+   ],
+   "tc": [
+    "नंबर सिक्स।"
+   ],
+   "tts": "नंबर सिक्स।",
+   "chunks_en": [
+    "Number *six.*"
+   ]
+  },
+  {
+   "who": "Narrator",
+   "kind": "ans",
+   "chunks": [
+    "*Japan!*",
+    "चार islands नहीं...",
+    "*14,000* से ज़्यादा!"
+   ],
+   "tc": [
+    "Japan!",
+    "चार islands नहीं...",
+    "fourteen thousand से ज़्यादा!"
+   ],
+   "tts": "Japan! चार islands नहीं... fourteen thousand से ज़्यादा!",
+   "chunks_en": [
+    "*Japan!*",
+    "Not *four* islands...",
+    "over *14,000.*"
+   ]
+  },
+  {
+   "who": "Narrator",
+   "kind": "cue",
+   "chunks": [
+    "नंबर *सेवन।*"
+   ],
+   "tc": [
+    "नंबर सेवन।"
+   ],
+   "tts": "नंबर सेवन।",
+   "chunks_en": [
+    "Number *seven.*"
+   ]
+  },
+  {
+   "who": "Narrator",
+   "kind": "ans",
+   "chunks": [
+    "*Argentina!*",
+    "यहाँ है *Aconcagua,*",
+    "*Asia* के बाहर",
+    "सबसे ऊँची चोटी।"
+   ],
+   "tc": [
+    "Argentina!",
+    "यहाँ है Aconcagua,",
+    "Asia के बाहर",
+    "सबसे ऊँची चोटी।"
+   ],
+   "tts": "Argentina! यहाँ है Aconcagua, Asia के बाहर सबसे ऊँची चोटी।",
+   "chunks_en": [
+    "*Argentina!*",
+    "Home of *Aconcagua,*",
+    "the highest peak",
+    "outside *Asia.*"
+   ]
+  },
+  {
+   "who": "Narrator",
+   "kind": "cue",
+   "chunks": [
+    "*आख़िरी!*",
+    "नंबर *एट।*"
+   ],
+   "tc": [
+    "आख़िरी!",
+    "नंबर एट।"
+   ],
+   "tts": "आख़िरी! नंबर एट।",
+   "chunks_en": [
+    "*Last one!*",
+    "Number *eight.*"
+   ]
+  },
+  {
+   "who": "Narrator",
+   "kind": "ans",
+   "chunks": [
+    "*Chile!*",
+    "*4,000 km* से ज़्यादा लंबा...",
+    "पर औसतन",
+    "सिर्फ़ *177* चौड़ा।"
+   ],
+   "tc": [
+    "Chile!",
+    "four thousand kilometre से ज़्यादा लंबा...",
+    "पर औसतन",
+    "सिर्फ़ one seventy-seven चौड़ा।"
+   ],
+   "tts": "Chile! four thousand kilometre से ज़्यादा लंबा... पर औसतन सिर्फ़ one seventy-seven चौड़ा।",
+   "chunks_en": [
+    "*Chile!*",
+    "Over *4,000 km* long...",
+    "but on average",
+    "just *177 wide.*"
+   ]
+  },
+  {
+   "who": "Narrator",
+   "kind": "loop",
+   "chunks": [
+    "आठों *सही?*",
+    "आप *geography pro* हो।",
+    "एक भी miss हुआ?",
+    "फिर से देखो, क्योंकि..."
+   ],
+   "tc": [
+    "आठों सही?",
+    "आप geography pro हो।",
+    "एक भी miss हुआ?",
+    "फिर से देखो, क्योंकि..."
+   ],
+   "tts": "आठों सही? आप geography pro हो। एक भी miss हुआ? फिर से देखो, क्योंकि...",
+   "chunks_en": [
+    "Got all *eight?*",
+    "You're a *geography pro.*",
+    "Missed one?",
+    "Try again, because..."
+   ]
+  }
+ ]
+}

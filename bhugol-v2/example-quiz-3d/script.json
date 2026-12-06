@@ -1,0 +1,260 @@
+{
+ "lines": [
+  {
+   "who": "Narrator",
+   "kind": "hook",
+   "chunks": [
+    "It's *only* the shape.",
+    "*Three seconds* each.",
+    "How many can you *name?*"
+   ],
+   "tc": [
+    "It's only the shape.",
+    "Three seconds each.",
+    "How many can you name?"
+   ],
+   "tts": "It's only the shape. Three seconds each. How many can you name?"
+  },
+  {
+   "who": "Narrator",
+   "kind": "cue",
+   "chunks": [
+    "Number *one.*"
+   ],
+   "tc": [
+    "Number one."
+   ],
+   "tts": "Number one."
+  },
+  {
+   "who": "Narrator",
+   "kind": "ans",
+   "chunks": [
+    "*Brazil!*",
+    "Almost *half*",
+    "of South America."
+   ],
+   "tc": [
+    "Brazil!",
+    "Almost half",
+    "of South America."
+   ],
+   "tts": "Brazil! Almost half of South America."
+  },
+  {
+   "who": "Narrator",
+   "kind": "cue",
+   "chunks": [
+    "Number *two.*"
+   ],
+   "tc": [
+    "Number two."
+   ],
+   "tts": "Number two."
+  },
+  {
+   "who": "Narrator",
+   "kind": "ans",
+   "chunks": [
+    "*France!*",
+    "Thanks to its islands,",
+    "*12 time zones.*",
+    "A *world record.*"
+   ],
+   "tc": [
+    "France!",
+    "Thanks to its islands,",
+    "twelve time zones.",
+    "A world record."
+   ],
+   "tts": "France! Thanks to its islands, twelve time zones. A world record."
+  },
+  {
+   "who": "Narrator",
+   "kind": "cue",
+   "chunks": [
+    "Number *three.*"
+   ],
+   "tc": [
+    "Number three."
+   ],
+   "tts": "Number three."
+  },
+  {
+   "who": "Narrator",
+   "kind": "ans",
+   "chunks": [
+    "*Norway!*",
+    "With every fjord and island,",
+    "its coast runs over",
+    "*100,000 km.*"
+   ],
+   "tc": [
+    "Norway!",
+    "With every fjord and island,",
+    "its coast runs over",
+    "one hundred thousand kilometres."
+   ],
+   "tts": "Norway! With every fjord and island, its coast runs over one hundred thousand kilometres."
+  },
+  {
+   "who": "Narrator",
+   "kind": "cue",
+   "chunks": [
+    "Number *four.*"
+   ],
+   "tc": [
+    "Number four."
+   ],
+   "tts": "Number four."
+  },
+  {
+   "who": "Narrator",
+   "kind": "ans",
+   "chunks": [
+    "*South Africa!*",
+    "See that *hole?*",
+    "That's a whole other country:",
+    "*Lesotho.*"
+   ],
+   "tc": [
+    "South Africa!",
+    "See that hole?",
+    "That's a whole other country:",
+    "Lesotho."
+   ],
+   "tts": "South Africa! See that hole? That's a whole other country: Lesotho."
+  },
+  {
+   "who": "Narrator",
+   "kind": "cue",
+   "chunks": [
+    "*Halfway.*",
+    "Number *five.*"
+   ],
+   "tc": [
+    "Halfway.",
+    "Number five."
+   ],
+   "tts": "Halfway. Number five."
+  },
+  {
+   "who": "Narrator",
+   "kind": "ans",
+   "chunks": [
+    "*Portugal!*",
+    "Its border with Spain",
+    "has barely moved",
+    "since *1297.*"
+   ],
+   "tc": [
+    "Portugal!",
+    "Its border with Spain",
+    "has barely moved",
+    "since twelve ninety-seven."
+   ],
+   "tts": "Portugal! Its border with Spain has barely moved since twelve ninety-seven."
+  },
+  {
+   "who": "Narrator",
+   "kind": "cue",
+   "chunks": [
+    "Number *six.*"
+   ],
+   "tc": [
+    "Number six."
+   ],
+   "tts": "Number six."
+  },
+  {
+   "who": "Narrator",
+   "kind": "ans",
+   "chunks": [
+    "*Japan!*",
+    "Not *four* islands...",
+    "over *14,000.*"
+   ],
+   "tc": [
+    "Japan!",
+    "Not four islands...",
+    "over fourteen thousand."
+   ],
+   "tts": "Japan! Not four islands... over fourteen thousand."
+  },
+  {
+   "who": "Narrator",
+   "kind": "cue",
+   "chunks": [
+    "Number *seven.*"
+   ],
+   "tc": [
+    "Number seven."
+   ],
+   "tts": "Number seven."
+  },
+  {
+   "who": "Narrator",
+   "kind": "ans",
+   "chunks": [
+    "*Argentina!*",
+    "Home of *Aconcagua,*",
+    "the highest peak",
+    "outside *Asia.*"
+   ],
+   "tc": [
+    "Argentina!",
+    "Home of Aconcagua,",
+    "the highest peak",
+    "outside Asia."
+   ],
+   "tts": "Argentina! Home of Aconcagua, the highest peak outside Asia."
+  },
+  {
+   "who": "Narrator",
+   "kind": "cue",
+   "chunks": [
+    "*Last one!*",
+    "Number *eight.*"
+   ],
+   "tc": [
+    "Last one!",
+    "Number eight."
+   ],
+   "tts": "Last one! Number eight."
+  },
+  {
+   "who": "Narrator",
+   "kind": "ans",
+   "chunks": [
+    "*Chile!*",
+    "Over *4,000 km* long...",
+    "but on average",
+    "just *177 wide.*"
+   ],
+   "tc": [
+    "Chile!",
+    "Over four thousand kilometres long...",
+    "but on average",
+    "just one hundred seventy-seven wide."
+   ],
+   "tts": "Chile! Over four thousand kilometres long... but on average just one hundred seventy-seven wide."
+  },
+  {
+   "who": "Narrator",
+   "kind": "loop",
+   "chunks": [
+    "Got all *eight?*",
+    "You're a *geography pro.*",
+    "Missed one?",
+    "Try again, because..."
+   ],
+   "tc": [
+    "Got all eight?",
+    "You're a geography pro.",
+    "Missed one?",
+    "Try again, because..."
+   ],
+   "tts": "Got all eight? You're a geography pro. Missed one? Try again, because..."
+  }
+ ]
+}
