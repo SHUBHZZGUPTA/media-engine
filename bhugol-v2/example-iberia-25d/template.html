@@ -150,7 +150,9 @@ const EASE = { glide: bez(.5, 0, .08, 1), snap: bez(.7, 0, .05, 1), soft: bez(.4
 const KEYS = D.cam; // [{at, dur, x, y, z, tilt, rot, ease}] — the first one is the opening pose
 function camAt(t) {
   let s = Object.assign({}, KEYS[0]); let last = 0;
-  for (let i = 1; i < KEYS.length; i++) { const k = KEYS[i]; if (t <= k.at) break; const u = Math.min(1, (t - k.at) / k.dur), e = EASE[k.ease || 'glide'](u);
+  for (let i = 1; i < KEYS.length; i++) { const k = KEYS[i]; if (t <= k.at) break;
+    if (last !== null && k.at > last) { const h = Math.min(k.at - last, 6); s.z *= 1 + h * D.drift; s.x += h * 2.2; }  // carry the hold's drift into the next move (no one-frame jump back)
+    const u = Math.min(1, (t - k.at) / k.dur), e = EASE[k.ease || 'glide'](u);
     const p = Object.assign({}, s); for (const f of ['x', 'y', 'z', 'tilt', 'rot']) if (k[f] !== undefined) s[f] = p[f] + (k[f] - p[f]) * e; last = k.at + k.dur; if (u < 1) { last = null; break; } }
   if (last !== null && t < KEYS[KEYS.length - 1].at) { const h = Math.max(0, t - last); const d = D.drift; s.z *= 1 + Math.min(h, 6) * d; s.x += Math.min(h, 6) * 2.2; }  // holds keep drifting (no frozen frames)
   return s;
