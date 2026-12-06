@@ -1,0 +1,19 @@
+{
+ "id": "bosnia-osm",
+ "delay": 2,
+ "ua": "media-engine/1.0 (BHUGOL map fetch)",
+ "files": [
+  {
+   "name": "osm.json",
+   "url": "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A120%5D%3B%28way%5B%22building%22%5D%2843.94%2C18.10%2C44.03%2C18.26%29%3Bway%5B%22landuse%22%3D%22forest%22%5D%2843.94%2C18.10%2C44.03%2C18.26%29%3Bway%5B%22natural%22%3D%22wood%22%5D%2843.94%2C18.10%2C44.03%2C18.26%29%3Bway%5B%22highway%22~%22%5E%28primary%7Csecondary%7Ctertiary%7Ctrunk%7Cresidential%29%24%22%5D%2843.94%2C18.10%2C44.03%2C18.26%29%3Bway%5B%22waterway%22%3D%22river%22%5D%2843.94%2C18.10%2C44.03%2C18.26%29%3Bnode%5B%22historic%22%5D%2843.94%2C18.10%2C44.03%2C18.26%29%3Bnode%5B%22tourism%22%5D%2843.94%2C18.10%2C44.03%2C18.26%29%3B%29%3Bout%20geom%3B"
+  },
+  {
+   "name": "osm_kumi.json",
+   "url": "https://overpass.kumi.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A120%5D%3B%28way%5B%22building%22%5D%2843.94%2C18.10%2C44.03%2C18.26%29%3Bway%5B%22landuse%22%3D%22forest%22%5D%2843.94%2C18.10%2C44.03%2C18.26%29%3Bway%5B%22natural%22%3D%22wood%22%5D%2843.94%2C18.10%2C44.03%2C18.26%29%3Bway%5B%22highway%22~%22%5E%28primary%7Csecondary%7Ctertiary%7Ctrunk%7Cresidential%29%24%22%5D%2843.94%2C18.10%2C44.03%2C18.26%29%3Bway%5B%22waterway%22%3D%22river%22%5D%2843.94%2C18.10%2C44.03%2C18.26%29%3Bnode%5B%22historic%22%5D%2843.94%2C18.10%2C44.03%2C18.26%29%3Bnode%5B%22tourism%22%5D%2843.94%2C18.10%2C44.03%2C18.26%29%3B%29%3Bout%20geom%3B"
+  },
+  {
+   "name": "osm_pc.json",
+   "url": "https://overpass.private.coffee/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A120%5D%3B%28way%5B%22building%22%5D%2843.94%2C18.10%2C44.03%2C18.26%29%3Bway%5B%22landuse%22%3D%22forest%22%5D%2843.94%2C18.10%2C44.03%2C18.26%29%3Bway%5B%22natural%22%3D%22wood%22%5D%2843.94%2C18.10%2C44.03%2C18.26%29%3Bway%5B%22highway%22~%22%5E%28primary%7Csecondary%7Ctertiary%7Ctrunk%7Cresidential%29%24%22%5D%2843.94%2C18.10%2C44.03%2C18.26%29%3Bway%5B%22waterway%22%3D%22river%22%5D%2843.94%2C18.10%2C44.03%2C18.26%29%3Bnode%5B%22historic%22%5D%2843.94%2C18.10%2C44.03%2C18.26%29%3Bnode%5B%22tourism%22%5D%2843.94%2C18.10%2C44.03%2C18.26%29%3B%29%3Bout%20geom%3B"
+  }
+ ]
+}
