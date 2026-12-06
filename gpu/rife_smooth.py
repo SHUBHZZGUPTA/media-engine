@@ -76,6 +76,20 @@ if sh("which ffmpeg")[0] != 0:
 RES["steps"]["ffmpeg"] = sh("ffmpeg -version")[2].splitlines()[0] if sh("which ffmpeg")[0] == 0 else "missing"
 save()
 
+# Older GPUs (P100 = sm_60) can be missing from the newest torch builds: test a real kernel, else install one that has them.
+GPU_TEST = ("python -c \"import torch;x=torch.randn(1,3,64,64,device='cuda');"
+            "print(torch.nn.functional.conv2d(x,torch.randn(3,3,3,3,device='cuda')).sum().item())\"")
+c, s, o = sh(GPU_TEST, timeout=300)
+RES["steps"]["gpu_test"] = [c, o[-300:]]
+if c != 0:
+    c2, s2, o2 = sh("pip install -q torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu121",
+                    timeout=1200)
+    c, s, o = sh(GPU_TEST, timeout=300)
+    RES["steps"]["torch_reinstall"] = [c2, c, o[-300:]]
+    if c != 0:
+        stop("GPU KERNELS UNAVAILABLE for this torch/GPU pair")
+save()
+
 import cv2  # noqa: E402
 import numpy as np  # noqa: E402
 import torch  # noqa: E402

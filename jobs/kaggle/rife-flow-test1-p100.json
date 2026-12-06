@@ -1,0 +1,32 @@
+{
+ "id": "rife-flow-test1-p100",
+ "script": "gpu/rife_smooth.py",
+ "accelerator": "NvidiaTeslaP100",
+ "internet": true,
+ "timeout_minutes": 60,
+ "wait_minutes": 150,
+ "params": {
+  "name": "flow_test1",
+  "drive_parts": [
+   "1D9-Djy-1YSAhYo909TZAGgt4TGHTqSGL",
+   "1Dm8_Bm5BTIfb4vkKq90sz1W4PpVDIbsC",
+   "1F9Wj33Z9SRZ-EPl3jKWu0qCR6Lcq9SLX",
+   "1ajBvrcpOlDd5nmxgJkZimKjY8HzyvS17",
+   "1A2GWUlwOUgqQhSfZ7MrNLBvBvWtiRWYn",
+   "16cGCFF-klD2PGouPItCwtXF5R9Inl8y8"
+  ],
+  "src_sha256": "94838103d398e11eb305a542b007cc48a5a2dcbbbfdfc2a3ad37e97b1fa4d341",
+  "targets": [
+   60,
+   24
+  ],
+  "plain_fps": 60,
+  "model": "4.25",
+  "scale": 1.0,
+  "dedup_ratio": 0.3,
+  "montage": true,
+  "crf": 14,
+  "encrypt_pubkey": "-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAsdVFyy5+G1XiF6RSzrAV\nwQ8sZaqYfV9dLJ7qnybDDxJ7hgohfU39skSV3T/f4Up9MQby1IrBYPVEf9GfgIHn\nYTNDN7pyKjxvqO5pYw+6FAvOwvHenJceDEUBLwLGR56smWSQbJBUKb6SKAuYLbzY\nuNYWloo0e4eRKsi3oYqE+qg/SvK9wqfl6omH+sfjHtmxKjgqguRlbHMEuLPU0b4k\nNRKyqOgMQqgeqH6fxwUa08gqmhvuzfeIRjM6qC1MFpcLY8CMvOBsjdIhNhl0D8Ps\nNHrhjbUaKIfcsXDS6hZAWpScZGLH1WtLoxaD984t196yfM8TGWeJiYuoFJbCvvhE\ngNq/fCO//JDDV/9il6ZrR0dpgTwimMUdtrP7CKql+W+BKdcjbMUS7PdGqHdI6mZh\nCQ4s2Ywo1A0809ZIHaV0pqXA1/F1SMRg8Z68IK+kHKhyM28fs8Iv/YvSFF2lVC1x\nCqg9wb0B2SCE4Kdph3eLJxvgklrDiOmB/6Lntd3rdZRzAgMBAAE=\n-----END PUBLIC KEY-----\n"
+ },
+ "requested": "2026-12-06T22:15+05:30"
+}
