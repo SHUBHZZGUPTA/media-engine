@@ -1,0 +1,77 @@
+{
+ "id": "drain-fix-1206",
+ "ops": [
+  {
+   "op": "move",
+   "path": [
+    "Youtube",
+    "Bhugol EN",
+    "Shorts",
+    "2026-12-06 We Drained the Ocean Around India. Here's What It Was Hiding"
+   ],
+   "to": [
+    "Youtube",
+    "Bhugol EN",
+    "Long"
+   ]
+  },
+  {
+   "op": "rename",
+   "path": [
+    "Youtube",
+    "Bhugol Hindi",
+    "Shorts",
+    "2026-12-06 हमन India क चर तरफ क समदर सख दय नच य छप थ"
+   ],
+   "to": "2026-12-06 हमने India के चारों तरफ का समुद्र सुखा दिया नीचे ये छिपा था"
+  },
+  {
+   "op": "move",
+   "path": [
+    "Youtube",
+    "Bhugol Hindi",
+    "Shorts",
+    "2026-12-06 हमने India के चारों तरफ का समुद्र सुखा दिया नीचे ये छिपा था"
+   ],
+   "to": [
+    "Youtube",
+    "Bhugol Hindi",
+    "Long"
+   ]
+  }
+ ],
+ "items": [
+  {
+   "folder": [
+    "Youtube",
+    "Bhugol EN",
+    "Long",
+    "2026-12-06 We Drained the Ocean Around India. Here's What It Was Hiding"
+   ],
+   "files": [
+    {
+     "name": "thumbnail.jpg",
+     "path": "jobs/drivebackup/drain-fix-1206-en-thumb.jpg"
+    },
+    {
+     "name": "thumbnail_yellow_test.jpg",
+     "path": "jobs/drivebackup/drain-fix-1206-en-thumb-y.jpg"
+    }
+   ]
+  },
+  {
+   "folder": [
+    "Youtube",
+    "Bhugol Hindi",
+    "Long",
+    "2026-12-06 हमने India के चारों तरफ का समुद्र सुखा दिया नीचे ये छिपा था"
+   ],
+   "files": [
+    {
+     "name": "thumbnail.jpg",
+     "path": "jobs/drivebackup/drain-fix-1206-hi-thumb.jpg"
+    }
+   ]
+  }
+ ]
+}
