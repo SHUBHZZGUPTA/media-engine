@@ -26,6 +26,7 @@ W = []; off = 0.0; cat = []
 for tid, item, a, b in PARTS:
     wav = f'{ME}/outputs/tts/{tid}/{item}.wav'
     if os.path.exists(f'{PROJ}/vo/{item}.wav'): wav = f'{PROJ}/vo/{item}.wav'   # pitch-matched take (same voice, aligned to part 1's tone)
+    if os.environ.get('NARR_WAV'): wav = os.environ['NARR_WAV']             # dubbed narration already placed on the English timeline (dub_hi.py)
     dur = float(_sp.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', wav], capture_output=True, text=True).stdout)
     pw = []
     for l in open(f"{ME}/outputs/align/{os.environ.get('ALIGN', tid)}/words.txt"):
@@ -34,6 +35,8 @@ for tid, item, a, b in PARTS:
     end = min(dur, pw[-1][1] - off + .35)                 # trim trailing silence of the take
     W += pw; cat.append((wav, end)); off += end + GAP
 DUR = round(W[-1][1] + 2.2, 2)
+ENT = json.load(open(os.environ['EN_TIMES'])) if os.environ.get('EN_TIMES') else None   # dub: keep the English video timing
+if ENT: DUR = ENT['DUR']
 fl = []
 for k, (wav, end) in enumerate(cat):
     fl += ['-i', wav]
@@ -97,6 +100,15 @@ def wt(n, word, occ=1, end=False):
             c += 1
             if c == occ: return tt[k][1] if end else tt[k][0]
     raise SystemExit(f'word {word} not in line {n}')
+if ENT:   # dub: shots and beats keep the English times (3D clips were rendered for them); captions stay on the dubbed words
+    ST = ENT['ST']; st = lambda n: ST[n - L0]
+    def wt(n, word, occ=1, end=False):
+        c = 0
+        for li, tk, a_, b_ in ENT['tok']:
+            if li == n - L0 and norm(word) in tk:
+                c += 1
+                if c == occ: return b_ if end else a_
+        raise SystemExit(f'word {word} not in English line {n}')
 
 # ---------- captions ----------
 caps, cur, ti = [], [], 0
