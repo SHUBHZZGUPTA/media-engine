@@ -1,0 +1,47 @@
+{
+ "id": "bosnia-hi-v1",
+ "script": "gpu/hf3d_render.py",
+ "accelerator": "NvidiaTeslaT4",
+ "internet": true,
+ "timeout_minutes": 60,
+ "wait_minutes": 150,
+ "params": {
+  "name": "bosnia-hi-v1",
+  "src_dir": "bosnia",
+  "page_dir": "hf_hi",
+  "src_parts": [
+   "bosnia.tgz.part00"
+  ],
+  "src_sha256": "bb79762a36535c96e09233a1a3e4dacb18c55804901d9bd7d21ce9f0291e24c6",
+  "dur": 70.78,
+  "fps": 30,
+  "workers": 3,
+  "jpeg_q": 95,
+  "stills": [
+   0,
+   1,
+   12,
+   39,
+   178,
+   196,
+   269,
+   431,
+   508,
+   711,
+   843,
+   908,
+   1087,
+   1236,
+   1335,
+   1446,
+   1550,
+   1718,
+   1831,
+   1926,
+   2045,
+   2121
+  ],
+  "still_every_s": 5,
+  "render_timeout_s": 16000
+ }
+}
