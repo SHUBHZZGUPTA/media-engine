@@ -1,0 +1,13 @@
+{
+ "job": "pawbros-voices-v1",
+ "items": [
+  {
+   "name": "announcer",
+   "ok": true,
+   "model": "gemini-3.8-flash-tts",
+   "mime": "audio/wav",
+   "seconds": 43.69,
+   "took": 6.5
+  }
+ ]
+}
