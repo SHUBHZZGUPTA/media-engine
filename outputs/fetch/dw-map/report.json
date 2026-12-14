@@ -1,0 +1,72 @@
+[
+ {
+  "name": "s2_00.jpg",
+  "ok": true,
+  "bytes": 1269612
+ },
+ {
+  "name": "s2_01.jpg",
+  "ok": true,
+  "bytes": 1419764
+ },
+ {
+  "name": "s2_10.jpg",
+  "ok": true,
+  "bytes": 1383542
+ },
+ {
+  "name": "s2_11.jpg",
+  "ok": false,
+  "error": "IncompleteRead(599903 bytes read, 1141850 more expected)"
+ },
+ {
+  "name": "s2_mid.jpg",
+  "ok": true,
+  "bytes": 4183317
+ },
+ {
+  "name": "place_fl.zip",
+  "ok": true,
+  "bytes": 1019840
+ },
+ {
+  "name": "cousub_ny.zip",
+  "ok": true,
+  "bytes": 735986
+ },
+ {
+  "name": "district.json",
+  "ok": false,
+  "error": "<HTTPError 502: 'Bad Gateway'>"
+ },
+ {
+  "name": "sr_castle.json",
+  "ok": true,
+  "bytes": 61075
+ },
+ {
+  "name": "sr_fire.json",
+  "ok": true,
+  "bytes": 71808
+ },
+ {
+  "name": "sr_aerial.json",
+  "ok": true,
+  "bytes": 433
+ },
+ {
+  "name": "sr_lagoon.json",
+  "ok": true,
+  "bytes": 62367
+ },
+ {
+  "name": "sr_baylake.json",
+  "ok": true,
+  "bytes": 62668
+ },
+ {
+  "name": "sr_epcot.json",
+  "ok": true,
+  "bytes": 65425
+ }
+]
