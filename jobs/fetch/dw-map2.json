@@ -1,0 +1,47 @@
+{
+ "id": "dw-map2",
+ "delay": 2.0,
+ "ua": "media-engine/1.0 (BHUGOL map fetch)",
+ "files": [
+  {
+   "name": "s2_11.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-81.475,28.435,-81.17,28.64&width=2980&height=2280"
+  },
+  {
+   "name": "district.json",
+   "url": "https://overpass.kumi.systems/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A90%5D%3B%28relation%5B%22boundary%22%5D%5B%22name%22~%22Reedy%20Creek%7CTourism%20Oversight%22%5D%3Bway%5B%22boundary%22%5D%5B%22name%22~%22Reedy%20Creek%7CTourism%20Oversight%22%5D%3B%29%3Bout%20geom%3B"
+  },
+  {
+   "name": "district2.json",
+   "url": "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A90%5D%3B%28relation%5B%22boundary%22%5D%5B%22name%22~%22Reedy%20Creek%7CTourism%20Oversight%22%5D%3Bway%5B%22boundary%22%5D%5B%22name%22~%22Reedy%20Creek%7CTourism%20Oversight%22%5D%3B%29%3Bout%20geom%3B"
+  },
+  {
+   "name": "ph_castle.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Cinderella_Castle.jpg/1280px-Cinderella_Castle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "name": "ph_fire.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Reedy_Creek_Fire_Department_%2830143571531%29.jpg/1280px-Reedy_Creek_Fire_Department_%2830143571531%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "name": "ph_baylake.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Bay_Lake%2C_Florida.jpg/1280px-Bay_Lake%2C_Florida.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "name": "ph_baylake2.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Bay_Lake%2C_Florida_-_43192193921.jpg/1280px-Bay_Lake%2C_Florida_-_43192193921.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "name": "ph_epcot.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Spaceship_Earth%2C_Epcot_en_janvier_2022_%284%29.jpg/1280px-Spaceship_Earth%2C_Epcot_en_janvier_2022_%284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "name": "ph_lagoon.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/View_of_Seven_Seas_Lagoon_from_Island_Tower_at_Disney%27s_Polynesian_Resort.jpg/1280px-View_of_Seven_Seas_Lagoon_from_Island_Tower_at_Disney%27s_Polynesian_Resort.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "name": "ph_fire2.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Reedy_Creek_Improvement_District_Fire_Department_Emergency_Services.jpg/1280px-Reedy_Creek_Improvement_District_Fire_Department_Emergency_Services.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  }
+ ]
+}
