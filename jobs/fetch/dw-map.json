@@ -1,0 +1,63 @@
+{
+ "id": "dw-map",
+ "delay": 1.0,
+ "ua": "media-engine/1.0 (BHUGOL map fetch)",
+ "files": [
+  {
+   "name": "s2_00.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-81.78,28.23,-81.475,28.435&width=2980&height=2280"
+  },
+  {
+   "name": "s2_01.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-81.78,28.435,-81.475,28.64&width=2980&height=2280"
+  },
+  {
+   "name": "s2_10.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-81.475,28.23,-81.17,28.435&width=2980&height=2280"
+  },
+  {
+   "name": "s2_11.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-81.475,28.435,-81.17,28.64&width=2980&height=2280"
+  },
+  {
+   "name": "s2_mid.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-82.0,27.90,-80.95,28.95&width=4096&height=4096"
+  },
+  {
+   "name": "place_fl.zip",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2023/shp/cb_2023_12_place_500k.zip"
+  },
+  {
+   "name": "cousub_ny.zip",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2023/shp/cb_2023_36_cousub_500k.zip"
+  },
+  {
+   "name": "district.json",
+   "url": "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A60%5D%3B%28relation%5B%22boundary%22%5D%5B%22name%22~%22Reedy%20Creek%7CTourism%20Oversight%22%5D%3Bway%5B%22boundary%22%5D%5B%22name%22~%22Reedy%20Creek%7CTourism%20Oversight%22%5D%3B%29%3Bout%20geom%3B"
+  },
+  {
+   "name": "sr_castle.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal|ImageDescription&iiurlwidth=1280&format=json&gsrsearch=Cinderella%20Castle%20Magic%20Kingdom"
+  },
+  {
+   "name": "sr_fire.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal|ImageDescription&iiurlwidth=1280&format=json&gsrsearch=Reedy%20Creek%20fire%20department"
+  },
+  {
+   "name": "sr_aerial.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal|ImageDescription&iiurlwidth=1280&format=json&gsrsearch=Walt%20Disney%20World%20aerial"
+  },
+  {
+   "name": "sr_lagoon.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal|ImageDescription&iiurlwidth=1280&format=json&gsrsearch=Seven%20Seas%20Lagoon"
+  },
+  {
+   "name": "sr_baylake.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal|ImageDescription&iiurlwidth=1280&format=json&gsrsearch=Bay%20Lake%20Florida"
+  },
+  {
+   "name": "sr_epcot.json",
+   "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url|size|extmetadata&iiextmetadatafilter=LicenseShortName|Artist|DateTimeOriginal|ImageDescription&iiurlwidth=1280&format=json&gsrsearch=Spaceship%20Earth%20Epcot"
+  }
+ ]
+}
