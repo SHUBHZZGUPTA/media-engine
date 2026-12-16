@@ -1,0 +1,43 @@
+{
+ "id": "nyh-map2",
+ "delay": 1.0,
+ "ua": "media-engine/1.0 (BHUGOL map fetch)",
+ "files": [
+  {
+   "name": "naip_n.jpg",
+   "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-74.095,40.72,-73.985,40.765&bboxSR=4326&imageSR=4326&size=4000,1636&format=jpg&f=image"
+  },
+  {
+   "name": "naip_s.jpg",
+   "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-74.095,40.61,-73.985,40.655&bboxSR=4326&imageSR=4326&size=4000,1636&format=jpg&f=image"
+  },
+  {
+   "name": "aw_34017.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/AREAWATER/tl_2023_34017_areawater.zip"
+  },
+  {
+   "name": "aw_34013.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/AREAWATER/tl_2023_34013_areawater.zip"
+  },
+  {
+   "name": "aw_34039.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/AREAWATER/tl_2023_34039_areawater.zip"
+  },
+  {
+   "name": "aw_36061.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/AREAWATER/tl_2023_36061_areawater.zip"
+  },
+  {
+   "name": "aw_36047.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/AREAWATER/tl_2023_36047_areawater.zip"
+  },
+  {
+   "name": "aw_36085.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/AREAWATER/tl_2023_36085_areawater.zip"
+  },
+  {
+   "name": "aw_34023.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/AREAWATER/tl_2023_34023_areawater.zip"
+  }
+ ]
+}
