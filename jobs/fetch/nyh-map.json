@@ -1,0 +1,27 @@
+{
+ "id": "nyh-map",
+ "delay": 1.0,
+ "ua": "media-engine/1.0 (BHUGOL map fetch)",
+ "files": [
+  {
+   "name": "naip_harbor.jpg",
+   "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-74.095,40.655,-73.985,40.72&bboxSR=4326&imageSR=4326&size=4000,2364&format=jpg&f=image"
+  },
+  {
+   "name": "naip_close.jpg",
+   "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-74.06,40.683,-74.03,40.705&bboxSR=4326&imageSR=4326&size=3000,2200&format=jpg&f=image"
+  },
+  {
+   "name": "s2_ctx.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-74.35,40.45,-73.65,40.95&width=4096&height=2926"
+  },
+  {
+   "name": "cousub_ny.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/COUSUB/tl_2023_36_cousub.zip"
+  },
+  {
+   "name": "cousub_nj.zip",
+   "url": "https://www2.census.gov/geo/tiger/TIGER2023/COUSUB/tl_2023_34_cousub.zip"
+  }
+ ]
+}
