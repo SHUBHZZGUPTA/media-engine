@@ -1,0 +1,83 @@
+{
+ "id": "nodr-map",
+ "delay": 1.0,
+ "ua": "media-engine/1.0 (BHUGOL map fetch)",
+ "files": [
+  {
+   "name": "ctx_w.jpg",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&FORMAT=image/jpeg&LAYERS=BlueMarble_ShadedRelief_Bathymetry&BBOX=-170,30,-129,73&WIDTH=4000&HEIGHT=4195"
+  },
+  {
+   "name": "ctx_e.jpg",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&FORMAT=image/jpeg&LAYERS=BlueMarble_ShadedRelief_Bathymetry&BBOX=-129,30,-88,73&WIDTH=4000&HEIGHT=4195"
+  },
+  {
+   "name": "reg_nwa.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-96.8,48.15,-93.6,50.15&width=2400&height=2300"
+  },
+  {
+   "name": "reg_sup.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-114.2,35.1,-111.2,37.3&width=2800&height=2700"
+  },
+  {
+   "name": "reg_pr.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-124.4,48.0,-121.4,50.0&width=2300&height=2300"
+  },
+  {
+   "name": "reg_utq.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-160,68.8,-145,72.0&width=4000&height=2560"
+  },
+  {
+   "name": "reg_jnu.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-136.4,57.6,-132.4,59.4&width=2400&height=2060"
+  },
+  {
+   "name": "cl_pr.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-123.15,48.94,-122.70,49.12&width=3300&height=2000"
+  },
+  {
+   "name": "cl_utq.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-157.0,71.18,-156.5,71.36&width=1800&height=2000"
+  },
+  {
+   "name": "cl_jnu.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=-134.75,58.20,-134.25,58.45&width=2900&height=2800"
+  },
+  {
+   "name": "cl_nwa.jpg",
+   "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-95.40,49.0,-94.95,49.40&bboxSR=4326&imageSR=4326&size=3000,4000&format=jpg&f=image"
+  },
+  {
+   "name": "cl_sup.jpg",
+   "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-112.76,36.14,-112.66,36.27&bboxSR=4326&imageSR=4326&size=2500,4000&format=jpg&f=image"
+  },
+  {
+   "name": "state.zip",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2023/shp/cb_2023_us_state_500k.zip"
+  },
+  {
+   "name": "county.zip",
+   "url": "https://www2.census.gov/geo/tiger/GENZ2023/shp/cb_2023_us_county_500k.zip"
+  },
+  {
+   "name": "r_nwa.json",
+   "url": "https://router.project-osrm.org/route/v1/driving/-95.314,48.905;-95.06,49.345?overview=full&geometries=geojson"
+  },
+  {
+   "name": "r_pr.json",
+   "url": "https://router.project-osrm.org/route/v1/driving/-123.07,48.985;-122.745,48.993?overview=full&geometries=geojson"
+  },
+  {
+   "name": "r_dalton.json",
+   "url": "https://router.project-osrm.org/route/v1/driving/-147.72,64.84;-148.46,70.20?overview=full&geometries=geojson"
+  },
+  {
+   "name": "o_trail.json",
+   "url": "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A60%5D%3Bway%5B%22name%22~%22Havasupai%7CHualapai%22%5D%2836.10%2C-112.80%2C36.30%2C-112.60%29%3Bout%20geom%3B"
+  },
+  {
+   "name": "o_jnu.json",
+   "url": "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A60%5D%3Bway%5B%22highway%22~%22%5E%28motorway%7Ctrunk%7Cprimary%7Csecondary%7Ctertiary%29%24%22%5D%2858.15%2C-135.10%2C58.90%2C-134.0%29%3Bout%20geom%3B"
+  }
+ ]
+}
