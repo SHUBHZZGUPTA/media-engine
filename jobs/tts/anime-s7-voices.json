@@ -1,0 +1,9 @@
+{
+ "id": "anime-s7-voices",
+ "models": ["gemini-3.1-flash-tts-preview"],
+ "items": [
+  {"name": "ono-staring", "direction": "Anime dub performance. An elderly Japanese chemistry professor, 68, dry, patient, gravelly, unhurried. Neutral English. He is reading papers and does not look up; deadpan, quiet room at 4 a.m. Say only the line.", "speakers": {"Ono": "Algenib"}, "lines": [["Ono", "[dry, deadpan] Staring at it won't make it go any faster."]]},
+  {"name": "mei-might", "direction": "Anime dub performance. A 24-year-old graduate student, exhausted at 4 a.m., stubborn, half asleep, chin on her arms. Neutral English, soft and close to the microphone. Say only the line.", "speakers": {"Mei": "Leda"}, "lines": [["Mei", "[quiet, stubborn, sleepy] It might."]]},
+  {"name": "ono-fine", "direction": "Anime dub performance. An elderly Japanese chemistry professor, 68, dry, patient, gravelly, unhurried. Neutral English. He looks at the flask, a pause, then concedes with the smallest smile in his voice. Say only the line.", "speakers": {"Ono": "Algenib"}, "lines": [["Ono", "[dry, a small sigh, conceding] ...Fine. [amused] It might."]]}
+ ]
+}
