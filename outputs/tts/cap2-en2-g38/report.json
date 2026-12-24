@@ -3,14 +3,11 @@
  "items": [
   {
    "name": "narration_en",
-   "ok": false,
-   "attempts": [
-    {
-     "model": "gemini-3.8-flash-tts",
-     "status": 400,
-     "error": "{\"error\":{\"message\":\"Request contains an invalid argument.\",\"code\":\"invalid_request\"}}"
-    }
-   ]
+   "ok": true,
+   "model": "gemini-3.8-flash-tts",
+   "mime": "audio/wav",
+   "seconds": 58.03,
+   "took": 17.8
   }
  ]
 }
