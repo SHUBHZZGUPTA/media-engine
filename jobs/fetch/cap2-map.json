@@ -1,0 +1,79 @@
+{
+ "id": "cap2-map",
+ "delay": 1.0,
+ "ua": "media-engine/1.0 (BHUGOL map fetch)",
+ "files": [
+  {
+   "name": "wide0.jpg",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&FORMAT=image/jpeg&LAYERS=BlueMarble_ShadedRelief_Bathymetry&BBOX=20,-55,52,65&WIDTH=1600&HEIGHT=6000"
+  },
+  {
+   "name": "wide1.jpg",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&FORMAT=image/jpeg&LAYERS=BlueMarble_ShadedRelief_Bathymetry&BBOX=52,-55,84,65&WIDTH=1600&HEIGHT=6000"
+  },
+  {
+   "name": "wide2.jpg",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&FORMAT=image/jpeg&LAYERS=BlueMarble_ShadedRelief_Bathymetry&BBOX=84,-55,116,65&WIDTH=1600&HEIGHT=6000"
+  },
+  {
+   "name": "wide3.jpg",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&FORMAT=image/jpeg&LAYERS=BlueMarble_ShadedRelief_Bathymetry&BBOX=116,-55,148,65&WIDTH=1600&HEIGHT=6000"
+  },
+  {
+   "name": "wide4.jpg",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&FORMAT=image/jpeg&LAYERS=BlueMarble_ShadedRelief_Bathymetry&BBOX=148,-55,180,65&WIDTH=1600&HEIGHT=6000"
+  },
+  {
+   "name": "ctx_tr.jpg",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&FORMAT=image/jpeg&LAYERS=BlueMarble_ShadedRelief_Bathymetry&BBOX=24,35,38,44&WIDTH=3000&HEIGHT=1930"
+  },
+  {
+   "name": "ctx_nz.jpg",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&FORMAT=image/jpeg&LAYERS=BlueMarble_ShadedRelief_Bathymetry&BBOX=165,-48,180,-33.5&WIDTH=2600&HEIGHT=2510"
+  },
+  {
+   "name": "ctx_kz.jpg",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&FORMAT=image/jpeg&LAYERS=BlueMarble_ShadedRelief_Bathymetry&BBOX=64,39,84,56&WIDTH=3000&HEIGHT=2550"
+  },
+  {
+   "name": "ctx_sl.jpg",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&FORMAT=image/jpeg&LAYERS=BlueMarble_ShadedRelief_Bathymetry&BBOX=78,5,83.5,11&WIDTH=2200&HEIGHT=2400"
+  },
+  {
+   "name": "ctx_mm.jpg",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&FORMAT=image/jpeg&LAYERS=BlueMarble_ShadedRelief_Bathymetry&BBOX=92,14,100,23&WIDTH=2400&HEIGHT=2700"
+  },
+  {
+   "name": "reg_tr.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=27.5,38.6,34.5,41.8&width=3000&height=1370"
+  },
+  {
+   "name": "reg_sl.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=79.4,5.8,82.0,10.0&width=2000&height=3230"
+  },
+  {
+   "name": "reg_mm.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=94.8,16.2,97.6,20.6&width=2000&height=3140"
+  },
+  {
+   "name": "cl_sl.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=79.80,6.82,79.98,6.98&width=2000&height=1780"
+  },
+  {
+   "name": "cl_mm.jpg",
+   "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&bbox=96.05,19.68,96.22,19.86&width=1800&height=1900"
+  },
+  {
+   "name": "countries.zip",
+   "url": "https://naciscdn.org/naturalearth/50m/cultural/ne_50m_admin_0_countries.zip"
+  },
+  {
+   "name": "n_highway.json",
+   "url": "https://nominatim.openstreetmap.org/search?q=Yaza+Htarni+Road%2C+Naypyidaw&format=geojson&polygon_geojson=1&limit=5"
+  },
+  {
+   "name": "n_hluttaw.json",
+   "url": "https://nominatim.openstreetmap.org/search?q=Hluttaw%2C+Naypyidaw&format=geojson&limit=3"
+  }
+ ]
+}
