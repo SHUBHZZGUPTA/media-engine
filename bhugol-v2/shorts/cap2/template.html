@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>BHUGOL 5 more capitals</title>
+<script src="./gsap.min.js"></script>
+<script src="./motion.js"></script>
+<style>
+@font-face { font-family: 'BSD'; font-weight: 900; src: url(assets/bsd900.woff2) format('woff2'); }
+@font-face { font-family: 'BSD'; font-weight: 800; src: url(assets/bsd800.woff2) format('woff2'); }
+@font-face { font-family: 'Arch'; font-weight: 800; src: url(assets/arch800.woff2) format('woff2'); }
+@font-face { font-family: 'Emo'; src: url(assets/emoji.ttf); }
+@font-face { font-family: 'Muk'; font-weight: 800; src: url(assets/muk800.woff2) format('woff2'); }
+:root { --gold: #FFC23A; --white: #F4F8FB; --ink: #03101A; --red: #FF3B30; --sea: #0B3A78; }
+body { margin: 0; background: var(--sea); }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--sea); }
+#stage { position: absolute; inset: 0; }
+.scr { position: absolute; inset: 0; pointer-events: none; }
+#view { position: absolute; inset: 0; perspective: 2200px; perspective-origin: 540px 860px; overflow: hidden; }
+#map { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+#cam img { position: absolute; display: block; }
+#cam svg { position: absolute; left: 0; top: 0; overflow: visible; }
+#sepia { background: #C49A5A; mix-blend-mode: color; opacity: 0; }
+#warm { background: radial-gradient(ellipse 70% 55% at 50% 45%, rgba(255,200,90,.0), rgba(120,70,20,.35)); opacity: 0; }
+#flash { background: #fff; opacity: 0; }
+.emo { position: absolute; left: 0; top: 0; font-family: 'Emo', sans-serif; line-height: 1; opacity: 0; white-space: nowrap; }
+.pin { position: absolute; left: 0; top: 0; opacity: 0; }
+.pin .dot { position: absolute; left: -15px; top: -15px; width: 30px; height: 30px; border-radius: 50%; background: var(--red); border: 6px solid #fff; box-sizing: border-box; box-shadow: 0 4px 10px rgba(0,0,0,.45); }
+.pin .tag { position: absolute; left: 0; bottom: 26px; transform: translateX(-50%); white-space: nowrap; font-family: 'BSD', 'Emo', sans-serif; font-weight: 900; font-size: 52px; letter-spacing: .04em;
+  color: #fff; paint-order: stroke fill; -webkit-text-stroke: 11px #03101A; }
+.ring { position: absolute; left: 0; top: 0; width: 160px; height: 160px; margin: -80px 0 0 -80px; border-radius: 50%; border: 6px solid var(--gold); opacity: 0; box-sizing: border-box; }
+.lab { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; white-space: nowrap; font-family: 'BSD', sans-serif; font-weight: 900; font-size: 50px; letter-spacing: .06em; color: #fff;
+  paint-order: stroke fill; -webkit-text-stroke: 10px #03101A; opacity: 0; }
+.card { position: absolute; left: 0; top: 0; opacity: 0; background: rgba(8,18,34,.86); border: 4px solid rgba(255,255,255,.9); border-radius: 30px; padding: 22px 34px;
+  box-shadow: 0 20px 44px rgba(0,0,0,.55); font-family: 'Arch', 'Emo', sans-serif; font-weight: 800; color: #fff; transform-origin: 50% 50%; }
+.card .lbl { font-size: 32px; letter-spacing: .12em; color: #BFD6EE; }
+.card .big { font-family: 'BSD', 'Emo', sans-serif; font-weight: 900; font-size: 120px; line-height: 1.02; color: var(--gold); }
+.card .big .u { font-size: 64px; color: #fff; margin-left: 10px; }
+.card .chip { display: inline-block; margin-top: 8px; padding: 6px 18px; border-radius: 40px; background: var(--gold); color: #03101A; font-size: 32px; letter-spacing: .08em; }
+.ttl { position: absolute; left: 0; width: 1080px; text-align: center; opacity: 0; white-space: nowrap; font-family: 'BSD', 'Muk', 'Emo', sans-serif; font-weight: 900; color: #fff; line-height: 1;
+  paint-order: stroke fill; -webkit-text-stroke-color: #03101A; }
+.ttl .k { color: var(--gold); }
+.ttl .box { display: inline-block; background: var(--gold); color: #03101A; -webkit-text-stroke-width: 0; padding: 0 .16em; border-radius: 14px; margin-left: .2em; }
+.cl { position: absolute; left: 100px; width: 880px; text-align: center; white-space: nowrap; font-family: 'BSD', 'Muk', 'Emo', sans-serif; font-weight: 900; color: #fff; paint-order: stroke fill;
+  -webkit-text-stroke-color: #02070D; line-height: 1; }
+.cl span { opacity: 0; display: inline-block; white-space: pre; }
+.cap { position: absolute; inset: 0; opacity: 0; }
+.rank { position: absolute; left: 90px; top: 395px; width: 900px; opacity: 0; display: flex; justify-content: space-between; }
+.rk { width: 138px; height: 168px; border-radius: 26px; background: rgba(8,18,34,.86); border: 4px solid #fff; text-align: center; font-family: 'BSD', 'Emo', sans-serif; font-weight: 900; color: #fff; opacity: 0; box-sizing: border-box; }
+.rk .n { font-size: 52px; padding-top: 10px; color: var(--gold); } .rk .f { font-size: 70px; line-height: 80px; } .rk.dim { opacity: 0; border-color: #6c7a88; } .rk.dim .n { color: #8b98a6; }
+.bars { position: absolute; left: 150px; top: 330px; width: 780px; height: 620px; opacity: 0; }
+.bar { position: absolute; bottom: 120px; width: 250px; border-radius: 22px 22px 0 0; border: 5px solid #03101A; box-sizing: border-box; transform-origin: 50% 100%; }
+.bcap { position: absolute; bottom: 20px; width: 330px; text-align: center; font-family: 'BSD', 'Emo', sans-serif; font-weight: 900; font-size: 54px; color: #fff; paint-order: stroke fill; -webkit-text-stroke: 10px #03101A; }
+.bnum { position: absolute; width: 330px; text-align: center; font-family: 'BSD', sans-serif; font-weight: 900; font-size: 84px; color: #fff; paint-order: stroke fill; -webkit-text-stroke: 14px #03101A; }
+.tline { position: absolute; left: 110px; top: 360px; width: 860px; height: 260px; opacity: 0; }
+.tl-track { position: absolute; left: 0; top: 150px; width: 860px; height: 26px; border-radius: 14px; background: rgba(8,18,34,.8); border: 4px solid #fff; box-sizing: border-box; }
+.tl-fill { position: absolute; left: 4px; top: 154px; width: 0; height: 18px; border-radius: 10px; background: linear-gradient(90deg, #FFE08A, #FFB21A); }
+.tl-y { position: absolute; top: 190px; font-family: 'BSD', sans-serif; font-weight: 900; font-size: 64px; color: #fff; paint-order: stroke fill; -webkit-text-stroke: 12px #03101A; }
+.tl-big { position: absolute; left: 0; width: 860px; top: -10px; text-align: center; font-family: 'BSD', sans-serif; font-weight: 900; font-size: 140px; color: var(--gold); paint-order: stroke fill; -webkit-text-stroke: 22px #03101A; }
+.stamp { position: absolute; left: 0; top: 0; opacity: 0; padding: 10px 36px; border: 10px solid var(--red); border-radius: 22px; color: var(--red); font-family: 'BSD', 'Emo', sans-serif; font-weight: 900; font-size: 110px;
+  letter-spacing: .04em; background: rgba(255,255,255,.88); transform-origin: 50% 50%; white-space: nowrap; }
+.vote { position: absolute; top: 380px; width: 430px; height: 200px; border-radius: 34px; opacity: 0; border: 6px solid #03101A; box-sizing: border-box; text-align: center;
+  font-family: 'BSD', 'Emo', sans-serif; font-weight: 900; color: #03101A; box-shadow: 0 14px 0 rgba(3,16,26,.55); }
+.vote .vt { font-size: 66px; padding-top: 16px; } .vote .vf { font-size: 56px; }
+.ball { position: absolute; left: 0; top: 0; width: 300px; height: 300px; opacity: 0; transform-origin: 50% 100%; }
+.bubble { position: absolute; left: 0; top: 0; opacity: 0; padding: 18px 34px; border-radius: 40px; background: #fff; border: 6px solid #03101A; font-family: 'BSD', 'Emo', sans-serif; font-weight: 900;
+  font-size: 64px; color: #03101A; white-space: nowrap; transform-origin: 20% 100%; }
+.bubble:after { content: ''; position: absolute; left: 60px; bottom: -34px; border: 18px solid transparent; border-top: 22px solid #03101A; }
+#badge { position: absolute; left: 34px; top: 1712px; width: 150px; height: 150px; opacity: 0; filter: drop-shadow(0 6px 10px rgba(0,0,0,.5)); }
+.snow { position: absolute; left: 0; top: 0; width: 10px; height: 10px; border-radius: 50%; background: #fff; opacity: 0; }
+.rankb { position: absolute; left: 0; width: 1080px; top: 230px; text-align: center; opacity: 0; font-family: 'BSD', 'Muk', 'Emo', sans-serif; font-weight: 900; color: #fff; line-height: 1; paint-order: stroke fill; -webkit-text-stroke-color: #03101A; }
+.rankb .num { display: inline-block; font-size: 190px; -webkit-text-stroke-width: 0; color: #03101A; background: linear-gradient(#FFE27A,#F6B630); border: 8px solid #03101A; border-radius: 40px; padding: 4px 34px 0; box-shadow: 0 14px 0 rgba(3,16,26,.55); }
+.rankb .nm { font-size: 88px; -webkit-text-stroke-width: 16px; margin-top: 26px; }
+.rankb .st { font-size: 56px; -webkit-text-stroke-width: 11px; color: #BFE3FF; margin-top: 10px; }
+.rpin { position: absolute; left: 0; top: 0; opacity: 0; }
+.rpin .n { position: absolute; left: -36px; top: -36px; width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(#FFE27A,#F6B630); border: 6px solid #03101A; box-sizing: border-box; font-family: 'BSD', sans-serif; font-weight: 900; font-size: 50px; line-height: 60px; text-align: center; color: #03101A; box-shadow: 0 6px 12px rgba(0,0,0,.5); }
+.rider { position: absolute; left: 0; top: 0; font-family: 'Emo'; line-height: 1; opacity: 0; filter: drop-shadow(0 5px 5px rgba(0,0,0,.55)); }
+.coin { position: absolute; left: 0; top: 0; font-family: 'Emo'; font-size: 90px; opacity: 0; }
+.xpin, .spin, .hpin { position: absolute; left: 0; top: 0; opacity: 0; }
+.xpin .x { position: absolute; left: -34px; top: -34px; width: 68px; height: 68px; border-radius: 50%; background: var(--red); border: 6px solid #fff; box-sizing: border-box; box-shadow: 0 5px 12px rgba(0,0,0,.5); }
+.xpin .x:before, .xpin .x:after { content: ''; position: absolute; left: 11px; top: 25px; width: 34px; height: 8px; border-radius: 4px; background: #fff; transform: rotate(45deg); }
+.xpin .x:after { transform: rotate(-45deg); }
+.hpin .h { position: absolute; left: -36px; top: -36px; width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(90deg, var(--red) 50%, #9aa7b4 50%); border: 6px solid #fff; box-sizing: border-box; font-family: 'BSD', sans-serif; font-weight: 900; font-size: 44px; line-height: 60px; text-align: center; color: #fff; box-shadow: 0 5px 12px rgba(0,0,0,.5); }
+.spin .s { position: absolute; left: -50px; top: -54px; font-family: 'Emo'; font-size: 100px; line-height: 1; filter: drop-shadow(0 5px 6px rgba(0,0,0,.6)); }
+.xpin .tag, .spin .tag, .hpin .tag { position: absolute; left: 0; bottom: 48px; transform: translateX(-50%); white-space: nowrap; font-family: 'BSD', 'Emo', sans-serif; font-weight: 900; font-size: 54px; letter-spacing: .04em; color: #fff; paint-order: stroke fill; -webkit-text-stroke: 11px #03101A; }
+.xpin .tag { color: #FFD0D4; } .spin .tag { color: #FFE27A; }
+.pbub { position: absolute; left: 0; top: 0; border-radius: 50%; border: 5px solid rgba(255,255,255,.85); box-sizing: border-box; opacity: 0; }
+.seq { margin-top: 6px; } .sqi { position: relative; font-family: 'BSD', 'Emo', sans-serif; font-weight: 900; font-size: 78px; line-height: 1.12; color: var(--gold); opacity: 0; white-space: nowrap; }
+.sqi .strike { position: absolute; left: -6px; right: -6px; top: 46%; height: 9px; border-radius: 5px; background: var(--red); transform-origin: 0 50%; transform: scaleX(0); }
+.ttl .full { display: inline-block; font-size: 66px; -webkit-text-stroke-width: 0; color: #03101A; background: linear-gradient(#FFE27A,#F6B630); border: 7px solid #03101A; border-radius: 30px; padding: 14px 26px 8px; box-shadow: 0 12px 0 rgba(3,16,26,.55); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="__DUR__">
+  <div id="stage" class="clip" data-start="0" data-duration="__DUR__">
+    <div id="shake" class="scr"><div id="cshake" class="scr">
+      <div id="view"><canvas id="map" width="1080" height="1920"></canvas><div id="cam"></div></div>
+      <div id="sepia" class="scr"></div><div id="warm" class="scr"></div>
+      <div id="world2" class="scr"></div>
+    </div></div>
+    <div id="fx" class="scr"></div>
+    <div id="hud" class="scr"></div>
+    <div id="titles" class="scr"></div>
+    <div id="caps" class="scr"></div>
+    <div id="flash" class="scr"></div>
+    <img id="badge" src="assets/bhugol_badge.png" alt="" />
+  </div>
+</div>
+<script>
+const D = __DATA__;
+const NS = 'http://www.w3.org/2000/svg', $ = id => document.getElementById(id), M = D.map, PT = M.pt;
+const mk = (tag, attrs, parent, ns) => { const e = ns ? document.createElementNS(NS, tag) : document.createElement(tag); for (const k in attrs || {}) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const C = (li, ci, off) => D.C[li + '.' + (ci || 0)] + (off || 0);
+const markup = (txt, el) => { let key = false; txt.split(' ').forEach((w, i) => { let word = w; if (word.startsWith('*')) { key = true; word = word.slice(1); } const end = word.endsWith('*'); if (end) word = word.slice(0, -1);
+  const s = document.createElement('span'); if (key) s.className = 'k'; s.textContent = (i ? ' ' : '') + word; el.appendChild(s); if (end) key = false; }); };
+
+/* ================= map: raster pyramid on a canvas, vectors in an SVG that rides the same camera ================= */
+const VX = 540, VY = 960, SW = 1080;
+const cv = $('map'), g2 = cv.getContext('2d'); g2.imageSmoothingEnabled = true; g2.imageSmoothingQuality = 'high';
+const IMH = mk('div', {}, document.body); IMH.style.cssText = 'position:absolute;left:-99999px;top:0;width:1px;height:1px;overflow:hidden';
+const IMGS = M.layers.map(L => { const im = mk('img', { src: L.src, alt: '' }, IMH); return Object.assign({ im }, L); });
+const cam = $('cam'); Object.assign(cam.style, { width: M.W + 'px', height: M.H + 'px' });
+const svg = mk('svg', { width: M.W, height: M.H, viewBox: `0 0 ${M.W} ${M.H}` }, cam, true);
+const defs = mk('defs', {}, svg, true);
+function drawMap(s) {
+  const z = SW / s.w; g2.setTransform(1, 0, 0, 1, 0, 0); g2.fillStyle = '#0B2E5C'; g2.fillRect(0, 0, 1080, 1920);
+  const vx0 = s.x - VX / z, vy0 = s.y - VY / z, vx1 = s.x + (1080 - VX) / z, vy1 = s.y + (1920 - VY) / z;
+  g2.setTransform(z, 0, 0, z, VX - s.x * z, VY - s.y * z);
+  for (const L of IMGS) { const [x, y, w, h] = L.r; if (x > vx1 || y > vy1 || x + w < vx0 || y + h < vy0) continue;
+    if (L.lvl > 0) { const pxw = w * z; if (pxw < 90) continue; }           // too small on screen to matter
+    if (L.im.complete && L.im.naturalWidth) g2.drawImage(L.im, x, y, w, h); }
+}
+/* ================= camera: smooth zoom-pan (van Wijk & Nuij) between keys ================= */
+const cosh = Math.cosh, sinh = Math.sinh, tanh = Math.tanh;
+function izoom(p0, p1, rho) { rho = rho || 1.35; const [ux0, uy0, w0] = p0, [ux1, uy1, w1] = p1, dx = ux1 - ux0, dy = uy1 - uy0, d2 = dx * dx + dy * dy, r2 = rho * rho, r4 = r2 * r2;
+  if (d2 < 1e-9) { const S = Math.log(w1 / w0) / rho; return t => [ux0 + t * dx, uy0 + t * dy, w0 * Math.exp(rho * t * S)]; }
+  const d1 = Math.sqrt(d2), b0 = (w1 * w1 - w0 * w0 + r4 * d2) / (2 * w0 * r2 * d1), b1 = (w1 * w1 - w0 * w0 - r4 * d2) / (2 * w1 * r2 * d1),
+    q0 = Math.log(Math.sqrt(b0 * b0 + 1) - b0), q1 = Math.log(Math.sqrt(b1 * b1 + 1) - b1), S = (q1 - q0) / rho;
+  return t => { const s = t * S, c0 = cosh(q0), u = w0 / (r2 * d1) * (c0 * tanh(rho * s + q0) - sinh(q0)); return [ux0 + u * dx, uy0 + u * dy, w0 * c0 / cosh(rho * s + q0)]; }; }
+const bez = (x1, y1, x2, y2) => t => { if (t <= 0) return 0; if (t >= 1) return 1; let u = t; for (let i = 0; i < 8; i++) { const x = 3 * (1 - u) * (1 - u) * u * x1 + 3 * (1 - u) * u * u * x2 + u * u * u - t;
+  const dx = 3 * (1 - u) * (1 - u) * x1 + 6 * (1 - u) * u * (x2 - x1) + 3 * u * u * (1 - x2); if (Math.abs(dx) < 1e-6) break; u -= x / dx; u = Math.min(1, Math.max(0, u)); }
+  return 3 * (1 - u) * (1 - u) * u * y1 + 3 * (1 - u) * u * u * y2 + u * u * u; };
+const EASE = { fly: bez(.45, 0, .2, 1), glide: bez(.5, 0, .08, 1), soft: bez(.42, 0, .2, 1) };
+const KEYS = D.cam; const FN = [];
+{ let s = [KEYS[0].x, KEYS[0].y, KEYS[0].w]; for (let i = 1; i < KEYS.length; i++) { const k = KEYS[i], e = [k.x, k.y, k.w];
+    FN[i] = k.mode === 'fly' ? izoom(s, e, k.rho) : (a => t => [a[0] + (e[0] - a[0]) * t, a[1] + (e[1] - a[1]) * t, a[2] * Math.pow(e[2] / a[2], t)])(s.slice()); s = e; } }
+function camAt(t) {
+  let s = { x: KEYS[0].x, y: KEYS[0].y, w: KEYS[0].w }, hold = t;
+  for (let i = 1; i < KEYS.length; i++) { const k = KEYS[i]; if (t < k.at) break; const u = Math.min(1, (t - k.at) / k.dur); const p = FN[i](EASE[k.ease || (k.mode === 'fly' ? 'fly' : 'glide')](u));
+    s = { x: p[0], y: p[1], w: p[2] }; hold = u < 1 ? 0 : t - (k.at + k.dur); }
+  const h = Math.min(hold, 8); s.w *= 1 - h * D.drift;                       // holds keep creeping in (no frozen frames)
+  return s;
+}
+let CS = camAt(0);
+function camApply(s) { if (s.w < M.W) s.x = Math.min(Math.max(s.x, s.w / 2 + 2), M.W - s.w / 2 - 2); CS = s; const z = SW / s.w; drawMap(s); svg.style.setProperty('--iz', (1 / z).toFixed(7)); cam.style.transform = `translate(${VX}px,${VY}px) scale(${z.toFixed(6)}) translate(${(-s.x).toFixed(3)}px,${(-s.y).toFixed(3)}px)`; }
+function proj(wx, wy) { const z = SW / CS.w; return { x: VX + (wx - CS.x) * z, y: VY + (wy - CS.y) * z, z }; }
+
+/* ================= HUD helpers ================= */
+const hud = $('hud'), fx = $('fx');
+function pin(label, flag) { const p = mk('div', { class: 'pin' }, hud); p.innerHTML = `<div class="dot"></div><div class="tag">${flag ? `<span style="font-family:Emo">${flag}</span> ` : ''}${label}</div>`; return p; }
+function lab(txt) { const e = mk('div', { class: 'lab' }, hud); e.textContent = txt; return e; }
+const ANCH = [];
+const ride = (el, key, dx, dy) => ANCH.push({ el, key, dx: dx || 0, dy: dy || 0 });
+const rideFn = (el, fn, dx, dy) => ANCH.push({ el, fn, dx: dx || 0, dy: dy || 0 });
+
+function build() {
+  const tl = gsap.timeline({ paused: true }); const IR = { immediateRender: false }; const MO = BhugolMotion(tl);
+  const evs = []; const ev = (t, kind) => evs.push({ t: +t.toFixed(3), kind });
+  const pop = (el, at, s0, ease) => { tl.fromTo(el, { opacity: 0, scale: s0 || .4 }, { opacity: 1, scale: 1, duration: .45, ease: ease || 'back.out(1.3)', ...IR }, at); };
+  const out = (el, at, d) => tl.to(el, { opacity: 0, duration: d || .3, ease: 'power2.in' }, at);
+  const fadeA = (el, v, at, d) => tl.to(el, { attr: { opacity: v }, duration: d || .4, ...IR }, at);
+  const PUNS = []; const PUN = (at, lv) => { if (PUNS.some(p => Math.abs(p - at) < 5)) { console.log('PUN skipped', at); return; } PUNS.push(at); MO.punch($('cshake'), at, lv || 1.1, .5); ev(at, 'punch'); };
+  MO.driver(0, D.dur, t => { camApply(camAt(t)); for (const a of ANCH) { const w = a.fn ? a.fn(t) : PT[a.key]; if (!w) continue; const q = proj(w[0], w[1]); a.el.style.left = (q.x + a.dx).toFixed(1) + 'px'; a.el.style.top = (q.y + a.dy).toFixed(1) + 'px'; } });
+
+  // ===== cover at frame 0 (= loop seam) =====
+  const cov = mk('div', { class: 'ttl' }, $('titles')); cov.style.top = '170px';
+  cov.innerHTML = D.cover.map((l, i) => `<div style="font-size:${i === 2 ? 150 : 124}px;-webkit-text-stroke-width:${i === 2 ? 22 : 19}px;margin-top:${i ? 6 : 0}px">${l}</div>`).join('');
+  tl.set(cov, { opacity: 1 }, 0); tl.set(cov, { opacity: 0 }, .02);
+  tl.fromTo($('badge'), { opacity: 1 }, { opacity: 1, duration: .1, ...IR }, 0);
+  const softFlash = (at, v) => { tl.to($('flash'), { keyframes: [{ opacity: v || .2, duration: .08 }, { opacity: 0, duration: .75 }] }, at); };
+  const card = (html, x, y) => { const c = mk('div', { class: 'card' }, hud); c.innerHTML = html; tl.set(c, { x, y }, 0); return c; };
+  const QL = (key, txt, at, dx, dy, fs, col) => { const e = lab(txt); e.style.fontSize = (fs || 50) + 'px'; e.style.transform = 'translate(-50%,-50%)'; if (col) e.style.color = col; if (typeof key === 'function') rideFn(e, key, dx, dy); else ride(e, key, dx || 0, dy || 0); pop(e, at, .45, 'back.out(1.25)'); return e; };
+  const QPIN = (p, at) => tl.fromTo(p, { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: .4, ease: 'back.out(1.3)', ...IR }, at);
+  const RANK = (n, name, sub, at, until) => { const r = mk('div', { class: 'rankb' }, $('titles')); r.innerHTML = `<div class="num">#${n}</div><div class="nm">${name}</div>${sub ? `<div class="st">${sub}</div>` : ''}`;
+    tl.fromTo(r, { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: .32, ease: 'power2.out', ...IR }, at); ev(at, 'slam'); out(r, until, .3); return r; };
+  // vector layers (stroke widths stay in screen pixels at any zoom via --iz)
+  const P = (k, a) => { const o = Object.assign({ d: M.paths[k] || '', 'stroke-linejoin': 'round', 'stroke-linecap': 'round', opacity: 0 }, a); const sw = o.sw, da = o.da; delete o.sw; delete o.da; const el = mk('path', o, svg, true);
+    if (sw) el.style.strokeWidth = `calc(${sw}px * var(--iz))`; if (da) el.style.strokeDasharray = da.map(v => `calc(${v}px * var(--iz))`).join(' '); return el; };
+  const line = (k, col, w) => { const u = P(k, { fill: 'none', stroke: '#03101A', sw: w + 7, opacity: 1, pathLength: 1, 'stroke-dasharray': 1, 'stroke-dashoffset': 1 });
+    const l = P(k, { fill: 'none', stroke: col, sw: w, opacity: 1, pathLength: 1, 'stroke-dasharray': 1, 'stroke-dashoffset': 1 }); return [u, l]; };
+  const draw = (pair, at, d) => tl.to(pair, { attr: { 'stroke-dashoffset': 0 }, duration: d, ease: 'power1.inOut', ...IR }, at);
+  const hide = (els, at) => tl.to(els, { attr: { opacity: 0 }, duration: .35, ...IR }, at);
+  // a rider (emoji) that travels along a world path as it is drawn
+  const along = (k, ch, size, at, d, dy) => { const pe = mk('path', { d: M.paths[k], fill: 'none', stroke: 'none' }, svg, true); const Lt = pe.getTotalLength(); const e = mk('div', { class: 'rider' }, fx); e.textContent = ch; e.style.fontSize = size + 'px';
+    e.style.marginLeft = (-size / 2) + 'px'; e.style.marginTop = (-size / 2 + (dy || 0)) + 'px';
+    const st = { u: 0 }; tl.fromTo(st, { u: 0 }, { u: 1, duration: d, ease: 'power1.inOut', ...IR }, at);
+    rideFn(e, () => { if (!Lt) return null; const p = pe.getPointAtLength(Lt * st.u); return [p.x, p.y]; }); tl.fromTo(e, { opacity: 0 }, { opacity: 1, duration: .25, ...IR }, at); return e; };
+
+  // ===== shared helpers for this video =====
+  const CT = {}; ['TUR', 'NZL', 'KAZ', 'LKA', 'MMR'].forEach(a => { CT[a] = P('C_' + a, { fill: '#FFD23A', 'fill-opacity': .16, stroke: '#FFE27A', sw: 3.5 }); });
+  const tint = (a, at, until) => { fadeA(CT[a], 1, at, .5); fadeA(CT[a], 0, until, .4); };
+  const XP = (key, name, at, until) => { const p = mk('div', { class: 'xpin' }, hud); p.innerHTML = `<div class="x"></div><div class="tag">${name}</div>`; ride(p, key);
+    tl.fromTo(p, { opacity: 0, scale: 2.0 }, { opacity: 1, scale: 1, duration: .3, ease: 'power3.out', ...IR }, at); ev(at, 'thud'); out(p, until); return p; };
+  const SP = (key, name, at, until) => { const p = mk('div', { class: 'spin' }, hud); p.innerHTML = `<div class="s">⭐</div><div class="tag">${name}</div>`; ride(p, key);
+    tl.fromTo(p, { opacity: 0, scale: .2, rotation: -40 }, { opacity: 1, scale: 1, rotation: 0, duration: .5, ease: 'back.out(1.7)', ...IR }, at); ev(at, 'sparkle'); out(p, until); return p; };
+  const ARC = (a, b, bend) => { const A = PT[a], B = PT[b], dx = B[0] - A[0], dy = B[1] - A[1], m = [A[0] + dx / 2 - dy * (bend || .25), A[1] + dy / 2 + dx * (bend || .25)];
+    const key = 'A_' + a + b; M.paths[key] = `M${A[0].toFixed(1)},${A[1].toFixed(1)} Q${m[0].toFixed(1)},${m[1].toFixed(1)} ${B[0].toFixed(1)},${B[1].toFixed(1)}`; return key; };
+  // pop text in a card one item at a time (synced to the voice)
+  const COUNT = (el, to, at, o) => { o = o || {}; const fmt = v => (o.prefix || '') + Math.round(v) + (o.suffix || ''); const st = {}; let _v = 0;
+    Object.defineProperty(st, 'v', { get: () => _v, set: v => { _v = v; el.textContent = fmt(v); } }); tl.fromTo(st, { v: 0 }, { v: to, duration: o.dur || 1, ease: 'power3.out', ...IR }, at); tl.set(st, { v: 0 }, Math.max(0, at - .02)); };
+  const cardAt = (html, x, y, at, until) => { const c = card(html, x, y); pop(c, at, .5); ev(at, 'card'); out(c, until); return c; };
+
+  // ===== L0 hook: five rank pins on the wide map =====
+  const h1 = mk('div', { class: 'ttl' }, $('titles')); h1.style.top = '210px'; h1.innerHTML = D.hook;
+  tl.fromTo(h1, { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: .35, ease: 'power3.out', ...IR }, .25); ev(.25, 'slam'); out(h1, C(1, 0, -.15));
+  const RP = []; [['ankara', 5], ['wellington', 4], ['astana', 3], ['kotte', 2], ['naypyidaw', 1]].forEach(([kk, n], i) => { const p = mk('div', { class: 'rpin' }, hud); p.innerHTML = `<div class="n">${n}</div>`; ride(p, kk);
+    tl.fromTo(p, { opacity: 0, scale: .3 }, { opacity: 1, scale: 1, duration: .4, ease: 'back.out(1.5)', ...IR }, C(0, 1, -.1) + i * .16); RP.push(p); });
+  ev(C(0, 1, -.1), 'pop'); RP.forEach(p => out(p, C(1, 0, .1)));
+  PUN(C(0, 1, .35), 1.08);
+
+  // ===== #5 Turkey =====
+  RANK(5, D.t.tr, D.t.tr2, C(1, 0, -.05), C(2, 0, .1)); tint('TUR', C(1, 0, .2), C(3, 0, -.1));
+  const xI = XP('istanbul', D.t.istanbul, C(1, 1, 0), C(3, 0, -.1));
+  const sA = SP('ankara', D.t.ankara, C(1, 2, .05), C(3, 0, -.1));
+  const aTR = line(ARC('istanbul', 'ankara', .18), '#FFD23A', 7); draw(aTR, C(1, 2, -.1), 1.0); ev(C(1, 2, -.1), 'whoosh');
+  // population bubbles: Istanbul ~2.7x Ankara (area to scale)
+  const bub = (key, r, col, dx, dy) => { const b = mk('div', { class: 'pbub' }, hud); Object.assign(b.style, { width: 2 * r + 'px', height: 2 * r + 'px', marginLeft: -r + 'px', marginTop: -r + 'px', background: col }); ride(b, key, dx || 0, dy || 0); return b; };
+  const bI = bub('istanbul', 165, 'rgba(255,59,48,.42)'), bA = bub('ankara', 100, 'rgba(255,210,58,.5)');
+  tl.fromTo([bI, bA], { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: .6, ease: 'back.out(1.4)', stagger: .15, ...IR }, C(2, 0, .1)); ev(C(2, 0, .1), 'pop');
+  const c3 = cardAt(`<div class="lbl">ISTANBUL vs ANKARA</div><div class="big"><span class="n">≈3×</span><span class="u">${D.t.bigger}</span></div>`, 210, 300, C(2, 0, .3), C(2, 1, -.05));
+  COUNT(c3.querySelector('.n'), 3, C(2, 0, .45), { dur: .8, prefix: '≈', suffix: '×' });
+  out([bI, bA], C(2, 1, .2));
+  const c23 = cardAt(`<div class="lbl">${D.t.capital}</div><div class="big"><span class="n">1923</span><span class="u">🏛️</span></div>`, 230, 300, C(2, 1, .35), C(3, 0, -.1));
+  hide(aTR, C(3, 0, -.1));
+
+  // ===== #4 New Zealand =====
+  RANK(4, D.t.nz, D.t.nz2, C(3, 0, -.05), C(4, 0, -.2)); tint('NZL', C(3, 0, .3), C(5, 0, -.1));
+  XP('auckland', D.t.auckland, C(3, 1, 0), C(4, 0, -.1));
+  SP('wellington', D.t.wellington, C(3, 2, .05), C(5, 0, -.1));
+  const aNZ = line(ARC('auckland', 'wellington', -.2), '#FFD23A', 7); draw(aNZ, C(3, 2, -.1), 1.0); ev(C(3, 2, -.1), 'whoosh');
+  cardAt(`<div class="lbl">${D.t.moved}</div><div class="big"><span class="n">1865</span><span class="u">🚚</span></div>`, 230, 300, C(4, 0, .05), C(4, 1, .1));
+  const lMid = QL('wellington', D.t.middle, C(4, 0, .9), 0, 110, 54, '#FFF2B0'); ev(C(4, 0, .9), 'card'); out(lMid, C(5, 0, -.1));
+  const aB = ARC('christchurch', 'wellington', .22); const boat = along(aB, '⛵', 84, C(4, 1, -.05), 2.0, -10); ev(C(4, 1, -.05), 'whoosh'); out(boat, C(5, 0, -.1));
+  hide(aNZ, C(5, 0, -.1));
+
+  // ===== #3 Kazakhstan =====
+  RANK(3, D.t.kz, D.t.kz2, C(5, 0, -.05), C(6, 0, -.25)); tint('KAZ', C(5, 0, .3), C(7, 0, .1));
+  XP('almaty', D.t.almaty, C(5, 1, 0), C(6, 0, .2));
+  const sAs = SP('astana', D.t.astana, C(5, 2, .05), C(7, 0, .1));
+  const aKZ = line(ARC('almaty', 'astana', .2), '#FFD23A', 7); draw(aKZ, C(5, 2, -.1), 1.0); ev(C(5, 2, -.1), 'whoosh'); hide(aKZ, C(6, 0, .2));
+  // name sequence: AKMOLA -> ASTANA -> NUR-SULTAN -> ASTANA (each lands on its word, older names cross out)
+  const WT = (li, ci, idx) => { const ch = D.chunks.find(c => Math.abs(c.sn - (C(li, ci) - .06)) < .02); if (!ch) return C(li, ci); const i = idx < 0 ? ch.wt.length + idx : idx; return ch.wt[Math.max(0, Math.min(i, ch.wt.length - 1))]; };
+  const NAMES = [['AKMOLA', WT(6, 0, -1)], ['ASTANA', WT(6, 1, 0)], ['NUR-SULTAN', WT(6, 1, 1)], ['ASTANA ✅', WT(6, 2, D.lang === 'hi' ? -1 : 1)]];
+  const sq = card(`<div class="lbl">${D.t.names}</div><div class="seq"></div>`, 250, 290); pop(sq, NAMES[0][1] - .12, .5); ev(NAMES[0][1] - .12, 'card'); out(sq, C(7, 0, .1));
+  const SQ = sq.querySelector('.seq'); NAMES.forEach(([n, t], i) => { const r = mk('div', { class: 'sqi' }, SQ); r.textContent = n; tl.fromTo(r, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: .3, ease: 'power3.out', ...IR }, t); ev(t, 'card');
+    if (i < 3) tl.to(r, { opacity: .45, duration: .25, ...IR }, NAMES[i + 1][1]); if (i < 3) tl.fromTo(r.appendChild(mk('div', { class: 'strike' })), { scaleX: 0 }, { scaleX: 1, duration: .25, ...IR }, NAMES[i + 1][1]); });
+
+  // ===== open loop 2 =====
+  const lTop = mk('div', { class: 'ttl' }, $('titles')); lTop.style.top = '260px'; lTop.innerHTML = D.top2;
+  tl.fromTo(lTop, { opacity: 0, scale: 1.2 }, { opacity: 1, scale: 1, duration: .32, ease: 'power2.out', ...IR }, C(7, 1, -.1)); ev(C(7, 1, -.1), 'slam'); out(lTop, C(8, 0, -.1)); PUN(C(7, 1, .05), 1.1);
+
+  // ===== #2 Sri Lanka =====
+  RANK(2, D.t.sl, D.t.sl2, C(8, 0, -.05), C(8, 1, .2)); tint('LKA', C(8, 0, .3), C(8, 3, .3));
+  const hC = mk('div', { class: 'hpin' }, hud); hC.innerHTML = `<div class="h">½</div><div class="tag">${D.t.colombo}</div>`; ride(hC, 'colombo');
+  tl.fromTo(hC, { opacity: 0, scale: 2 }, { opacity: 1, scale: 1, duration: .3, ease: 'power3.out', ...IR }, C(8, 1, 0)); ev(C(8, 1, 0), 'thud');
+  cardAt(`<div class="lbl">COLOMBO</div><div class="big"><span class="n">½</span><span class="u">${D.t.half}</span></div>`, 200, 300, C(8, 1, .6), C(8, 2, .1));
+  SP('kotte', D.t.kotte, C(8, 3, .05), C(10, 0, -.1));
+  const aSL = line(ARC('colombo', 'kotte', .3), '#FFD23A', 6); draw(aSL, C(8, 3, -.1), .9); hide(aSL, C(10, 0, -.1)); out(hC, C(10, 0, -.1));
+  const lFull = mk('div', { class: 'ttl' }, $('titles')); lFull.style.top = '300px'; lFull.innerHTML = `<div class="full">${D.t.full}</div>`;
+  tl.fromTo(lFull, { opacity: 0, scale: 1.15 }, { opacity: 1, scale: 1, duration: .35, ease: 'power2.out', ...IR }, C(8, 3, -.05)); ev(C(8, 3, -.05), 'slam'); out(lFull, C(10, 0, -.15));
+  const lTry = mk('div', { class: 'ttl' }, $('titles')); lTry.style.top = '470px'; lTry.innerHTML = `<div style="font-size:92px;-webkit-text-stroke-width:16px">${D.t.try}</div>`;
+  tl.fromTo(lTry, { opacity: 0, scale: .6, rotation: -6 }, { opacity: 1, scale: 1, rotation: -3, duration: .4, ease: 'back.out(1.6)', ...IR }, C(9, 1, -.05)); ev(C(9, 1, -.05), 'card'); out(lTry, C(10, 0, -.15));
+  MO.punch($('cshake'), C(9, 1, .1), 1.06, .4);
+
+  // ===== #1 Myanmar =====
+  RANK(1, D.t.mm, D.t.mm2, C(10, 0, -.05), Math.min(C(10, 2, .6), C(11, 0, -.2))); softFlash(C(10, 0, -.05), .18); ev(C(10, 0, -.05), 'boom'); PUN(C(10, 0, .1), 1.12); tint('MMR', C(10, 0, .3), C(11, 1, .5));
+  XP('yangon', D.t.yangon, C(10, 1, 0), C(11, 1, .2));
+  const sN = SP('naypyidaw', D.t.naypyidaw, C(10, 2, .05), C(12, 0, -.2));
+  const aMM = line(ARC('yangon', 'naypyidaw', .2), '#FFD23A', 7); draw(aMM, C(10, 2, -.1), 1.0); ev(C(10, 2, -.1), 'whoosh'); hide(aMM, C(11, 1, .3));
+  cardAt(`<div class="lbl">${D.t.moved}</div><div class="big"><span class="n">2005</span><span class="u">🏛️</span></div>`, 230, 300, C(11, 0, .1), C(11, 1, -.05));
+  cardAt(`<div class="lbl">${D.t.notice}</div><div class="big"><span class="n">1</span><span class="u">DAY ⏰</span></div>`, 250, 300, C(11, 1, .1), C(12, 0, -.1));
+  const truck = along(ARC('yangon', 'naypyidaw', .2), '🚚', 80, C(11, 1, 0), 1.6, -10); ev(C(11, 1, 0), 'whoosh'); out(truck, C(12, 0, -.2));
+  // the 20-lane road, close up
+  const HWb = P('HW', { fill: 'none', stroke: '#FFD23A', sw: 30, opacity: 0, 'stroke-opacity': .32 }); fadeA(HWb, 1, C(12, 0, .4), .5); fadeA(HWb, 0, C(13, 0, .4), .4);
+  const c20 = cardAt(`<div class="lbl">🛣️ ${D.t.lanes}</div><div class="big"><span class="n">0</span></div>`, 330, 300, C(12, 0, .3), C(12, 1, .2));
+  COUNT(c20.querySelector('.n'), 20, C(12, 0, .45), { dur: .9 });
+  const car = along('HW', '🚗', 70, C(12, 1, -.1), 2.4, -6); out(car, C(13, 0, .5));
+  const lNC = QL('hw', D.t.nocars, C(12, 1, .5), 0, -170, 60, '#FFF2B0'); ev(C(12, 1, .5), 'card'); out(lNC, C(13, 0, .4));
+
+  // ===== captions =====
+  const CAPS = D.chunks.map(c => { const g = mk('div', { class: 'cap' }, $('caps')); const d = mk('div', { class: 'cl' }, g); markup(c.txt, d); return { c, g, d, words: [...g.querySelectorAll('span')] }; });
+  for (const K of CAPS) { let fs = 96; K.g.style.opacity = 1; K.d.style.fontSize = '96px'; const w = K.d.scrollWidth; if (w > 860) fs = 96 * 860 / w; K.g.style.opacity = 0;
+    Object.assign(K.d.style, { fontSize: fs.toFixed(1) + 'px', webkitTextStrokeWidth: (fs * .17).toFixed(1) + 'px', top: (1390 - fs * .5).toFixed(1) + 'px' }); }
+  for (const K of CAPS) { const c = K.c; tl.set(K.g, { opacity: 1 }, c.sn); tl.set(K.g, { opacity: 0 }, c.en);
+    tl.fromTo(K.g, { scale: .9, transformOrigin: '540px 1390px' }, { scale: 1, duration: .2, ease: 'power3.out', ...IR }, c.sn);
+    MO.karaoke(K.words, c.wt, w => w.classList.contains('k'));
+    K.words.forEach((w, i) => { if (w.classList.contains('k')) MO.sweep(w, c.wt[Math.min(i, c.wt.length - 1)]); }); }
+  window.__EVS = evs;
+  return tl;
+}
+window.__timelines = window.__timelines || {};
+document.fonts.ready.then(() => { window.__timelines['main'] = build(); });
+</script>
+</body>
+</html>
