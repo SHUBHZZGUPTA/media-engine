@@ -1,0 +1,29 @@
+{
+ "job": "anime-s7-voices",
+ "items": [
+  {
+   "name": "ono-staring",
+   "ok": true,
+   "model": "gemini-3.1-flash-tts-preview",
+   "mime": "audio/l16; rate=24000; channels=1",
+   "seconds": 4.24,
+   "took": 3.2
+  },
+  {
+   "name": "mei-might",
+   "ok": true,
+   "model": "gemini-3.1-flash-tts-preview",
+   "mime": "audio/l16; rate=24000; channels=1",
+   "seconds": 2.88,
+   "took": 2.7
+  },
+  {
+   "name": "ono-fine",
+   "ok": true,
+   "model": "gemini-3.1-flash-tts-preview",
+   "mime": "audio/l16; rate=24000; channels=1",
+   "seconds": 6.16,
+   "took": 4.1
+  }
+ ]
+}
