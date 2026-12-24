@@ -1,0 +1,176 @@
+{
+ "id": "anime-s7-a",
+ "script": "gpu/anime_worker.py",
+ "accelerator": "NvidiaTeslaT4",
+ "internet": true,
+ "timeout_minutes": 150,
+ "wait_minutes": 170,
+ "params": {
+  "hours": 2.2,
+  "items": [
+   {
+    "id": "char-mei-v1",
+    "kind": "image",
+    "prompt": "Character design sheet for a slice-of-life anime. Contemporary slice-of-life TV anime with theatrical polish: natural adult proportions and understated faces, clean confident lineart, soft two-tone cel shading, hand-painted backgrounds with observed detail: glassware, black lab benches, steel taps, cables, stacked paper. One warm desk lamp (#e8b46a) against cold blue pre-dawn window light (#3a5675), turning pale gold (#f0d9a8) at dawn. Light clearly falls on faces, hands and objects from a named source. Composed like a film still. Not moe, not chibi, not glossy, not 3D, not photorealistic. No text, letters, numbers, logos, labels, symbols, signs, subtitles, signatures or watermarks anywhere in the image.\n\nThe character: MEI, a 24-year-old Japanese woman, a chemistry graduate student, an adult with adult proportions. Fair skin, an ordinary, likeable, sleepy face with dark-brown eyes and faint shadows under them. Shoulder-length black hair in a loose low ponytail with a few strands escaping. Outfit: a plain white lab coat, unbuttoned, sleeves pushed to the elbows, over a plain mustard-yellow sweater, dark jeans, plain white sneakers. Average height, slim.\n\nExpressions: tired and stubborn with her mouth closed, a small private smile, wide-eyed and breathless. Layout on a plain light-grey background: full-body front, three-quarter, profile and back views in a row on the left two thirds; on the right, a large front-view head close-up and three expressions. Same outfit in every view, relaxed standing pose, whole silhouette inside the frame with margins, consistent scale. No text, labels, name tags, colour swatches, numbers, logos or watermarks; no extra characters; no photoreal rendering.",
+    "w": 1344,
+    "h": 768,
+    "seeds": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "char-ono-v1",
+    "kind": "image",
+    "prompt": "Character design sheet for a slice-of-life anime. Contemporary slice-of-life TV anime with theatrical polish: natural adult proportions and understated faces, clean confident lineart, soft two-tone cel shading, hand-painted backgrounds with observed detail: glassware, black lab benches, steel taps, cables, stacked paper. One warm desk lamp (#e8b46a) against cold blue pre-dawn window light (#3a5675), turning pale gold (#f0d9a8) at dawn. Light clearly falls on faces, hands and objects from a named source. Composed like a film still. Not moe, not chibi, not glossy, not 3D, not photorealistic. No text, letters, numbers, logos, labels, symbols, signs, subtitles, signatures or watermarks anywhere in the image.\n\nThe character: PROFESSOR ONO, a 68-year-old Japanese man, clearly elderly, a chemistry professor. Thin and slightly stooped, long hands. A long, lined, patient face, heavy eyelids, thick white eyebrows, a neat short white moustache, white hair combed back. Outfit: a plain grey wool cardigan over a white shirt with the sleeves rolled once, dark trousers, brown leather shoes. Prop shown beside him: one plain white tea cup with no handle.\n\nExpressions: dry and unimpressed, looking down over an imaginary pair of glasses, the smallest smile under his moustache. Layout on a plain light-grey background: full-body front, three-quarter, profile and back views in a row on the left two thirds; on the right, a large front-view head close-up and three expressions. Same outfit in every view, relaxed standing pose, whole silhouette inside the frame with margins, consistent scale. No text, labels, name tags, colour swatches, numbers, logos or watermarks; no extra characters; no photoreal rendering.",
+    "w": 1344,
+    "h": 768,
+    "seeds": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "loc-lab-v1",
+    "kind": "image",
+    "prompt": "Location painting for a slice-of-life anime. Contemporary slice-of-life TV anime with theatrical polish: natural adult proportions and understated faces, clean confident lineart, soft two-tone cel shading, hand-painted backgrounds with observed detail: glassware, black lab benches, steel taps, cables, stacked paper. One warm desk lamp (#e8b46a) against cold blue pre-dawn window light (#3a5675), turning pale gold (#f0d9a8) at dawn. Light clearly falls on faces, hands and objects from a named source. Composed like a film still. Not moe, not chibi, not glossy, not 3D, not photorealistic. No text, letters, numbers, logos, labels, symbols, signs, subtitles, signatures or watermarks anywhere in the image.\n\nThe location: a long, narrow old university chemistry lab at 4 a.m., seen in one wide 16:9 view from the side, no people. One long aisle runs from the left of the frame to the right between two rows of black-topped lab benches with steel taps, glassware racks and stacked papers. At the left end, one bench lit by a single warm desk lamp, with a small round glass flask of clear liquid on a metal stand under it. At the right end, under tall windows showing a cold blue pre-dawn sky, a cluttered old wooden desk with a white tea cup and piles of paper. The rest of the room in deep soft blue shadow. Plain unmarked glassware and walls: no text, no labels, no posters, no signs anywhere.",
+    "w": 1344,
+    "h": 768,
+    "seeds": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "kf-lab",
+    "kind": "image",
+    "prompt": "Contemporary slice-of-life TV anime with theatrical polish: natural adult proportions and understated faces, clean confident lineart, soft two-tone cel shading, hand-painted backgrounds with observed detail: glassware, black lab benches, steel taps, cables, stacked paper. One warm desk lamp (#e8b46a) against cold blue pre-dawn window light (#3a5675), turning pale gold (#f0d9a8) at dawn. Light clearly falls on faces, hands and objects from a named source. Composed like a film still. Not moe, not chibi, not glossy, not 3D, not photorealistic. No text, letters, numbers, logos, labels, symbols, signs, subtitles, signatures or watermarks anywhere in the image. Hand-drawn anime film still, one painted image with the character and the world drawn together. Wide side view of the lab from image 2 at 4 a.m. In the left third of the frame the young woman from image 1, the same face, loose ponytail, white lab coat and mustard sweater, sits on a stool at the lamp-lit bench with her chin resting on her folded arms, in profile facing left, her eyes on the small round flask of clear liquid on its stand a hand's width from her face. Warm lamp light on her face and arms. To the right, the long dark aisle between the benches leads to the far desk under the blue windows, too far away to see anyone there. No other people, no text.",
+    "refs": [
+     "char-mei-v1",
+     "loc-lab-v1"
+    ],
+    "w": 1344,
+    "h": 768,
+    "seeds": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "kf-mei",
+    "kind": "image",
+    "prompt": "Contemporary slice-of-life TV anime with theatrical polish: natural adult proportions and understated faces, clean confident lineart, soft two-tone cel shading, hand-painted backgrounds with observed detail: glassware, black lab benches, steel taps, cables, stacked paper. One warm desk lamp (#e8b46a) against cold blue pre-dawn window light (#3a5675), turning pale gold (#f0d9a8) at dawn. Light clearly falls on faces, hands and objects from a named source. Composed like a film still. Not moe, not chibi, not glossy, not 3D, not photorealistic. No text, letters, numbers, logos, labels, symbols, signs, subtitles, signatures or watermarks anywhere in the image. Hand-drawn anime film still, one painted image with the character and the world drawn together. Close-up of the young woman from image 1, the same face and loose ponytail, chin on her folded arms in the white lab coat sleeves, in three-quarter view facing LEFT, sharp, in the right half of the frame. Her tired eyes are fixed on the round glass flask of clear liquid, soft and out of focus at the LEFT edge of the frame. Her mouth is closed. Warm desk lamp light from above and to the left, the dark lab of image 2 soft behind her. No other people, no text.",
+    "refs": [
+     "char-mei-v1",
+     "loc-lab-v1"
+    ],
+    "w": 1344,
+    "h": 768,
+    "seeds": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "kf-flask",
+    "kind": "image",
+    "prompt": "Contemporary slice-of-life TV anime with theatrical polish: natural adult proportions and understated faces, clean confident lineart, soft two-tone cel shading, hand-painted backgrounds with observed detail: glassware, black lab benches, steel taps, cables, stacked paper. One warm desk lamp (#e8b46a) against cold blue pre-dawn window light (#3a5675), turning pale gold (#f0d9a8) at dawn. Light clearly falls on faces, hands and objects from a named source. Composed like a film still. Not moe, not chibi, not glossy, not 3D, not photorealistic. No text, letters, numbers, logos, labels, symbols, signs, subtitles, signatures or watermarks anywhere in the image. Hand-drawn anime film still, one painted image. Close-up of the small round glass flask on its metal stand on the black bench from image 1, in the centre of the frame, filled two thirds with perfectly clear, still liquid. Warm lamp light from above makes one soft highlight on the glass and a small warm reflection on the bench. Behind it the dark lab is a soft blue blur. No people, no hands, no text, no labels on the glass.",
+    "refs": [
+     "loc-lab-v1"
+    ],
+    "w": 1344,
+    "h": 768,
+    "seeds": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "kf-flask-blue",
+    "kind": "image",
+    "prompt": "The same image with exactly the same framing, the same glass, stand, bench, highlight and lamp light. The only change: the liquid is now a deep, saturated cobalt blue from the bottom to the surface. It is coloured, not lit: no glow, no light coming from it. Nothing else changes. No text.",
+    "refs": [
+     "kf-flask"
+    ],
+    "w": 1344,
+    "h": 768,
+    "seeds": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "kf-dash",
+    "kind": "image",
+    "prompt": "Contemporary slice-of-life TV anime with theatrical polish: natural adult proportions and understated faces, clean confident lineart, soft two-tone cel shading, hand-painted backgrounds with observed detail: glassware, black lab benches, steel taps, cables, stacked paper. One warm desk lamp (#e8b46a) against cold blue pre-dawn window light (#3a5675), turning pale gold (#f0d9a8) at dawn. Light clearly falls on faces, hands and objects from a named source. Composed like a film still. Not moe, not chibi, not glossy, not 3D, not photorealistic. No text, letters, numbers, logos, labels, symbols, signs, subtitles, signatures or watermarks anywhere in the image. Film still from a fast tracking shot, one painted image with the character and the world drawn together. The young woman from image 1 alone, the same face, loose ponytail, white lab coat and mustard sweater, sprinting from left to right in pure side view down the aisle of the lab from image 2, in the centre of the frame, seen from the waist up. Mid-stride, leaning forward, her right hand holding the round flask of deep blue liquid tight against her chest, her left arm pumping, her lab coat and ponytail flying back, eyes wide. The camera travels beside her at her speed, so the bench edges and glassware in the near foreground are smeared into horizontal motion-blur streaks and the far wall is softly streaked, while she stays sharp. The first pale light of dawn from the windows ahead of her on her face. No other people, no text.",
+    "refs": [
+     "char-mei-v1",
+     "loc-lab-v1"
+    ],
+    "w": 1344,
+    "h": 768,
+    "seeds": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "kf-ono",
+    "kind": "image",
+    "prompt": "Contemporary slice-of-life TV anime with theatrical polish: natural adult proportions and understated faces, clean confident lineart, soft two-tone cel shading, hand-painted backgrounds with observed detail: glassware, black lab benches, steel taps, cables, stacked paper. One warm desk lamp (#e8b46a) against cold blue pre-dawn window light (#3a5675), turning pale gold (#f0d9a8) at dawn. Light clearly falls on faces, hands and objects from a named source. Composed like a film still. Not moe, not chibi, not glossy, not 3D, not photorealistic. No text, letters, numbers, logos, labels, symbols, signs, subtitles, signatures or watermarks anywhere in the image. Hand-drawn anime film still, one painted image with the character and the world drawn together. Medium shot of the old man from image 1, the same lined face, white moustache and grey cardigan, sitting at the cluttered wooden desk at the end of the lab from image 2, in the right half of the frame, in three-quarter view facing left, a white tea cup in his right hand. On the desk in front of him stands the round flask of deep blue liquid, just set down: a young woman's hand in a white lab-coat sleeve enters from the left edge of the frame and still holds it. He looks down at the flask with a dry, unreadable face, mouth closed. Behind him the tall window shows the first pale gold dawn. Five fingers on each hand. No other people, no text.",
+    "refs": [
+     "char-ono-v1",
+     "loc-lab-v1"
+    ],
+    "w": 1344,
+    "h": 768,
+    "seeds": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "v-lab",
+    "kind": "video",
+    "prompt": "Contemporary slice-of-life TV anime with theatrical polish: natural adult proportions and understated faces, clean confident lineart, soft two-tone cel shading, hand-painted backgrounds with observed detail: glassware, black lab benches, steel taps, cables, stacked paper. One warm desk lamp (#e8b46a) against cold blue pre-dawn window light (#3a5675), turning pale gold (#f0d9a8) at dawn. Light clearly falls on faces, hands and objects from a named source. Composed like a film still. Not moe, not chibi, not glossy, not 3D, not photorealistic. No text, letters, numbers, logos, labels, symbols, signs, subtitles, signatures or watermarks anywhere in the image. The same young woman in the same lab as in the image, on-model, ONE CONTINUOUS TAKE with no cuts. She stays still with her chin on her arms, breathing slowly, and blinks once, slowly. Her mouth stays closed. The liquid in the flask stays clear and still. Dust drifts in the lamp light. The light does not change at all: the windows stay the same deep blue pre-dawn for the whole take, the room stays dark, and the only warm light is the desk lamp. No new objects, no other people, no text. Camera: locked-off wide shot, a tripod camera with no movement",
+    "image": "kf-lab",
+    "frames": 49,
+    "seeds": [
+     1
+    ]
+   },
+   {
+    "id": "v-dash",
+    "kind": "video",
+    "prompt": "Contemporary slice-of-life TV anime with theatrical polish: natural adult proportions and understated faces, clean confident lineart, soft two-tone cel shading, hand-painted backgrounds with observed detail: glassware, black lab benches, steel taps, cables, stacked paper. One warm desk lamp (#e8b46a) against cold blue pre-dawn window light (#3a5675), turning pale gold (#f0d9a8) at dawn. Light clearly falls on faces, hands and objects from a named source. Composed like a film still. Not moe, not chibi, not glossy, not 3D, not photorealistic. No text, letters, numbers, logos, labels, symbols, signs, subtitles, signatures or watermarks anywhere in the image. The same young woman as in the image, on-model, alone, ONE CONTINUOUS TAKE with no cuts. She sprints flat out from left to right down the aisle with long strides, her feet pushing off the floor, the flask held tight against her chest, her lab coat and ponytail whipping back. She stays in the centre of the frame because the camera travels with her. The lab rushes past behind her from right to left the entire time: bench edges and glassware whip through the foreground as blurred streaks, the far wall slides past more slowly. No new objects, no other people, no text. Camera: fast lateral tracking shot, the camera travels sideways to the right alongside the runner at her exact speed",
+    "image": "kf-dash",
+    "frames": 61,
+    "seeds": [
+     1
+    ]
+   },
+   {
+    "id": "v-dash-fast",
+    "kind": "video",
+    "model": "fast",
+    "prompt": "Contemporary slice-of-life TV anime with theatrical polish: natural adult proportions and understated faces, clean confident lineart, soft two-tone cel shading, hand-painted backgrounds with observed detail: glassware, black lab benches, steel taps, cables, stacked paper. One warm desk lamp (#e8b46a) against cold blue pre-dawn window light (#3a5675), turning pale gold (#f0d9a8) at dawn. Light clearly falls on faces, hands and objects from a named source. Composed like a film still. Not moe, not chibi, not glossy, not 3D, not photorealistic. No text, letters, numbers, logos, labels, symbols, signs, subtitles, signatures or watermarks anywhere in the image. The same young woman as in the image, on-model, alone, ONE CONTINUOUS TAKE with no cuts. She sprints flat out from left to right down the aisle with long strides, her feet pushing off the floor, the flask held tight against her chest, her lab coat and ponytail whipping back. She stays in the centre of the frame because the camera travels with her. The lab rushes past behind her from right to left the entire time: bench edges and glassware whip through the foreground as blurred streaks, the far wall slides past more slowly. No new objects, no other people, no text. Camera: fast lateral tracking shot, the camera travels sideways to the right alongside the runner at her exact speed",
+    "image": "kf-dash",
+    "frames": 61,
+    "seeds": [
+     1
+    ]
+   },
+   {
+    "id": "score",
+    "kind": "music",
+    "seconds": 14,
+    "bpm": 88,
+    "seeds": [
+     1,
+     2
+    ],
+    "prompt": "quiet Japanese slice-of-life anime score, solo felt piano, small patient figure, late at night, lots of space, then a sudden bright playful run of pizzicato strings, then the same piano warm and resolved, instrumental, no vocals"
+   }
+  ]
+ }
+}
