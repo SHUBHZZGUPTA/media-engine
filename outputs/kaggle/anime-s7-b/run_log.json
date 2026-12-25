@@ -1,0 +1,109 @@
+{
+ "stages": {
+  "imports ready": 51.0,
+  "image model in RAM": 134.5,
+  "image prompts encoded": 187.5,
+  "images done": 1514.3,
+  "music model ready": 1593.4,
+  "music done": 1622.4,
+  "video text encoder ready": 1715.9,
+  "video prompts encoded": 1736.8,
+  "video model turbo ready": 1829.0,
+  "video done": 2409.1,
+  "finished": 2409.7
+ },
+ "items": {
+  "lab-s01-keyframes-mei-half_s1": {
+   "ok": true,
+   "file": "lab-s01-keyframes-mei-half_s1.png",
+   "s": 104.3
+  },
+  "lab-s01-keyframes-mei-half_s2": {
+   "ok": true,
+   "file": "lab-s01-keyframes-mei-half_s2.png",
+   "s": 110.2
+  },
+  "lab-s01-keyframes-mei-open_s1": {
+   "ok": true,
+   "file": "lab-s01-keyframes-mei-open_s1.png",
+   "s": 111.2
+  },
+  "lab-s01-keyframes-mei-open_s2": {
+   "ok": true,
+   "file": "lab-s01-keyframes-mei-open_s2.png",
+   "s": 111.3
+  },
+  "lab-s01-keyframes-mei-blink_s1": {
+   "ok": true,
+   "file": "lab-s01-keyframes-mei-blink_s1.png",
+   "s": 111.2
+  },
+  "lab-s01-keyframes-mei-blink_s2": {
+   "ok": true,
+   "file": "lab-s01-keyframes-mei-blink_s2.png",
+   "s": 111.5
+  },
+  "lab-s01-keyframes-ono-half_s1": {
+   "ok": true,
+   "file": "lab-s01-keyframes-ono-half_s1.png",
+   "s": 111.6
+  },
+  "lab-s01-keyframes-ono-half_s2": {
+   "ok": true,
+   "file": "lab-s01-keyframes-ono-half_s2.png",
+   "s": 111.1
+  },
+  "lab-s01-keyframes-ono-open_s1": {
+   "ok": true,
+   "file": "lab-s01-keyframes-ono-open_s1.png",
+   "s": 111.5
+  },
+  "lab-s01-keyframes-ono-open_s2": {
+   "ok": true,
+   "file": "lab-s01-keyframes-ono-open_s2.png",
+   "s": 111.0
+  },
+  "lab-s01-keyframes-ono-look_s1": {
+   "ok": true,
+   "file": "lab-s01-keyframes-ono-look_s1.png",
+   "s": 110.5
+  },
+  "lab-s01-keyframes-ono-look_s2": {
+   "ok": true,
+   "file": "lab-s01-keyframes-ono-look_s2.png",
+   "s": 111.2
+  },
+  "lab-s01-music_s1": {
+   "ok": true,
+   "file": "lab-s01-music_s1.wav",
+   "s": 14.5
+  },
+  "lab-s01-music_s2": {
+   "ok": true,
+   "file": "lab-s01-music_s2.wav",
+   "s": 14.5
+  },
+  "lab-s01-shots-lab_s1": {
+   "ok": true,
+   "file": "lab-s01-shots-lab_s1.mp4",
+   "s": 579.2
+  }
+ },
+ "diffusers": "0.43.0",
+ "torch": "2.11.0+cu130",
+ "gpus": [
+  "Tesla T4",
+  "Tesla T4"
+ ],
+ "total_s": 2409.7,
+ "video_timing": {
+  "lab-s01-shots-lab_s1": {
+   "denoise_s": 446.4,
+   "decode_s": 131.8,
+   "decode": "fp16",
+   "frames": 97,
+   "size": "1280x704",
+   "steps": 4
+  }
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "job": "anime-s7-b",
+ "kernel": "shubhzzgupta07/me-anime-s7-b",
+ "url": "https://www.kaggle.com/code/shubhzzgupta07/me-anime-s7-b",
+ "gpu_quota_before": {
+  "used_h": 1.51,
+  "remaining_h": 28.49,
+  "total_h": 30.0
+ },
+ "pushed_at": "2026-12-25T01:34:21+00:00",
+ "accelerator": "NvidiaTeslaT4",
+ "version": 1,
+ "status": "COMPLETE",
+ "checked_at": "2026-12-25T02:14:59+00:00",
+ "files": [
+  "lab-s01-keyframes-mei-blink_s1.png",
+  "lab-s01-keyframes-mei-blink_s2.png",
+  "lab-s01-keyframes-mei-half_s1.png",
+  "lab-s01-keyframes-mei-half_s2.png",
+  "lab-s01-keyframes-mei-open_s1.png",
+  "lab-s01-keyframes-mei-open_s2.png",
+  "lab-s01-keyframes-ono-half_s1.png",
+  "lab-s01-keyframes-ono-half_s2.png",
+  "lab-s01-keyframes-ono-look_s1.png",
+  "lab-s01-keyframes-ono-look_s2.png",
+  "lab-s01-keyframes-ono-open_s1.png",
+  "lab-s01-keyframes-ono-open_s2.png",
+  "lab-s01-music_s1.wav",
+  "lab-s01-music_s2.wav",
+  "lab-s01-shots-lab_s1.mp4",
+  "me-anime-s7-b.log",
+  "run_log.json"
+ ],
+ "gpu_quota_after": {
+  "used_h": 2.18,
+  "remaining_h": 27.82,
+  "total_h": 30.0
+ }
+}
