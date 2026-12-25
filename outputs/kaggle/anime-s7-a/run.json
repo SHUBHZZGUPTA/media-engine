@@ -1,0 +1,47 @@
+{
+ "job": "anime-s7-a",
+ "kernel": "shubhzzgupta07/me-anime-s7-a",
+ "url": "https://www.kaggle.com/code/shubhzzgupta07/me-anime-s7-a",
+ "gpu_quota_before": {
+  "used_h": 0.0,
+  "remaining_h": 30.0,
+  "total_h": 30.0
+ },
+ "pushed_at": "2026-12-24T23:49:45+00:00",
+ "accelerator": "NvidiaTeslaT4",
+ "version": 1,
+ "status": "COMPLETE",
+ "checked_at": "2026-12-25T01:20:45+00:00",
+ "files": [
+  "char-mei-v1_s1.png",
+  "char-mei-v1_s2.png",
+  "char-ono-v1_s1.png",
+  "char-ono-v1_s2.png",
+  "kf-dash_s1.png",
+  "kf-dash_s2.png",
+  "kf-flask-blue_s1.png",
+  "kf-flask-blue_s2.png",
+  "kf-flask_s1.png",
+  "kf-flask_s2.png",
+  "kf-lab_s1.png",
+  "kf-lab_s2.png",
+  "kf-mei_s1.png",
+  "kf-mei_s2.png",
+  "kf-ono_s1.png",
+  "kf-ono_s2.png",
+  "loc-lab-v1_s1.png",
+  "loc-lab-v1_s2.png",
+  "me-anime-s7-a.log",
+  "run_log.json",
+  "score_s1.wav",
+  "score_s2.wav",
+  "v-dash-fast_s1.mp4",
+  "v-dash_s1.mp4",
+  "v-lab_s1.mp4"
+ ],
+ "gpu_quota_after": {
+  "used_h": 1.51,
+  "remaining_h": 28.49,
+  "total_h": 30.0
+ }
+}

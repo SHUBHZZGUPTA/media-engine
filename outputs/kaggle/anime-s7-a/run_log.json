@@ -1,0 +1,163 @@
+{
+ "stages": {
+  "imports ready": 70.8,
+  "image model in RAM": 158.7,
+  "image prompts encoded": 220.1,
+  "images done": 2330.9,
+  "music model ready": 2417.5,
+  "music done": 2431.4,
+  "video text encoder ready": 2523.5,
+  "video prompts encoded": 2555.0,
+  "video model turbo ready": 2647.9,
+  "video model fast ready": 4457.9,
+  "video done": 5412.3,
+  "finished": 5413.0
+ },
+ "items": {
+  "char-mei-v1_s1": {
+   "ok": true,
+   "file": "char-mei-v1_s1.png",
+   "s": 58.6
+  },
+  "char-mei-v1_s2": {
+   "ok": true,
+   "file": "char-mei-v1_s2.png",
+   "s": 61.1
+  },
+  "char-ono-v1_s1": {
+   "ok": true,
+   "file": "char-ono-v1_s1.png",
+   "s": 60.9
+  },
+  "char-ono-v1_s2": {
+   "ok": true,
+   "file": "char-ono-v1_s2.png",
+   "s": 60.5
+  },
+  "loc-lab-v1_s1": {
+   "ok": true,
+   "file": "loc-lab-v1_s1.png",
+   "s": 60.9
+  },
+  "loc-lab-v1_s2": {
+   "ok": true,
+   "file": "loc-lab-v1_s2.png",
+   "s": 60.5
+  },
+  "kf-lab_s1": {
+   "ok": true,
+   "file": "kf-lab_s1.png",
+   "s": 163.3
+  },
+  "kf-lab_s2": {
+   "ok": true,
+   "file": "kf-lab_s2.png",
+   "s": 163.5
+  },
+  "kf-mei_s1": {
+   "ok": true,
+   "file": "kf-mei_s1.png",
+   "s": 163.8
+  },
+  "kf-mei_s2": {
+   "ok": true,
+   "file": "kf-mei_s2.png",
+   "s": 163.2
+  },
+  "kf-flask_s1": {
+   "ok": true,
+   "file": "kf-flask_s1.png",
+   "s": 110.4
+  },
+  "kf-flask_s2": {
+   "ok": true,
+   "file": "kf-flask_s2.png",
+   "s": 110.7
+  },
+  "kf-flask-blue_s1": {
+   "ok": true,
+   "file": "kf-flask-blue_s1.png",
+   "s": 110.0
+  },
+  "kf-flask-blue_s2": {
+   "ok": true,
+   "file": "kf-flask-blue_s2.png",
+   "s": 110.5
+  },
+  "kf-dash_s1": {
+   "ok": true,
+   "file": "kf-dash_s1.png",
+   "s": 163.2
+  },
+  "kf-dash_s2": {
+   "ok": true,
+   "file": "kf-dash_s2.png",
+   "s": 163.2
+  },
+  "kf-ono_s1": {
+   "ok": true,
+   "file": "kf-ono_s1.png",
+   "s": 163.3
+  },
+  "kf-ono_s2": {
+   "ok": true,
+   "file": "kf-ono_s2.png",
+   "s": 163.2
+  },
+  "score_s1": {
+   "ok": true,
+   "file": "score_s1.wav",
+   "s": 7.3
+  },
+  "score_s2": {
+   "ok": true,
+   "file": "score_s2.wav",
+   "s": 6.6
+  },
+  "v-lab_s1": {
+   "ok": true,
+   "file": "v-lab_s1.mp4",
+   "s": 777.0
+  },
+  "v-dash_s1": {
+   "ok": true,
+   "file": "v-dash_s1.mp4",
+   "s": 951.9
+  },
+  "v-dash-fast_s1": {
+   "ok": true,
+   "file": "v-dash-fast_s1.mp4",
+   "s": 953.6
+  }
+ },
+ "diffusers": "0.43.0",
+ "torch": "2.11.0+cu130",
+ "gpus": [
+  "Tesla T4",
+  "Tesla T4"
+ ],
+ "total_s": 5413.0,
+ "video_timing": {
+  "v-lab_s1": {
+   "denoise_s": 202.0,
+   "decode_s": 574.5,
+   "frames": 49,
+   "size": "1280x704",
+   "steps": 4
+  },
+  "v-dash_s1": {
+   "denoise_s": 236.7,
+   "decode_s": 714.7,
+   "frames": 61,
+   "size": "1280x704",
+   "steps": 4
+  },
+  "v-dash-fast_s1": {
+   "denoise_s": 239.5,
+   "decode_s": 713.5,
+   "frames": 61,
+   "size": "1280x704",
+   "steps": 4
+  }
+ }
+}
