@@ -5,7 +5,7 @@
 
 Job params: {"items": [...], "hours": 3}. Each item needs a unique "id" and "kind":
   image  prompt, refs: [item id | repo path | https url], w, h, seeds: [..]   -> <id>_s<seed>.png  (refs to an item use its first seed)
-  video  prompt, image: (same as a ref), frames (4k+1), w, h, steps, seeds, model: "turbo" (default) | "fast"  -> <id>_s<seed>.mp4
+  video  prompt, image: (same as a ref), frames (4k+1), w, h, steps, seeds, model: "turbo" (default; "fast" shifted the art style in the 25 Dec test)  -> <id>_s<seed>.mp4
   music  prompt, seconds, bpm, seeds                                          -> <id>_s<seed>.wav
 Each item is isolated: one failure is logged in run_log.json and the rest still run. Images run first, then music, then video.
 
@@ -159,7 +159,8 @@ def images(items):
     def one(it, seed, name):
         w, h = it.get("w", 1344), it.get("h", 768)
         refs = [picture(r) for r in it.get("refs", [])]
-        refs = [r.resize((round(r.width * s) // 16 * 16, round(r.height * s) // 16 * 16), Image.LANCZOS)
+        refs = [r.resize((1280, 720) if abs(r.width / r.height - 16 / 9) < .01 else
+                         (round(r.width * s) // 16 * 16, round(r.height * s) // 16 * 16), Image.LANCZOS)
                 for r in refs for s in [min(1.0, (1024 * 1024 / (r.width * r.height)) ** .5)]]
         im = pipe(image=refs or None, prompt_embeds=embeds[it["id"]], width=w, height=h, guidance_scale=1.0,
                   num_inference_steps=it.get("steps", 4), generator=torch.Generator("cpu").manual_seed(seed)).images[0]
@@ -217,6 +218,21 @@ def video(items):
                                    expand_timesteps=True)
     stamp("video prompts encoded")
 
+    dec = AutoencoderKLWan.from_pretrained(repo, subfolder="vae", torch_dtype=torch.float16).to(G1)
+
+    def decode(z):
+        """fp16 without tiling is several times faster on a T4; fall back when it overflows or does not fit."""
+        for how, vae, tiled in (("fp16", dec, False), ("fp16 tiled", dec, True), ("fp32 tiled", enc, True)):
+            vae.enable_tiling() if tiled else vae.disable_tiling()
+            try:
+                x = vae.decode(z.to(vae.dtype), return_dict=False)[0][0].float()
+                if torch.isfinite(x).all():
+                    return x, how
+            except torch.cuda.OutOfMemoryError:
+                pass
+            free()
+        raise RuntimeError("video decode failed")
+
     def group(which, its):
         if which == "fast":
             tr = WanTransformer3DModel.from_pretrained(repo, subfolder="transformer", torch_dtype=torch.bfloat16)
@@ -241,7 +257,7 @@ def video(items):
             lat = lat.to(G1, torch.float32)
             mean = torch.tensor(enc.config.latents_mean).view(1, enc.config.z_dim, 1, 1, 1).to(lat)
             std = torch.tensor(enc.config.latents_std).view(1, enc.config.z_dim, 1, 1, 1).to(lat)
-            v = enc.decode(lat * std + mean, return_dict=False)[0][0]
+            v, how = decode(lat * std + mean)
             v = ((v.clamp(-1, 1) + 1) * 127.5).round().byte().permute(1, 2, 3, 0).cpu().numpy()
             out = f"{OUT}/{name}.mp4"
             wr = imageio_ffmpeg.write_frames(out, (w, h), fps=24, codec="libx264", macro_block_size=2,
@@ -250,7 +266,7 @@ def video(items):
             for f in v:
                 wr.send(np.ascontiguousarray(f))
             wr.close()
-            log.setdefault("video_timing", {})[name] = {"denoise_s": round(t1 - t, 1), "decode_s": round(time.time() - t1, 1),
+            log.setdefault("video_timing", {})[name] = {"denoise_s": round(t1 - t, 1), "decode_s": round(time.time() - t1, 1), "decode": how,
                                                         "frames": len(v), "size": f"{w}x{h}", "steps": steps}
             free()
             return out

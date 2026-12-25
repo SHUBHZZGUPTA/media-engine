@@ -1,0 +1,119 @@
+{
+  "id": "anime-s7-b",
+  "script": "gpu/anime_worker.py",
+  "accelerator": "NvidiaTeslaT4",
+  "internet": true,
+  "timeout_minutes": 240,
+  "wait_minutes": 260,
+  "params": {
+    "hours": 3.7,
+    "items": [
+      {
+        "id": "lab-s01-keyframes-mei-half",
+        "kind": "image",
+        "prompt": "The same image with exactly the same framing, face, pose, hair, hands, light and background. The only change: her lips are slightly parted, a small narrow open mouth in the middle of a quiet word. Nothing else changes. No text.",
+        "seeds": [
+          1,
+          2
+        ],
+        "refs": [
+          "gpu/anime/anime-s7-b/00c812c023254afb.png"
+        ],
+        "w": 1280,
+        "h": 720
+      },
+      {
+        "id": "lab-s01-keyframes-mei-open",
+        "kind": "image",
+        "prompt": "The same image with exactly the same framing, face, pose, hair, hands, light and background. The only change: her mouth is open, speaking, a simple small dark oval anime mouth. Nothing else changes. No text.",
+        "seeds": [
+          1,
+          2
+        ],
+        "refs": [
+          "gpu/anime/anime-s7-b/00c812c023254afb.png"
+        ],
+        "w": 1280,
+        "h": 720
+      },
+      {
+        "id": "lab-s01-keyframes-mei-blink",
+        "kind": "image",
+        "prompt": "The same image with exactly the same framing, face, pose, hair, hands, light and background. The only change: her eyes are gently closed, simple curved lash lines. Her mouth stays closed. Nothing else changes. No text.",
+        "seeds": [
+          1,
+          2
+        ],
+        "refs": [
+          "gpu/anime/anime-s7-b/00c812c023254afb.png"
+        ],
+        "w": 1280,
+        "h": 720
+      },
+      {
+        "id": "lab-s01-keyframes-ono-half",
+        "kind": "image",
+        "prompt": "The same image with exactly the same framing, face, moustache, glasses, pose, hands, light and background. The only change: under the white moustache his lips are slightly parted in the middle of a quiet word. Nothing else changes. No text.",
+        "seeds": [
+          1,
+          2
+        ],
+        "refs": [
+          "gpu/anime/anime-s7-b/52bedd50e8b6d930.png"
+        ],
+        "w": 1280,
+        "h": 720
+      },
+      {
+        "id": "lab-s01-keyframes-ono-open",
+        "kind": "image",
+        "prompt": "The same image with exactly the same framing, face, moustache, glasses, pose, hands, light and background. The only change: his mouth is open under the white moustache, speaking, a simple small dark anime mouth showing the lower lip. Nothing else changes. No text.",
+        "seeds": [
+          1,
+          2
+        ],
+        "refs": [
+          "gpu/anime/anime-s7-b/52bedd50e8b6d930.png"
+        ],
+        "w": 1280,
+        "h": 720
+      },
+      {
+        "id": "lab-s01-keyframes-ono-look",
+        "kind": "image",
+        "prompt": "The same image with exactly the same framing, face, moustache, glasses, pose, hands, light and background. The only change: behind his glasses his eyes are open and look up to the left, toward the person holding the flask. His mouth stays closed. Nothing else changes. No text.",
+        "seeds": [
+          1,
+          2
+        ],
+        "refs": [
+          "gpu/anime/anime-s7-b/52bedd50e8b6d930.png"
+        ],
+        "w": 1280,
+        "h": 720
+      },
+      {
+        "id": "lab-s01-music",
+        "kind": "music",
+        "prompt": "quiet Japanese slice-of-life score, solo felt piano, a small patient figure, late at night, lots of space; then sudden bright anime energy, fast pizzicato strings and taiko, a rising run that lands on a hit; then the same piano figure, now warm and resolved, soft strings at dawn, quiet, dry, a little funny. Instrumental, no vocals.",
+        "seeds": [
+          1,
+          2
+        ],
+        "seconds": 30
+      },
+      {
+        "id": "lab-s01-shots-lab",
+        "kind": "video",
+        "prompt": "Contemporary slice-of-life TV anime with theatrical polish: natural adult proportions and understated faces, clean confident lineart, soft two-tone cel shading, hand-painted backgrounds with observed detail: glassware, black lab benches, steel taps, cables, stacked paper. One warm desk lamp (#e8b46a) against cold blue pre-dawn window light (#3a5675), turning pale gold (#f0d9a8) at dawn. Light clearly falls on faces, hands and objects from a named source. Composed like a film still. Not moe, not chibi, not glossy, not 3D, not photorealistic. No text, letters, numbers, logos, labels, symbols, signs, subtitles, signatures or watermarks anywhere in the image. The same young woman in the same lab as in the image, on-model, ONE CONTINUOUS TAKE with no cuts. She stays still with her chin on her arms, breathing slowly, and blinks once, slowly. Her mouth stays closed. The liquid in the flask stays clear and still. Dust drifts in the lamp light. The light does not change at all: the windows stay the same deep blue pre-dawn for the whole take, the room stays dark, and the only warm light is the desk lamp. No new objects, no other people, no text.\n\nCamera: move: locked-off wide shot, a tripod camera with no movement",
+        "seeds": [
+          1
+        ],
+        "image": "gpu/anime/anime-s7-b/86d43d5cbd502a96.png",
+        "frames": 97,
+        "w": 1280,
+        "h": 704
+      }
+    ]
+  }
+}
