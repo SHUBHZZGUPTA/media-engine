@@ -218,11 +218,13 @@ def video(items):
                                    expand_timesteps=True)
     stamp("video prompts encoded")
 
-    dec = AutoencoderKLWan.from_pretrained(repo, subfolder="vae", torch_dtype=torch.float16).to(G1)
+    dec = AutoencoderKLWan.from_pretrained(repo, subfolder="vae", torch_dtype=torch.float16) if P.get("fast_decode") else None
 
     def decode(z):
-        """fp16 without tiling is several times faster on a T4; fall back when it overflows or does not fit."""
-        for how, vae, tiled in (("fp16", dec, False), ("fp16 tiled", dec, True), ("fp32 tiled", enc, True)):
+        """fp32 by default. The one clip decoded in fp16 (25 Dec) had small specks on dark walls; it was about 9x quicker per frame, so
+        params {"fast_decode": true} keeps it for drafts."""
+        ways = [("fp32", enc, False), ("fp32 tiled", enc, True)]
+        for how, vae, tiled in ([("fp16", dec.to(G1), False)] if dec is not None else []) + ways:
             vae.enable_tiling() if tiled else vae.disable_tiling()
             try:
                 x = vae.decode(z.to(vae.dtype), return_dict=False)[0][0].float()
@@ -258,6 +260,7 @@ def video(items):
             mean = torch.tensor(enc.config.latents_mean).view(1, enc.config.z_dim, 1, 1, 1).to(lat)
             std = torch.tensor(enc.config.latents_std).view(1, enc.config.z_dim, 1, 1, 1).to(lat)
             v, how = decode(lat * std + mean)
+            enc.enable_tiling()
             v = ((v.clamp(-1, 1) + 1) * 127.5).round().byte().permute(1, 2, 3, 0).cpu().numpy()
             out = f"{OUT}/{name}.mp4"
             wr = imageio_ffmpeg.write_frames(out, (w, h), fps=24, codec="libx264", macro_block_size=2,
